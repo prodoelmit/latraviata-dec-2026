@@ -133,6 +133,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 25| fuga sempre l'amico licor.
    en: are always put to flight by the friendly wine.
    el: τις διώχνει πάντα το φιλικό κρασί.
+% 25a is not in the Liber Liber e-text; it is in Verdi's score: vocal score, Paris, L. Escudier, p. 12, all voices and chorus, https://archive.org/details/31761034914499
+25a| È al convito che s'apre ogni cor.
+   en: It is at the banquet that every heart opens.
+   el: Στο συμπόσιο ανοίγει κάθε καρδιά.
 ~ (Siedono in modo che Violetta resti tra Alfredo e Gastone, di fronte vi sarà Flora, tra il Marchese ed il Barone, gli altri siedono a piacere. V'ha un momento di silenzio; frattanto passano i piatti, e Violetta e Gastone parlano sottovoce tra loro, poi:)
    en: (They sit so that Violetta is between Alfredo and Gastone; opposite will be Flora, between the Marquis and the Baron; the others sit as they please. There is a moment of silence; meanwhile the dishes are passed round, and Violetta and Gastone talk in low voices to each other, then:)
    el: (Κάθονται έτσι ώστε η Βιολέτα να βρίσκεται ανάμεσα στον Αλφρέντο και τον Γκαστόνε, απέναντι θα είναι η Φλόρα, ανάμεσα στον Μαρκήσιο και τον Βαρόνο, οι υπόλοιποι κάθονται όπως θέλουν. Μια στιγμή σιωπής· στο μεταξύ περνούν τα πιάτα, και η Βιολέτα με τον Γκαστόνε μιλούν χαμηλόφωνα μεταξύ τους, έπειτα:)
