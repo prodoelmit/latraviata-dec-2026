@@ -12,13 +12,7 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 @before omitted-act3-opening Not included (no chorus): Violetta's bedroom, February. Violetta is gravely ill; Doctor Grenvil tells Annina she has only a few hours to live. It is carnival in Paris; Violetta sends Annina to give half of her remaining money to the poor.
    el: Δεν περιλαμβάνεται (χωρίς χορωδία): Η κρεβατοκάμαρα της Βιολέτας, Φεβρουάριος. Η Βιολέτα είναι βαριά άρρωστη· ο γιατρός Γκρενβίλ λέει στην Αννίνα ότι της μένουν μόνο λίγες ώρες ζωής. Στο Παρίσι είναι Απόκριες· η Βιολέτα στέλνει την Αννίνα να δώσει στους φτωχούς τα μισά από τα χρήματα που της απομένουν.
 
-~ (Violetta, sola.)
-   en: (Violetta, alone.)
-   el: (Η Βιολέτα, μόνη.)
 [VIOLETTA]
-~ (Trae dal seno una lettera.)
-   en: (She draws a letter from her bosom.)
-   el: (Βγάζει από το στήθος της ένα γράμμα.)
 1| Teneste la promessa… la disfida
    en: "You kept your promise… the duel
    el: «Κρατήσατε την υπόσχεση… η μονομαχία
@@ -46,21 +40,12 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 9| Giorgio Germont.
    en: Giorgio Germont."
    el: Τζόρτζιο Ζερμόν.»
-~ (desolata)
-   en: (desolate)
-   el: (απελπισμένη)
 10| È tardi!…
    en: It is late!…
    el: Είναι αργά!…
-~ (Si alza.)
-   en: (She rises.)
-   el: (Σηκώνεται.)
 11| Attendo, attendo… né a me giungon mai!…
    en: I wait, I wait… and they never come to me!…
    el: Περιμένω, περιμένω… και ποτέ δεν φτάνουν σ' εμένα!…
-~ (Si guarda allo specchio.)
-   en: (She looks at herself in the mirror.)
-   el: (Κοιτάζεται στον καθρέφτη.)
 12| Oh, come son mutata!
    en: Oh, how I have changed!
    el: Ω, πόσο άλλαξα!
@@ -112,6 +97,3 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 28| Or tutto finì!
    en: Now all is over!
    el: Τώρα όλα τελείωσαν!
-~ (Siede.)
-   en: (She sits down.)
-   el: (Κάθεται.)

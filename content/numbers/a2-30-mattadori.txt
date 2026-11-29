@@ -142,6 +142,3 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 41| agli audaci giuocator.
    en: to the daring gamblers.
    el: στους τολμηρούς παίκτες.
-~ (Gli uomini si tolgono la maschera, chi passeggia e chi si accinge a giuocare.)
-   en: (The men take off their masks; some stroll about and some prepare to play.)
-   el: (Οι άνδρες βγάζουν τις μάσκες, άλλοι περπατούν κι άλλοι ετοιμάζονται να παίξουν.)

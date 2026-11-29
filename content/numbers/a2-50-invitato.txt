@@ -9,9 +9,6 @@ chorus: waiting
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
 % Context only for the chorus: they rush back when Alfredo calls ("Or tutti a me").
-~ (Violetta che ritorna affannata, indi Alfredo.)
-   en: (Violetta, who returns breathless, then Alfredo.)
-   el: (Η Βιολέτα, που επιστρέφει λαχανιασμένη, έπειτα ο Αλφρέντο.)
 [VIOLETTA]
 1| Invitato a qui seguirmi,
    en: Invited to follow me here,
@@ -136,9 +133,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Was it Douphol?…
    el: Ήταν ο Ντουφόλ;…
 [VIOLETTA]
-~ (con supremo sforzo)
-   en: (with a supreme effort)
-   el: (με υπέρτατη προσπάθεια)
 36| Sì.
    en: Yes.
    el: Ναι.

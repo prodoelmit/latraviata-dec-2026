@@ -37,9 +37,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: you fill us with horror.
    el: μας προκαλείς φρίκη.
 [GERMONT]
-~ (con dignitoso fuoco)
-   en: (with dignified fire)
-   el: (με αξιοπρεπή θέρμη)
 9| Di sprezzo degno se stesso rende
    en: He makes himself deserving of scorn
    el: Άξιο περιφρόνησης κάνει τον εαυτό του

@@ -30,9 +30,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 7| poiché quell'occhio al core
    en: for those eyes go to the heart
    el: γιατί αυτό το βλέμμα στην καρδιά
-~ (indicando Violetta)
-   en: (pointing to Violetta)
-   el: (δείχνοντας τη Βιολέτα)
 8| onnipotente va.
    en: with all-powerful force.
    el: πηγαίνει παντοδύναμο.
@@ -50,9 +47,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: will have warmer kisses.
    el: θα έχει πιο θερμά φιλιά.
 [VIOLETTA]
-~ (S'alza)
-   en: (She rises)
-   el: (Σηκώνεται)
 13| Tra voi saprò dividere
    en: Among you I shall be able to share
    el: Μαζί σας θα ξέρω να μοιράζομαι

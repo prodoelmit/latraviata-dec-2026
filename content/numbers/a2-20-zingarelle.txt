@@ -41,16 +41,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 9| Vediamo! Voi, signora,
    en: Let us see! You, my lady,
    el: Για να δούμε! Εσείς, κυρία,
-~ (Prendono la mano a Flora e l'osservano.)
-   en: (They take Flora's hand and examine it.)
-   el: (Πιάνουν το χέρι της Φλόρας και το εξετάζουν.)
 10| rivali alquante avete.
    en: have quite a few rivals.
    el: έχετε αρκετές αντίζηλους.
 [ZINGARE-2]
-~ (Fanno lo stesso al Marchese.)
-   en: (They do the same to the Marquis.)
-   el: (Κάνουν το ίδιο στον Μαρκήσιο.)
 11| Marchese, voi non siete
    en: Marquis, you are no
    el: Μαρκήσιε, εσείς δεν είστε
@@ -103,6 +97,3 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 24| badate, badiamo all'avvenir.
    en: mind, let us mind the future.
    el: προσέξτε, ας προσέξουμε το μέλλον.
-~ (Flora ed il Marchese si stringono la mano.)
-   en: (Flora and the Marquis shake hands.)
-   el: (Η Φλόρα και ο Μαρκήσιος σφίγγουν τα χέρια.)

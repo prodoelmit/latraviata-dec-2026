@@ -9,19 +9,10 @@ chorus: waiting
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
 % Context only for the chorus: they are in the other room and return for "Si ridesta".
-~ (Violetta, Alfredo e Gastone a tempo.)
-   en: (Violetta, Alfredo, and Gastone in due course.)
-   el: (Η Βιολέτα, ο Αλφρέντο και, στην ώρα του, ο Γκαστόνε.)
 [VIOLETTA]
-~ (guardandosi allo specchio)
-   en: (looking at herself in the mirror)
-   el: (κοιτάζοντας τον εαυτό της στον καθρέφτη)
 1| Oh qual pallor!…
    en: Oh, how pale I am!…
    el: Ω, τι χλωμάδα!…
-~ (Volgendosi, s'accorge d'Alfredo.)
-   en: (Turning round, she notices Alfredo.)
-   el: (Γυρίζοντας, αντιλαμβάνεται τον Αλφρέντο.)
 2| Voi qui!…
    en: You here!…
    el: Εσείς εδώ!…
@@ -68,9 +59,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: care about me?
    el: για μένα;
 [ALFREDO]
-~ (con fuoco)
-   en: (ardently)
-   el: (με θέρμη)
 15| Perché nessuno al mondo
    en: Because no one in the world
    el: Επειδή κανείς στον κόσμο
@@ -86,9 +74,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Except me alone.
    el: Εκτός μόνο από μένα.
 [VIOLETTA]
-~ (ridendo)
-   en: (laughing)
-   el: (γελώντας)
 19| Gli è vero!…
    en: That's true!…
    el: Αλήθεια!…
@@ -176,9 +161,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: to forget me.
    el: να με ξεχάσετε.
 [GASTONE]
-~ (Si presenta sulla porta di mezzo.)
-   en: (He appears at the middle door.)
-   el: (Εμφανίζεται στη μεσαία πόρτα.)
 45| Ebben?… Che diavol fate?
    en: Well?… What the devil are you doing?
    el: Λοιπόν;… Τι διάολο κάνετε;
@@ -190,9 +172,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 47| Ah! ah!… Sta ben… restate.
    en: Ha! ha!… Very well… stay.
    el: Α! α!… Καλά… μείνετε.
-~ (Rientra.)
-   en: (He goes back in.)
-   el: (Ξαναμπαίνει μέσα.)
 [VIOLETTA]
 ~ (ad Alfredo)
    en: (to Alfredo)
@@ -205,15 +184,9 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: I obey you… I am leaving…
    el: Σας υπακούω… Φεύγω…
 [VIOLETTA]
-~ (per andarsene)
-   en: (about to go)
-   el: (κάνοντας να φύγει)
 50| A tal giungeste?
    en: Has it come to that?
    el: Ως εκεί φτάσατε;
-~ (Si toglie un fior dal seno.)
-   en: (She takes a flower from her bosom.)
-   el: (Βγάζει ένα λουλούδι από το στήθος της.)
 51| Prendete questo fiore.
    en: Take this flower.
    el: Πάρτε αυτό το λουλούδι.
@@ -226,9 +199,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: To bring it back…
    el: Για να το φέρετε πίσω…
 [ALFREDO]
-~ (tornando)
-   en: (returning)
-   el: (γυρίζοντας)
 54| Quando?
    en: When?
    el: Πότε;
@@ -248,9 +218,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Very well, tomorrow.
    el: Καλά λοιπόν, αύριο.
 [ALFREDO]
-~ (Prende con trasporto il fiore.)
-   en: (He takes the flower with rapture.)
-   el: (Παίρνει με έξαψη το λουλούδι.)
 59| Io son felice!
    en: I am happy!
    el: Είμαι ευτυχισμένος!
@@ -259,9 +226,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Do you still say that you love me?
    el: Λέτε ακόμη πως με αγαπάτε;
 [ALFREDO]
-~ (per partire)
-   en: (about to leave)
-   el: (κάνοντας να φύγει)
 61| Oh, quanto v'amo!…
    en: Oh, how much I love you!…
    el: Ω, πόσο σας αγαπώ!…
@@ -270,9 +234,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Are you going?
    el: Φεύγετε;
 [ALFREDO]
-~ (tornando a lei e baciandole la mano)
-   en: (returning to her and kissing her hand)
-   el: (ξαναγυρίζοντας κοντά της και φιλώντας της το χέρι)
 63| Parto.
    en: I am going.
    el: Φεύγω.
@@ -284,6 +245,3 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 65| Di più non bramo.
    en: I ask for nothing more.
    el: Δεν ποθώ τίποτα περισσότερο.
-~ (Esce.)
-   en: (He leaves.)
-   el: (Βγαίνει.)

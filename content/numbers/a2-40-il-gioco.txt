@@ -8,9 +8,9 @@ scene.el: Πράξη δεύτερη, σκηνή 12
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-~ (Detti, ed Alfredo, quindi Violetta col Barone. Un servo a tempo.)
-   en: (The same, and Alfredo, then Violetta with the Baron. A servant in due course.)
-   el: (Οι ίδιοι, και ο Αλφρέντο, έπειτα η Βιολέτα με τον Βαρόνο. Ένας υπηρέτης στην ώρα του.)
+~ (Detti, ed Alfredo, quindi Violetta col Barone.)
+   en: (The same, and Alfredo, then Violetta with the Baron.)
+   el: (Οι ίδιοι, και ο Αλφρέντο, έπειτα η Βιολέτα με τον Βαρόνο.)
 [TUTTI]
 1| Alfredo!… Voi!…
    en: Alfredo!… You!…
@@ -31,13 +31,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 5| Ben disinvolto!… Bravo!… Or via, giuocar si può.
    en: How very nonchalant!… Bravo!… Come now, we can play.
    el: Τι άνεση!… Μπράβο!… Εμπρός λοιπόν, μπορούμε να παίξουμε.
-~ (Gastone si pone a tagliare, Alfredo ed altri puntano. Violetta entra al braccio del Barone.)
-   en: (Gastone begins to deal; Alfredo and others place their stakes. Violetta enters on the Baron's arm.)
-   el: (Ο Γκαστόνε αρχίζει να μοιράζει, ο Αλφρέντο και άλλοι ποντάρουν. Η Βιολέτα μπαίνει στο μπράτσο του Βαρόνου.)
+~ (Violetta entra al braccio del Barone.)
+   en: (Violetta enters on the Baron's arm.)
+   el: (Η Βιολέτα μπαίνει στο μπράτσο του Βαρόνου.)
 [FLORA]
-~ (andandole incontro)
-   en: (going to meet her)
-   el: (πηγαίνοντας να τη συναντήσει)
 6| Qui desiata giungi.
    en: You arrive here much longed for.
    el: Φτάνετε εδώ πολυπόθητη.
@@ -61,9 +58,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: (Heavens!… It's true.) I see him.
    el: (Ουρανέ!… Αλήθεια είναι.) Τον βλέπω.
 [BARONE]
-~ (cupo)
-   en: (darkly)
-   el: (σκοτεινά)
 11| Da voi non un sol detto si volga a questo Alfredo.
    en: Let not a single word from you be addressed to this Alfredo.
    el: Ούτε μία λέξη από εσάς να μην απευθυνθεί σ' αυτόν τον Αλφρέντο.
@@ -72,15 +66,12 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: (Ah, why did I come, so rash! Have pity on me, great God!)
    el: (Αχ, γιατί ήρθα, απερίσκεπτη! Ελέησέ με, μεγάλε Θεέ!)
 [FLORA]
-~ (a Violetta, facendola sedere presso di sé sul divano)
-   en: (to Violetta, seating her beside her on the sofa)
-   el: (στη Βιολέτα, βάζοντάς τη να καθίσει δίπλα της στον καναπέ)
+~ (a Violetta)
+   en: (to Violetta)
+   el: (στη Βιολέτα)
 13| Meco t'assidi; narrami… quai novità vegg'io?
    en: Sit with me; tell me… what is this new turn I see?
    el: Κάθισε μαζί μου· πες μου… τι νέα είναι αυτά που βλέπω;
-~ (Il Dottore si avvicina ad esse, che sommessamente conversano. Il Marchese si trattiene a parte col Barone, Gastone taglia, Alfredo ed altri puntano, altri passeggiano.)
-   en: (The Doctor approaches the two women, who converse in low voices. The Marquis stays apart with the Baron, Gastone deals, Alfredo and others stake, others stroll about.)
-   el: (Ο Γιατρός πλησιάζει τις δύο γυναίκες, που συνομιλούν χαμηλόφωνα. Ο Μαρκήσιος στέκεται παράμερα με τον Βαρόνο, ο Γκαστόνε μοιράζει, ο Αλφρέντο και άλλοι ποντάρουν, άλλοι περπατούν.)
 [ALFREDO]
 14| Un quattro!
    en: A four!
@@ -90,9 +81,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: You've won again!
    el: Πάλι κέρδισες!
 [ALFREDO]
-~ (Punta e vince.)
-   en: (He stakes and wins.)
-   el: (Ποντάρει και κερδίζει.)
 16| Sfortuna nell'amore
    en: Bad luck in love
    el: Ατυχία στον έρωτα
@@ -126,16 +114,16 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: (My God!…)
    el: (Θεέ μου!…)
 [GASTONE]
-~ (Ad Alfredo, indicando Violetta)
-   en: (To Alfredo, pointing to Violetta)
-   el: (Στον Αλφρέντο, δείχνοντας τη Βιολέτα)
+~ (Ad Alfredo)
+   en: (To Alfredo)
+   el: (Στον Αλφρέντο)
 25| (Pietà di lei!)
    en: (Have pity on her!)
    el: (Λυπήσου την!)
 [BARONE]
-~ (ad Alfredo, con mal frenata ira)
-   en: (to Alfredo, with ill-restrained anger)
-   el: (στον Αλφρέντο, με οργή που μόλις συγκρατεί)
+~ (ad Alfredo)
+   en: (to Alfredo)
+   el: (στον Αλφρέντο)
 26| Signor!
    en: Sir!
    el: Κύριε!
@@ -147,9 +135,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: (Control yourself, or I shall leave you.)
    el: (Συγκρατηθείτε, αλλιώς σας αφήνω.)
 [ALFREDO]
-~ (disinvolto)
-   en: (nonchalantly)
-   el: (με άνεση)
 28| Barone, m'appellaste?
    en: Baron, did you call me?
    el: Βαρόνε, με φωνάξατε;
@@ -158,9 +143,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: You are in such luck that you have tempted me to play.
    el: Έχετε τόσο μεγάλη τύχη, που με βάλατε σε πειρασμό να παίξω.
 [ALFREDO]
-~ (ironico)
-   en: (ironically)
-   el: (ειρωνικά)
 30| Sì?… La disfida accetto…
    en: Really?… I accept the challenge…
    el: Ναι;… Δέχομαι την πρόκληση…
@@ -169,16 +151,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: (What will happen? I feel I am dying!)
    el: (Τι θα γίνει; Νιώθω πως πεθαίνω!)
 [BARONE]
-~ (puntando)
-   en: (staking)
-   el: (ποντάροντας)
 32| Cento luigi a destra.
    en: A hundred louis on the right.
    el: Εκατό λουδοβίκια δεξιά.
 [ALFREDO]
-~ (puntando)
-   en: (staking)
-   el: (ποντάροντας)
 33| Ed alla manca cento.
    en: And a hundred on the left.
    el: Κι εκατό αριστερά.
@@ -195,9 +171,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Double it shall be.
    el: Ας είναι τα διπλά.
 [GASTONE]
-~ (tagliando)
-   en: (dealing)
-   el: (μοιράζοντας)
 37| Un quattro, un sette.
    en: A four, a seven.
    el: Ένα τεσσάρι, ένα εφτάρι.
