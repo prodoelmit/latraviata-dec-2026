@@ -67,12 +67,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 15| che qui pagata io l'ho.
    en: that here I have paid her.
    el: ότι εδώ την πλήρωσα.
-@after purse on "l'ho" throws money at Violetta, she falls
-   el: στο «l'ho» πετά χρήματα στη Βιολέτα, εκείνη πέφτει
-% (faints?)
-@after men-grab Several men grasp Alfredo
-   el: Αρκετοί άντρες αρπάζουν τον Αλφρέντο
-% (and Baron who also tries to attack Alfredo?)
+@after purse on "l'ho" throws money at Violetta, she falls (faints?)
+   el: στο «l'ho» πετά χρήματα στη Βιολέτα, εκείνη πέφτει (λιποθυμά;)
+@after men-grab Several men grasp Alfredo (and Baron who also tries to attack Alfredo?)
+   el: Αρκετοί άντρες αρπάζουν τον Αλφρέντο (και τον Βαρόνο, που προσπαθεί κι αυτός να επιτεθεί στον Αλφρέντο;)
 @after women-hold Several women get on the floor to hold Violetta
    el: Αρκετές γυναίκες πέφτουν στο πάτωμα για να κρατήσουν τη Βιολέτα
 @after men-front All men get out front and sing the next part to the face of Alfredo

@@ -10,9 +10,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 
 @before matadors-front 5 Matador dancers in front
    el: 5 χορευτές ταυρομάχοι μπροστά
-@before women-listen Now men tell the story, women listen
-   el: Τώρα οι άντρες διηγούνται την ιστορία, οι γυναίκες ακούν
-% Women listen ?in awe?
+@before women-listen Now men tell the story, women listen ?in awe?
+   el: Τώρα οι άντρες διηγούνται την ιστορία, οι γυναίκες ακούν (με δέος;)
 % what's GLI-ALTRI? There's women part of choir, maybe some other soloists
 [GASTONE + MATTADORI]
 1| Di Madride noi siam mattadori,

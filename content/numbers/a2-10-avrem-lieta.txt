@@ -31,9 +31,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 4| La novità ignorate?
    en: You haven't heard the news?
    el: Δεν μάθατε τα νέα;
-% Choir hears that?
-@note gossip Surprised, spilling the tea
-   el: Έκπληξη, πέφτει το κουτσομπολιό
+@note gossip Choir hears that? Surprised, spilling the tea
+   el: Το ακούει η χορωδία; Έκπληξη, πέφτει το κουτσομπολιό
 5| Violetta e Germont sono disgiunti.
    en: Violetta and Germont have parted.
    el: Η Βιολέτα και ο Ζερμόν χώρισαν.

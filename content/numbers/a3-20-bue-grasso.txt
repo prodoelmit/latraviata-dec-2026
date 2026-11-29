@@ -10,7 +10,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 
 @before outside Choir is outside, at sides
    el: Η χορωδία είναι έξω, στα πλάγια
-% Where is conductor?
+@before conductor Where is conductor?
+   el: Πού είναι ο μαέστρος;
 [MASCHERE]
 ~ (all'esterno)
    en: (outside)
