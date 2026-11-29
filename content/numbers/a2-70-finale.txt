@@ -1,0 +1,155 @@
+title: Oh, infamia orribile
+title.en: Oh, what horrible infamy
+title.el: Ω, φρικτή ατιμία
+act: 2
+scene: Atto secondo, scena 15 (finale)
+chorus: onstage
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+~ (Detti, ed il signor Germont, ch'entra all'ultime parole.)
+   en: (The same, and Signor Germont, who enters at the last words.)
+   el: (Οι ίδιοι, και ο κύριος Ζερμόν, που μπαίνει στα τελευταία λόγια.)
+[TUTTI]
+1| Oh, infamia orribile
+   en: Oh, what horrible infamy
+   el: Ω, τι φρικτή ατιμία
+2| tu commettesti!…
+   en: you have committed!…
+   el: διέπραξες!…
+3| Un cor sensibile
+   en: A tender heart
+   el: Μια ευαίσθητη καρδιά
+4| così uccidesti!…
+   en: you have thus killed!…
+   el: έτσι τη σκότωσες!…
+5| Di donne ignobile
+   en: Of women a base
+   el: Των γυναικών ποταπέ
+6| insultator,
+   en: insulter,
+   el: υβριστή,
+7| di qui allontanati,
+   en: get away from here,
+   el: φύγε από εδώ,
+8| ne desti orror.
+   en: you fill us with horror.
+   el: μας προκαλείς φρίκη.
+~ (con dignitoso fuoco)
+   en: (with dignified fire)
+   el: (με αξιοπρεπή θέρμη)
+[GERMONT]
+9| Di sprezzo degno se stesso rende
+   en: He makes himself deserving of scorn
+   el: Άξιο περιφρόνησης κάνει τον εαυτό του
+10| chi pur nell'ira la donna offende.
+   en: who, even in anger, insults a woman.
+   el: όποιος, έστω και στην οργή του, προσβάλλει μια γυναίκα.
+11| Dov'è mio figlio?… Più non lo vedo:
+   en: Where is my son?… I see him no longer:
+   el: Πού είναι ο γιος μου;… Δεν τον βλέπω πια:
+12| in te più Alfredo – trovar non so.
+   en: in you I cannot find Alfredo any more.
+   el: σ' εσένα δεν μπορώ πια να βρω τον Αλφρέντο.
+13| (Io sol fra tanti so qual virtude
+   en: (I alone among so many know what virtue
+   el: (Μόνο εγώ ανάμεσα σε τόσους ξέρω ποια αρετή
+14| di quella misera il sen racchiude…
+   en: that poor woman's breast encloses…
+   el: κλείνει στο στήθος της αυτή η δύστυχη…
+15| Io so che l'ama, che gli è fedele,
+   en: I know that she loves him, that she is true to him,
+   el: Εγώ ξέρω πως τον αγαπά, πως του είναι πιστή,
+16| eppur, crudele, – tacer dovrò!)
+   en: and yet, cruel fate, I must keep silent!)
+   el: κι όμως, τι σκληρό, πρέπει να σωπάσω!)
+@span ensemble 17..40 Ensemble: Alfredo, Violetta, the Baron and the chorus have different words which in performance overlap with one another.
+~ (da sé)
+   en: (to himself)
+   el: (μονολογώντας)
+[ALFREDO]
+17| (Ah sì… che feci!… Ne sento orrore.
+   en: (Ah yes… what have I done!… I am horrified by it.
+   el: (Αχ ναι… τι έκανα!… Νιώθω φρίκη γι' αυτό.
+18| Gelosa smania, deluso amore
+   en: Jealous frenzy, disappointed love
+   el: Η μανία της ζήλιας, ο προδομένος έρωτας
+19| mi strazia l'alma… più non ragiono.
+   en: tear my soul… I can reason no more.
+   el: μου σπαράζουν την ψυχή… δεν λογικεύομαι πια.
+20| Da lei perdono – più non avrò.
+   en: Her forgiveness I shall never have again.
+   el: Τη συγχώρεσή της δεν θα την έχω ποτέ πια.
+21| Volea fuggirla… non ho potuto!
+   en: I wanted to flee from her… I could not!
+   el: Ήθελα να την αποφύγω… δεν μπόρεσα!
+22| Dall'ira spinto son qui venuto!
+   en: Driven by anger I came here!
+   el: Σπρωγμένος από την οργή ήρθα εδώ!
+23| Or che lo sdegno ho disfogato,
+   en: Now that I have vented my rage,
+   el: Τώρα που ξέσπασα την αγανάκτησή μου,
+24| me sciagurato!… – Rimorso n'ho.)
+   en: wretch that I am!… I feel remorse.)
+   el: ο δύστυχος!… Με τρώνε οι τύψεις.)
+~ (riavendosi)
+   en: (coming to her senses)
+   el: (συνερχόμενη)
+[VIOLETTA]
+25| Alfredo, Alfredo, di questo core
+   en: Alfredo, Alfredo, you cannot understand
+   el: Αλφρέντο, Αλφρέντο, αυτής της καρδιάς
+26| non puoi comprendere tutto l'amore;
+   en: all the love within this heart;
+   el: όλη την αγάπη δεν μπορείς να καταλάβεις·
+27| tu non conosci che fino a prezzo
+   en: you do not know that even at the price
+   el: δεν ξέρεις πως ακόμη και με τίμημα
+28| del tuo disprezzo – provato io l'ho!
+   en: of your contempt I have put it to the proof!
+   el: την περιφρόνησή σου εγώ τη δοκίμασα!
+29| Ma verrà giorno in che il saprai…
+   en: But the day will come when you will know it…
+   el: Μα θα έρθει η μέρα που θα το μάθεις…
+30| com'io t'amassi confesserai…
+   en: you will admit how much I loved you…
+   el: πόσο σε αγαπούσα θα το ομολογήσεις…
+31| Dio dai rimorsi ti salvi allora,
+   en: May God then save you from remorse;
+   el: Ο Θεός τότε ας σε φυλάξει από τις τύψεις,
+32| io spenta ancora – pur t'amerò.
+   en: even when I am dead, I shall still love you.
+   el: εγώ και νεκρή ακόμη θα σ' αγαπώ.
+~ (piano ad Alfredo)
+   en: (softly to Alfredo)
+   el: (σιγά στον Αλφρέντο)
+[BARONE]
+33| A questa donna l'atroce insulto
+   en: The dreadful insult to this woman
+   el: Η φρικτή προσβολή σ' αυτή τη γυναίκα
+34| qui tutti offese, ma non inulto
+   en: has offended everyone here, but such an outrage
+   el: όλους εδώ έθιξε, μα ανεκδίκητη
+35| fia tanto oltraggio… provar vi voglio
+   en: shall not go unavenged… I mean to prove to you
+   el: δεν θα μείνει τέτοια ύβρις… θέλω να σας αποδείξω
+36| che tanto orgoglio – fiaccar saprò.
+   en: that I know how to break such pride.
+   el: πως τέτοια αλαζονεία θα ξέρω να τη συντρίψω.
+[TUTTI]
+37| Oh quanto peni!… Ma pur fa core…
+   en: Oh, how you suffer!… But take heart…
+   el: Ω, πόσο υποφέρεις!… Μα κάνε κουράγιο…
+38| Qui soffre ognuno del tuo dolore;
+   en: Everyone here suffers with your sorrow;
+   el: Εδώ όλοι υποφέρουν με τον πόνο σου·
+39| fra cari amici qui sei soltanto;
+   en: here you are only among dear friends;
+   el: εδώ βρίσκεσαι μόνο ανάμεσα σε αγαπημένους φίλους·
+40| rasciuga il pianto – che t'inondò.
+   en: dry the tears that have flooded you.
+   el: σκούπισε τα δάκρυα που σε πλημμύρισαν.
+~ (Germont trae seco il figlio; il Barone lo segue. Violetta è condotta in altra stanza dal Dottore e da Flora; gli altri si disperdono.)
+   en: (Germont takes his son away with him; the Baron follows him. Violetta is led into another room by the Doctor and Flora; the others disperse.)
+   el: (Ο Ζερμόν παίρνει μαζί του τον γιο του· ο Βαρόνος τον ακολουθεί. Ο Γιατρός και η Φλόρα οδηγούν τη Βιολέτα σε άλλο δωμάτιο· οι υπόλοιποι διασκορπίζονται.)
+
+@chorus absent

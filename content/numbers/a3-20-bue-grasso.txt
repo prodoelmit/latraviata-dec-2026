@@ -1,0 +1,76 @@
+title: Largo al quadrupede
+title.en: Make way for the four-footed beast
+title.el: Τόπο στο τετράποδο
+act: 3
+scene: Atto terzo, scena 4 (coro interno)
+chorus: offstage
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+~ (all'esterno)
+   en: (outside)
+   el: (απ' έξω)
+[MASCHERE]
+1| Largo al quadrupede
+   en: Make way for the four-footed
+   el: Τόπο στον τετράποδο
+2| sir della festa,
+   en: lord of the feast,
+   el: άρχοντα της γιορτής,
+3| di fiori e pampini
+   en: his head wreathed
+   el: με άνθη και κληματόφυλλα
+4| cinto la testa…
+   en: with flowers and vine leaves…
+   el: στεφανωμένο το κεφάλι…
+5| Largo al più docile
+   en: Make way for the gentlest
+   el: Τόπο στο πιο ήμερο
+6| d'ogni cornuto,
+   en: of all horned creatures,
+   el: απ' όλα τα κερασφόρα,
+7| di corni e pifferi
+   en: let horns and pipes
+   el: με κόρνα και φλογέρες
+8| abbia il saluto.
+   en: give him their salute.
+   el: ας τον χαιρετίσουν.
+9| Parigini, date passo
+   en: Parisians, make way
+   el: Παριζιάνοι, κάντε τόπο
+10| al trionfo del Bue grasso.
+   en: for the triumph of the Fatted Ox.
+   el: στον θρίαμβο του Παχιού Βοδιού.
+11| L'Asia, né l'Africa
+   en: Neither Asia nor Africa
+   el: Ούτε η Ασία ούτε η Αφρική
+12| vide il più bello,
+   en: ever saw a finer one,
+   el: είδε ομορφότερο,
+13| vanto ed orgoglio
+   en: the boast and pride
+   el: καύχημα και καμάρι
+14| d'ogni macello…
+   en: of every butcher's yard…
+   el: κάθε σφαγείου…
+15| Allegre maschere,
+   en: Merry masqueraders,
+   el: Χαρούμενοι μασκαράδες,
+16| pazzi garzoni,
+   en: madcap lads,
+   el: τρελόπαιδα,
+17| tutti plauditelo
+   en: all of you applaud him
+   el: όλοι χειροκροτήστε τον
+18| con canti e suoni!…
+   en: with songs and music!…
+   el: με τραγούδια και μουσική!…
+19| Parigini, date passo
+   en: Parisians, make way
+   el: Παριζιάνοι, κάντε τόπο
+20| al trionfo del Bue grasso.
+   en: for the triumph of the Fatted Ox.
+   el: στον θρίαμβο του Παχιού Βοδιού.
+
+@chorus absent
+
+@after omitted-act3-end Not included (no chorus): Alfredo returns and the lovers dream of leaving Paris, but Violetta's strength fails. Germont and the Doctor arrive; Violetta gives Alfredo a medallion with her portrait, feels a sudden surge of life, and dies. The "Tutti" of these last scenes are the soloists present (Alfredo, Germont, Annina, the Doctor). End of the opera.

@@ -1,0 +1,60 @@
+title: Avrem lieta di maschere la notte
+title.en: We shall have a merry night of masks
+title.el: Θα έχουμε μια χαρούμενη νύχτα με μάσκες
+act: 2
+scene: Atto secondo, scena 9
+chorus: waiting
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+@before omitted-act2-country Not included (no chorus): Violetta and Alfredo are living in a country house near Paris. Alfredo learns that she is selling her belongings and leaves for Paris. His father, Germont, persuades Violetta to give Alfredo up for the sake of his family. She writes Alfredo a farewell letter and goes; he reads it, finds Flora's invitation, and rushes to the party seeking revenge, ignoring his father's pleas.
+
+% The libretto has "altri invitati" on stage here without saying whether chorus members are among them.
+~ (Galleria nel palazzo di Flora, riccamente addobbata ed illuminata. Una porta nel fondo e due laterali. A destra, più avanti, un tavoliere con quanto occorre pel giuoco; a sinistra, ricco tavolino con fiori e rinfreschi, varie sedie e un divano.)
+   en: (A gallery in Flora's mansion, richly decorated and lit. A door at the back and two at the sides. On the right, further forward, a gaming table with everything needed for play; on the left, an elegant little table with flowers and refreshments, several chairs and a sofa.)
+   el: (Στοά στο μέγαρο της Φλόρας, πλούσια στολισμένη και φωταγωγημένη. Μια πόρτα στο βάθος και δύο στα πλάγια. Δεξιά, πιο μπροστά, ένα τραπέζι χαρτοπαιξίας με όσα χρειάζονται για το παιχνίδι· αριστερά, ένα κομψό τραπεζάκι με λουλούδια και αναψυκτικά, διάφορες καρέκλες κι ένας καναπές.)
+~ (Flora, il Marchese, il Dottore ed altri invitati entrano dalla sinistra discorrendo fra loro.)
+   en: (Flora, the Marquis, the Doctor and other guests enter from the left, talking among themselves.)
+   el: (Η Φλόρα, ο Μαρκήσιος, ο Γιατρός και άλλοι καλεσμένοι μπαίνουν από αριστερά συζητώντας μεταξύ τους.)
+[FLORA]
+1| Avrem lieta di maschere la notte:
+   en: We shall have a merry night of masks:
+   el: Θα έχουμε μια χαρούμενη νύχτα με μάσκες:
+2| n'è duce il viscontino…
+   en: the young Viscount is leading them…
+   el: αρχηγός τους ο νεαρός υποκόμης…
+3| Violetta ed Alfredo anco invitati.
+   en: Violetta and Alfredo are invited too.
+   el: Καλεσμένοι είναι και η Βιολέτα με τον Αλφρέντο.
+[MARCHESE]
+4| La novità ignorate?
+   en: You haven't heard the news?
+   el: Δεν μάθατε τα νέα;
+5| Violetta e Germont sono disgiunti.
+   en: Violetta and Germont have parted.
+   el: Η Βιολέτα και ο Ζερμόν χώρισαν.
+[DOTTORE + FLORA]
+6| Fia vero?…
+   en: Can it be true?…
+   el: Είναι δυνατόν;…
+[MARCHESE]
+7| Ella verrà qui col Barone.
+   en: She will come here with the Baron.
+   el: Εκείνη θα έρθει εδώ με τον Βαρόνο.
+[DOTTORE]
+8| Li vidi ieri ancor… parean felici.
+   en: I saw them only yesterday… they seemed happy.
+   el: Μόλις χθες τους είδα… φαίνονταν ευτυχισμένοι.
+~ (S'ode rumore a destra.)
+   en: (A noise is heard on the right.)
+   el: (Ακούγεται θόρυβος από δεξιά.)
+[FLORA]
+9| Silenzio… udite?…
+   en: Silence… do you hear?…
+   el: Σιωπή… ακούτε;…
+~ (Vanno verso la destra.)
+   en: (They go towards the right.)
+   el: (Πηγαίνουν προς τα δεξιά.)
+[TUTTI]
+10| Giungono gli amici.
+   en: Our friends are arriving.
+   el: Φτάνουν οι φίλοι.

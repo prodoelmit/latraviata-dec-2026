@@ -1,0 +1,22 @@
+% soloists
+VIOLETTA   | Violetta           | solo
+ALFREDO    | Alfredo            | solo
+GERMONT    | Germont            | solo
+FLORA      | Flora              | solo
+GASTONE    | Gastone            | solo
+BARONE     | Barone Douphol     | solo
+MARCHESE   | Marchese d'Obigny  | solo
+DOTTORE    | Dottor Grenvil     | solo
+SERVO      | Servo              | solo
+
+% chorus groups, as the libretto names them
+TUTTI      | Tutti              | chorus | all
+CORO       | Coro               | chorus | all
+CORO-1     | Coro I             | chorus | all
+CORO-2     | Coro II            | chorus | all
+GLI-ALTRI  | Gli altri          | chorus | all
+MASCHERE   | Coro di maschere   | chorus | all
+ZINGARE    | Zingare            | chorus | women
+ZINGARE-1  | Zingare I          | chorus | women
+ZINGARE-2  | Zingare II         | chorus | women
+MATTADORI  | Mattadori          | chorus | men

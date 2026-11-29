@@ -1,0 +1,114 @@
+title: Addio, del passato
+title.en: Farewell, happy dreams of the past
+title.el: Αντίο, όμορφα όνειρα του παρελθόντος
+act: 3
+scene: Atto terzo, scena 4
+chorus: waiting
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+% Context only for the chorus: the offstage carnival chorus follows this aria.
+@before omitted-act3-opening Not included (no chorus): Violetta's bedroom, February. Violetta is gravely ill; Doctor Grenvil tells Annina she has only a few hours to live. It is carnival in Paris; Violetta sends Annina to give half of her remaining money to the poor.
+
+~ (Violetta, sola.)
+   en: (Violetta, alone.)
+   el: (Η Βιολέτα, μόνη.)
+~ (Trae dal seno una lettera.)
+   en: (She draws a letter from her bosom.)
+   el: (Βγάζει από το στήθος της ένα γράμμα.)
+[VIOLETTA]
+1| Teneste la promessa… la disfida
+   en: "You kept your promise… the duel
+   el: «Κρατήσατε την υπόσχεση… η μονομαχία
+2| ebbe luogo! Il Barone fu ferito,
+   en: took place! The Baron was wounded,
+   el: έγινε! Ο Βαρόνος τραυματίστηκε,
+3| però migliora… Alfredo
+   en: but he is recovering… Alfredo
+   el: όμως καλυτερεύει… Ο Αλφρέντο
+4| è in stranio suolo; il vostro sacrifizio
+   en: is on foreign soil; your sacrifice
+   el: βρίσκεται σε ξένη γη· τη θυσία σας
+5| io stesso gli ho svelato;
+   en: I myself have revealed to him;
+   el: εγώ ο ίδιος του την αποκάλυψα·
+6| egli a voi tornerà pel suo perdono;
+   en: he will return to you to be forgiven;
+   el: θα επιστρέψει σ' εσάς για να τον συγχωρήσετε·
+7| io pur verrò… Curatevi… mertate
+   en: I will come too… Take care of yourself… you deserve
+   el: θα έρθω κι εγώ… Να προσέχετε τον εαυτό σας… αξίζετε
+8| un avvenir migliore.
+   en: a better future.
+   el: ένα καλύτερο μέλλον.
+9| Giorgio Germont.
+   en: Giorgio Germont."
+   el: Τζόρτζιο Ζερμόν.»
+~ (desolata)
+   en: (desolate)
+   el: (απελπισμένη)
+10| È tardi!…
+   en: It is late!…
+   el: Είναι αργά!…
+~ (Si alza.)
+   en: (She rises.)
+   el: (Σηκώνεται.)
+11| Attendo, attendo… né a me giungon mai!…
+   en: I wait, I wait… and they never come to me!…
+   el: Περιμένω, περιμένω… και ποτέ δεν φτάνουν σ' εμένα!…
+~ (Si guarda allo specchio.)
+   en: (She looks at herself in the mirror.)
+   el: (Κοιτάζεται στον καθρέφτη.)
+12| Oh, come son mutata!
+   en: Oh, how I have changed!
+   el: Ω, πόσο άλλαξα!
+13| Ma il dottore a sperar pure m'esorta!…
+   en: Yet the doctor still urges me to hope!…
+   el: Κι όμως ο γιατρός με παροτρύνει να ελπίζω!…
+14| Ah, con tal morbo ogni speranza è morta.
+   en: Ah, with such a disease all hope is dead.
+   el: Αχ, με τέτοια αρρώστια κάθε ελπίδα είναι νεκρή.
+15| Addio, del passato bei sogni ridenti,
+   en: Farewell, lovely, smiling dreams of the past,
+   el: Αντίο, όμορφα χαμογελαστά όνειρα του παρελθόντος,
+16| le rose del volto già sono pallenti;
+   en: the roses of my cheeks are already pale;
+   el: τα ρόδα του προσώπου μου είναι κιόλας χλωμά·
+17| l'amore d'Alfredo pur esso mi manca,
+   en: even Alfredo's love is lacking to me,
+   el: ακόμη κι η αγάπη του Αλφρέντο μου λείπει,
+18| conforto, sostegno dell'anima stanca…
+   en: the comfort and support of my weary soul…
+   el: παρηγοριά και στήριγμα της κουρασμένης ψυχής…
+19| Ah, della traviata sorridi al desìo;
+   en: Ah, smile upon the wish of the woman gone astray;
+   el: Αχ, χαμογέλασε στον πόθο της παραστρατημένης·
+20| a lei, deh, perdona; tu accoglila, o Dio.
+   en: oh, forgive her; receive her, O God.
+   el: συγχώρεσέ την, αχ· δέξου την, Θεέ μου.
+21| Or tutto finì.
+   en: Now all is over.
+   el: Τώρα όλα τελείωσαν.
+22| Le gioie, i dolori tra poco avran fine,
+   en: The joys, the sorrows will soon be at an end,
+   el: Οι χαρές, οι πόνοι σε λίγο θα τελειώσουν,
+23| la tomba ai mortali di tutto è confine!
+   en: the tomb is for mortals the limit of all things!
+   el: ο τάφος για τους θνητούς είναι το τέλος όλων!
+24| Non lagrima o fiore avrà la mia fossa,
+   en: My grave will have no tear or flower,
+   el: Ούτε δάκρυ ούτε λουλούδι θα έχει το μνήμα μου,
+25| non croce col nome che copra quest'ossa!
+   en: no cross with a name to cover these bones!
+   el: ούτε σταυρό με όνομα να σκεπάζει αυτά τα κόκαλα!
+26| Ah, della traviata sorridi al desìo;
+   en: Ah, smile upon the wish of the woman gone astray;
+   el: Αχ, χαμογέλασε στον πόθο της παραστρατημένης·
+27| a lei, deh, perdona; tu accoglila, o Dio.
+   en: oh, forgive her; receive her, O God.
+   el: συγχώρεσέ την, αχ· δέξου την, Θεέ μου.
+28| Or tutto finì!
+   en: Now all is over!
+   el: Τώρα όλα τελείωσαν!
+~ (Siede.)
+   en: (She sits down.)
+   el: (Κάθεται.)

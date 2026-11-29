@@ -1,0 +1,69 @@
+title: Questa donna conoscete?
+title.en: Do you know this woman?
+title.el: Γνωρίζετε αυτή τη γυναίκα;
+act: 2
+scene: Atto secondo, scena 14
+chorus: onstage
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+~ (Detti, e tutti i precedenti che confusamente ritornano.)
+   en: (The same, and all those present before, who return in confusion.)
+   el: (Οι ίδιοι, και όλοι οι προηγούμενοι που επιστρέφουν αναστατωμένοι.)
+[TUTTI]
+1| Ne appellaste?… Che volete?
+   en: You called us?… What do you want?
+   el: Μας καλέσατε;… Τι θέλετε;
+~ (additando Violetta che abbattuta si appoggia al tavolino)
+   en: (pointing to Violetta, who leans, crushed, against the table)
+   el: (δείχνοντας τη Βιολέτα που, καταρρακωμένη, στηρίζεται στο τραπεζάκι)
+[ALFREDO]
+2| Questa donna conoscete?
+   en: Do you know this woman?
+   el: Γνωρίζετε αυτή τη γυναίκα;
+[TUTTI]
+3| Chi?… Violetta?
+   en: Who?… Violetta?
+   el: Ποια;… Τη Βιολέτα;
+[ALFREDO]
+4| Che facesse
+   en: What she has done
+   el: Το τι έκανε
+5| non sapete?
+   en: you do not know?
+   el: δεν ξέρετε;
+[VIOLETTA]
+6| Ah, taci…
+   en: Ah, be silent…
+   el: Αχ, σώπα…
+[TUTTI]
+7| No.
+   en: No.
+   el: Όχι.
+[ALFREDO]
+8| Ogni suo aver tal femmina
+   en: All that she owned, this woman
+   el: Όλα τα υπάρχοντά της αυτή η γυναίκα
+9| per amor mio sperdea…
+   en: squandered for love of me…
+   el: για τον έρωτά μου τα σκόρπισε…
+10| Io cieco, vile, misero,
+   en: I, blind, base, wretched,
+   el: Κι εγώ τυφλός, ποταπός, άθλιος,
+11| tutto accettar potea,
+   en: could accept it all,
+   el: μπορούσα να τα δεχτώ όλα,
+12| ma è tempo ancora!… Tergermi
+   en: but there is still time!… To cleanse myself
+   el: μα υπάρχει ακόμη καιρός!… Να καθαριστώ
+13| da tanta macchia bramo…
+   en: of such a stain I long…
+   el: από τέτοια κηλίδα ποθώ…
+14| qui testimon vi chiamo
+   en: I call you here to witness
+   el: εδώ σας καλώ μάρτυρες
+15| che qui pagata io l'ho.
+   en: that here I have paid her.
+   el: ότι εδώ την πλήρωσα.
+~ (Getta con furente sprezzo una borsa ai piedi di Violetta, che sviene tra le braccia di Flora e del Dottore. In tal momento entra il padre.)
+   en: (With furious contempt he throws a purse at Violetta's feet; she faints into the arms of Flora and the Doctor. At that moment his father enters.)
+   el: (Με έξαλλη περιφρόνηση πετά ένα πουγκί στα πόδια της Βιολέτας, που λιποθυμά στην αγκαλιά της Φλόρας και του Γιατρού. Εκείνη τη στιγμή μπαίνει ο πατέρας.)

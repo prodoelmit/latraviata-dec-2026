@@ -1,0 +1,310 @@
+title: Dell'invito trascorsa è già l'ora
+title.en: The hour of the invitation is already past
+title.el: Η ώρα της πρόσκλησης έχει πια περάσει
+act: 1
+scene: Atto primo, scene 1–2
+chorus: onstage
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+% Coro I are already with Violetta; Coro II are the guests who arrive.
+~ (Salotto in casa di Violetta. Nel fondo è la porta che mette ad altra sala; ve ne sono altre due laterali; a sinistra, un caminetto con sopra uno specchio. Nel mezzo è una tavola riccamente imbandita.)
+   en: (A drawing room in Violetta's house. At the back is the door leading to another room; there are two more at the sides; on the left, a fireplace with a mirror above it. In the middle is a richly laid table.)
+   el: (Σαλόνι στο σπίτι της Βιολέτας. Στο βάθος η πόρτα που οδηγεί σε άλλη αίθουσα· δύο ακόμη στα πλάγια· αριστερά, ένα τζάκι με καθρέφτη από πάνω. Στη μέση ένα πλούσια στρωμένο τραπέζι.)
+~ (Violetta, seduta sopra un divano, sta discorrendo col Dottore e con alcuni amici, mentre altri vanno ad incontrare quelli che sopraggiungono, tra i quali sono il Barone e Flora al braccio del Marchese.)
+   en: (Violetta, seated on a sofa, is conversing with the Doctor and some friends, while others go to meet the new arrivals, among whom are the Baron and Flora on the Marquis's arm.)
+   el: (Η Βιολέτα, καθισμένη σε έναν καναπέ, συζητά με τον Γιατρό και μερικούς φίλους, ενώ άλλοι πηγαίνουν να υποδεχτούν όσους καταφθάνουν, ανάμεσά τους ο Βαρόνος και η Φλόρα στο μπράτσο του Μαρκησίου.)
+
+[CORO-1]
+1| Dell'invito trascorsa è già l'ora…
+   en: The hour of the invitation is already past…
+   el: Η ώρα της πρόσκλησης έχει πια περάσει…
+2| Voi tardaste…
+   en: You are late…
+   el: Αργήσατε…
+[CORO-2]
+3| Giocammo da Flora,
+   en: We were gambling at Flora's,
+   el: Παίζαμε χαρτιά στης Φλόρας,
+4| e giocando quell'ore volâr.
+   en: and as we played the hours flew by.
+   el: και με το παιχνίδι πέταξαν οι ώρες.
+
+~ (Andando loro incontro)
+   en: (Going to meet them)
+   el: (Πηγαίνοντας να τους υποδεχτεί)
+[VIOLETTA]
+5| Flora, amici, la notte che resta
+   en: Flora, friends, what is left of the night,
+   el: Φλόρα, φίλοι, τη νύχτα που απομένει
+6| d'altre gioie qui fate brillar…
+   en: make it shine here with further joys…
+   el: κάντε την εδώ να λάμψει με άλλες χαρές…
+7| Fra le tazze è più viva la festa…
+   en: Among the glasses the party is livelier…
+   el: Με τα ποτήρια η γιορτή ζωντανεύει…
+[FLORA + MARCHESE]
+8| E goder voi potete?
+   en: And are you able to enjoy yourself?
+   el: Και μπορείτε εσείς να διασκεδάζετε;
+[VIOLETTA]
+9| Lo voglio;
+   en: I want to;
+   el: Το θέλω·
+10| al piacer m'affido, ed io soglio
+   en: I give myself to pleasure, and I am used
+   el: αφήνομαι στην ηδονή, και συνηθίζω
+11| col tal farmaco i mali sopir.
+   en: to soothing my ills with that medicine.
+   el: μ' αυτό το φάρμακο να γλυκαίνω τους πόνους μου.
+[TUTTI]
+12| Sì, la vita s'addoppia al gioir.
+   en: Yes, life is doubled by enjoyment.
+   el: Ναι, η ζωή διπλασιάζεται με τη χαρά.
+
+~ (Detti, il Visconte Gastone de Letorières, Alfredo Germont. Servi affaccendati intorno alla mensa.)
+   en: (The same; Viscount Gastone de Letorières, Alfredo Germont. Servants busy around the table.)
+   el: (Οι ίδιοι, ο υποκόμης Γκαστόνε ντε Λετοριέρ, ο Αλφρέντο Ζερμόν. Υπηρέτες απασχολημένοι γύρω από το τραπέζι.)
+~ (entrando con Alfredo)
+   en: (entering with Alfredo)
+   el: (μπαίνοντας με τον Αλφρέντο)
+[GASTONE]
+13| In Alfredo Germont, o signora,
+   en: In Alfredo Germont, my lady,
+   el: Στο πρόσωπο του Αλφρέντο Ζερμόν, κυρία,
+14| ecco un altro che molto vi onora;
+   en: here is another who greatly honours you;
+   el: ιδού ένας ακόμη που πολύ σας τιμά·
+15| pochi amici a lui simili sono.
+   en: few friends are the equal of him.
+   el: λίγοι φίλοι είναι σαν κι αυτόν.
+~ (Dà la mano ad Alfredo, che gliela bacia.)
+   en: (She gives her hand to Alfredo, who kisses it.)
+   el: (Δίνει το χέρι της στον Αλφρέντο, που το φιλά.)
+[VIOLETTA]
+16| Mio Visconte, mercé di tal dono.
+   en: My dear Viscount, thank you for such a gift.
+   el: Υποκόμη μου, ευχαριστώ για τέτοιο δώρο.
+[MARCHESE]
+17| Caro Alfredo…
+   en: Dear Alfredo…
+   el: Αγαπητέ Αλφρέντο…
+[ALFREDO]
+18| Marchese…
+   en: Marquis…
+   el: Μαρκήσιε…
+~ (Si stringono la mano.)
+   en: (They shake hands.)
+   el: (Σφίγγουν τα χέρια.)
+~ (ad Alfredo)
+   en: (to Alfredo)
+   el: (στον Αλφρέντο)
+[GASTONE]
+19| T'ho detto:
+   en: I told you:
+   el: Σου το είπα:
+20| l'amistà qui s'intreccia al diletto.
+   en: here friendship is entwined with pleasure.
+   el: εδώ η φιλία πλέκεται με την απόλαυση.
+~ (I servi frattanto avranno imbandito le vivande.)
+   en: (Meanwhile the servants have set out the food.)
+   el: (Στο μεταξύ οι υπηρέτες έχουν σερβίρει τα φαγητά.)
+~ (ai servi)
+   en: (to the servants)
+   el: (στους υπηρέτες)
+[VIOLETTA]
+21| Pronto è tutto?
+   en: Is everything ready?
+   el: Είναι όλα έτοιμα;
+~ (Un servo accenna di sì.)
+   en: (A servant nods yes.)
+   el: (Ένας υπηρέτης γνέφει ναι.)
+22| Miei cari, sedete:
+   en: My dear friends, be seated:
+   el: Αγαπητοί μου, καθίστε:
+23| è al convito che s'apre ogni cor.
+   en: it is at the banquet that every heart opens.
+   el: στο συμπόσιο ανοίγει κάθε καρδιά.
+[TUTTI]
+24| Ben diceste… le cure segrete
+   en: Well said… secret cares
+   el: Καλά τα είπατε… τις κρυφές έγνοιες
+25| fuga sempre l'amico licor.
+   en: are always put to flight by the friendly wine.
+   el: τις διώχνει πάντα το φιλικό κρασί.
+~ (Siedono in modo che Violetta resti tra Alfredo e Gastone, di fronte vi sarà Flora, tra il Marchese ed il Barone, gli altri siedono a piacere. V'ha un momento di silenzio; frattanto passano i piatti, e Violetta e Gastone parlano sottovoce tra loro, poi:)
+   en: (They sit so that Violetta is between Alfredo and Gastone; opposite will be Flora, between the Marquis and the Baron; the others sit as they please. There is a moment of silence; meanwhile the dishes are passed round, and Violetta and Gastone talk in low voices to each other, then:)
+   el: (Κάθονται έτσι ώστε η Βιολέτα να βρίσκεται ανάμεσα στον Αλφρέντο και τον Γκαστόνε, απέναντι θα είναι η Φλόρα, ανάμεσα στον Μαρκήσιο και τον Βαρόνο, οι υπόλοιποι κάθονται όπως θέλουν. Μια στιγμή σιωπής· στο μεταξύ περνούν τα πιάτα, και η Βιολέτα με τον Γκαστόνε μιλούν χαμηλόφωνα μεταξύ τους, έπειτα:)
+~ (piano, a Violetta)
+   en: (softly, to Violetta)
+   el: (σιγά, στη Βιολέτα)
+[GASTONE]
+26| Sempre Alfredo a voi pensa.
+   en: Alfredo thinks of you constantly.
+   el: Ο Αλφρέντο σας σκέφτεται διαρκώς.
+[VIOLETTA]
+27| Scherzate?
+   en: You are joking?
+   el: Αστειεύεστε;
+[GASTONE]
+28| Egra foste, e ogni dì con affanno
+   en: You were ill, and every day, anxious,
+   el: Ήσασταν άρρωστη, και κάθε μέρα με αγωνία
+29| qui volò, di voi chiese.
+   en: he hurried here and asked after you.
+   el: έτρεχε εδώ και ρωτούσε για σας.
+[VIOLETTA]
+30| Cessate.
+   en: Stop it.
+   el: Πάψτε.
+31| Nulla son io per lui.
+   en: I am nothing to him.
+   el: Δεν είμαι τίποτα γι' αυτόν.
+[GASTONE]
+32| Non v'inganno.
+   en: I am not deceiving you.
+   el: Δεν σας ξεγελώ.
+~ (Ad Alfredo)
+   en: (To Alfredo)
+   el: (Στον Αλφρέντο)
+[VIOLETTA]
+33| Vero è dunque?… Onde ciò? Nol comprendo.
+   en: So it is true?… Why is that? I don't understand it.
+   el: Είναι λοιπόν αλήθεια;… Και γιατί; Δεν το καταλαβαίνω.
+~ (sospirando)
+   en: (sighing)
+   el: (αναστενάζοντας)
+[ALFREDO]
+34| Sì, egli è ver.
+   en: Yes, it is true.
+   el: Ναι, είναι αλήθεια.
+~ (ad Alfredo)
+   en: (to Alfredo)
+   el: (στον Αλφρέντο)
+[VIOLETTA]
+35| Le mie grazie vi rendo.
+   en: I give you my thanks.
+   el: Σας ευχαριστώ.
+36| Voi, Barone, non feste altrettanto…
+   en: You, Baron, did not do as much…
+   el: Εσείς, Βαρόνε, δεν κάνατε το ίδιο…
+[BARONE]
+37| Vi conosco da un anno soltanto.
+   en: I have known you for only a year.
+   el: Σας γνωρίζω μόλις έναν χρόνο.
+[VIOLETTA]
+38| Ed ei solo da qualche minuto.
+   en: And he for only a few minutes.
+   el: Κι εκείνος μόνο λίγα λεπτά.
+~ (piano al Barone)
+   en: (softly to the Baron)
+   el: (σιγά στον Βαρόνο)
+[FLORA]
+39| Meglio fora se aveste taciuto.
+   en: It would have been better if you had kept quiet.
+   el: Θα ήταν καλύτερα να είχατε σωπάσει.
+~ (piano a Flora)
+   en: (softly to Flora)
+   el: (σιγά στη Φλόρα)
+[BARONE]
+40| M'è increscioso quel giovin…
+   en: I find that young man irksome…
+   el: Μου είναι ενοχλητικός αυτός ο νέος…
+[FLORA]
+41| Perché?
+   en: Why?
+   el: Γιατί;
+42| A me invece simpatico egli è.
+   en: I, on the contrary, find him likeable.
+   el: Εμένα, αντίθετα, μου είναι συμπαθής.
+~ (ad Alfredo)
+   en: (to Alfredo)
+   el: (στον Αλφρέντο)
+[GASTONE]
+43| E tu dunque non apri più bocca?
+   en: So you won't open your mouth any more?
+   el: Κι εσύ λοιπόν δεν θα ξανανοίξεις το στόμα σου;
+~ (a Violetta)
+   en: (to Violetta)
+   el: (στη Βιολέτα)
+[MARCHESE]
+44| È a madama che scuoterlo tocca…
+   en: It is up to Madame to rouse him…
+   el: Στην κυρία πέφτει να τον ταρακουνήσει…
+~ (Mesce ad Alfredo.)
+   en: (She pours wine for Alfredo.)
+   el: (Βάζει κρασί στον Αλφρέντο.)
+[VIOLETTA]
+45| Sarò l'Ebe che versa.
+   en: I shall be Hebe, who pours.
+   el: Θα γίνω η Ήβη που κερνά.
+~ (con galanteria)
+   en: (gallantly)
+   el: (με ευγενική φιλοφροσύνη)
+[ALFREDO]
+46| E ch'io bramo
+   en: And I wish you
+   el: Κι εγώ σας εύχομαι
+47| immortal come quella.
+   en: to be immortal like her.
+   el: να είστε αθάνατη όπως εκείνη.
+[TUTTI]
+48| Beviamo.
+   en: Let us drink.
+   el: Ας πιούμε.
+[GASTONE]
+49| O Barone, né un verso, né un viva
+   en: Baron, have you not a verse, not a toast
+   el: Βαρόνε, ούτε ένα στιχάκι, ούτε μια πρόποση
+50| troverete in quest'ora giuliva?
+   en: to offer in this joyful hour?
+   el: δεν θα βρείτε αυτή τη χαρούμενη ώρα;
+~ (Il Barone accenna di no.)
+   en: (The Baron shakes his head.)
+   el: (Ο Βαρόνος γνέφει όχι.)
+51| Dunque a te…
+   en: Then it falls to you…
+   el: Τότε σειρά σου…
+~ (ad Alfredo)
+   en: (to Alfredo)
+   el: (στον Αλφρέντο)
+[TUTTI]
+52| Sì, sì, un brindisi.
+   en: Yes, yes, a drinking song.
+   el: Ναι, ναι, ένα τραγούδι της πρόποσης.
+[ALFREDO]
+53| L'estro
+   en: Inspiration
+   el: Η έμπνευση
+54| non m'arride…
+   en: does not favour me…
+   el: δεν μου χαμογελά…
+[GASTONE]
+55| E non se' tu maestro?
+   en: And are you not a master of it?
+   el: Μα δεν είσαι μάστορας σ' αυτό;
+~ (a Violetta)
+   en: (to Violetta)
+   el: (στη Βιολέτα)
+[ALFREDO]
+56| Vi fia grato?
+   en: Would it please you?
+   el: Θα σας ήταν ευχάριστο;
+[VIOLETTA]
+57| Sì.
+   en: Yes.
+   el: Ναι.
+~ (S'alza.)
+   en: (He rises.)
+   el: (Σηκώνεται.)
+[ALFREDO]
+58| Sì?… L'ho già in cor.
+   en: Yes?… I have it already in my heart.
+   el: Ναι;… Το έχω ήδη στην καρδιά.
+[MARCHESE]
+59| Dunque attenti…
+   en: So pay attention…
+   el: Προσοχή λοιπόν…
+[TUTTI]
+60| Sì, attenti al cantor.
+   en: Yes, attention to the singer.
+   el: Ναι, ας προσέξουμε τον τραγουδιστή.

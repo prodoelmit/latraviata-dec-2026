@@ -1,0 +1,287 @@
+title: Un dì, felice, eterea
+title.en: One day, happy and ethereal
+title.el: Μια μέρα, ευτυχισμένη, αιθέρια
+act: 1
+scene: Atto primo, scena 3
+chorus: waiting
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+% Context only for the chorus: they are in the other room and return for "Si ridesta".
+~ (Violetta, Alfredo e Gastone a tempo.)
+   en: (Violetta, Alfredo, and Gastone in due course.)
+   el: (Η Βιολέτα, ο Αλφρέντο και, στην ώρα του, ο Γκαστόνε.)
+~ (guardandosi allo specchio)
+   en: (looking at herself in the mirror)
+   el: (κοιτάζοντας τον εαυτό της στον καθρέφτη)
+[VIOLETTA]
+1| Oh qual pallor!…
+   en: Oh, how pale I am!…
+   el: Ω, τι χλωμάδα!…
+~ (Volgendosi, s'accorge d'Alfredo.)
+   en: (Turning round, she notices Alfredo.)
+   el: (Γυρίζοντας, αντιλαμβάνεται τον Αλφρέντο.)
+2| Voi qui!…
+   en: You here!…
+   el: Εσείς εδώ!…
+[ALFREDO]
+3| Cessata è l'ansia
+   en: Has the distress
+   el: Πέρασε η αδιαθεσία
+4| che vi turbò?
+   en: that troubled you passed?
+   el: που σας τάραξε;
+[VIOLETTA]
+5| Sto meglio.
+   en: I am better.
+   el: Είμαι καλύτερα.
+[ALFREDO]
+6| Ah, in cotal guisa
+   en: Ah, living like this
+   el: Αχ, μ' αυτόν τον τρόπο
+7| v'ucciderete… aver v'è duopo cura
+   en: you will kill yourself… you must take care
+   el: θα σκοτωθείτε… πρέπει να φροντίζετε
+8| dell'esser vostro…
+   en: of your health…
+   el: τον εαυτό σας…
+[VIOLETTA]
+9| E lo potrei?
+   en: And could I?
+   el: Και θα μπορούσα;
+[ALFREDO]
+10| Se mia
+   en: If you were
+   el: Αν ήσασταν
+11| foste, custode io veglierei pe' vostri
+   en: mine, I would watch as guardian
+   el: δική μου, θα αγρυπνούσα φύλακας
+12| soavi dì.
+   en: over your sweet days.
+   el: στις γλυκές σας μέρες.
+[VIOLETTA]
+13| Che dite?… Ha forse alcuno
+   en: What are you saying?… Does anyone, perhaps,
+   el: Τι λέτε;… Μήπως νοιάζεται κανείς
+14| cura di me?
+   en: care about me?
+   el: για μένα;
+~ (con fuoco)
+   en: (ardently)
+   el: (με θέρμη)
+[ALFREDO]
+15| Perché nessuno al mondo
+   en: Because no one in the world
+   el: Επειδή κανείς στον κόσμο
+16| v'ama…
+   en: loves you…
+   el: δεν σας αγαπά…
+[VIOLETTA]
+17| Nessun?
+   en: No one?
+   el: Κανείς;
+[ALFREDO]
+18| Tranne sol io.
+   en: Except me alone.
+   el: Εκτός μόνο από μένα.
+~ (ridendo)
+   en: (laughing)
+   el: (γελώντας)
+[VIOLETTA]
+19| Gli è vero!…
+   en: That's true!…
+   el: Αλήθεια!…
+20| Sì grande amor dimenticato avea…
+   en: I had forgotten so great a love…
+   el: Τόσο μεγάλο έρωτα τον είχα ξεχάσει…
+[ALFREDO]
+21| Ridete?… E in voi v'ha un core?…
+   en: You laugh?… And have you a heart within you?…
+   el: Γελάτε;… Και υπάρχει μέσα σας καρδιά;…
+[VIOLETTA]
+22| Un cor?… Sì… forse… e a che lo richiedete?
+   en: A heart?… Yes… perhaps… and why do you ask?
+   el: Καρδιά;… Ναι… ίσως… και γιατί το ρωτάτε;
+[ALFREDO]
+23| Ah, se ciò fosse, non potreste allora
+   en: Ah, if you had, you could not then
+   el: Αχ, αν υπήρχε, δεν θα μπορούσατε τότε
+24| celiar.
+   en: make fun.
+   el: να αστειεύεστε.
+[VIOLETTA]
+25| Dite davvero?…
+   en: Are you serious?…
+   el: Μιλάτε σοβαρά;…
+[ALFREDO]
+26| Io non v'inganno.
+   en: I am not deceiving you.
+   el: Δεν σας ξεγελώ.
+[VIOLETTA]
+27| Da molto è che mi amate?
+   en: Have you loved me for long?
+   el: Πολύν καιρό με αγαπάτε;
+[ALFREDO]
+28| Ah sì, da un anno.
+   en: Ah yes, for a year.
+   el: Αχ ναι, έναν χρόνο.
+29| Un dì, felice, eterea,
+   en: One day, happy and ethereal,
+   el: Μια μέρα, ευτυχισμένη, αιθέρια,
+30| mi balenaste innante,
+   en: you flashed before me,
+   el: αστράψατε μπροστά μου,
+31| e da quel dì tremante
+   en: and since that day, trembling,
+   el: κι από εκείνη τη μέρα, τρέμοντας,
+32| vissi d'ignoto amor.
+   en: I have lived on a love unknown.
+   el: έζησα με έναν άγνωστο έρωτα.
+33| Di quell'amor ch'è palpito
+   en: On that love which is the heartbeat
+   el: Μ' εκείνον τον έρωτα που είναι ο παλμός
+34| dell'universo intero,
+   en: of the whole universe,
+   el: ολόκληρου του σύμπαντος,
+35| misterïoso, altero,
+   en: mysterious, lofty,
+   el: μυστηριώδης, υπέρτατος,
+36| croce e delizia al cor.
+   en: torment and delight to the heart.
+   el: σταυρός και ηδονή για την καρδιά.
+[VIOLETTA]
+37| Ah, se ciò è ver, fuggitemi…
+   en: Ah, if that is true, flee from me…
+   el: Αχ, αν είναι αλήθεια, φύγετε μακριά μου…
+38| Solo amistade io v'offro:
+   en: I offer you only friendship:
+   el: Μόνο φιλία σας προσφέρω:
+39| amar non so, né soffro
+   en: I do not know how to love, nor can I bear
+   el: να αγαπώ δεν ξέρω, ούτε αντέχω
+40| un così eroico amor.
+   en: so heroic a love.
+   el: έναν τόσο ηρωικό έρωτα.
+41| Io sono franca, ingenua;
+   en: I am frank, artless;
+   el: Είμαι ειλικρινής, απλοϊκή·
+42| altra cercar dovete;
+   en: you must seek another woman;
+   el: άλλη πρέπει να αναζητήσετε·
+43| non arduo troverete
+   en: then you will not find it hard
+   el: δεν θα σας είναι τότε δύσκολο
+44| dimenticarmi allor.
+   en: to forget me.
+   el: να με ξεχάσετε.
+~ (Si presenta sulla porta di mezzo.)
+   en: (He appears at the middle door.)
+   el: (Εμφανίζεται στη μεσαία πόρτα.)
+[GASTONE]
+45| Ebben?… Che diavol fate?
+   en: Well?… What the devil are you doing?
+   el: Λοιπόν;… Τι διάολο κάνετε;
+[VIOLETTA]
+46| Si folleggiava…
+   en: We were talking nonsense…
+   el: Λέγαμε τρέλες…
+[GASTONE]
+47| Ah! ah!… Sta ben… restate.
+   en: Ha! ha!… Very well… stay.
+   el: Α! α!… Καλά… μείνετε.
+~ (Rientra.)
+   en: (He goes back in.)
+   el: (Ξαναμπαίνει μέσα.)
+~ (ad Alfredo)
+   en: (to Alfredo)
+   el: (στον Αλφρέντο)
+[VIOLETTA]
+48| Amor dunque non più… Vi garba il patto?
+   en: So, no more of love… Does the bargain suit you?
+   el: Λοιπόν, όχι πια έρωτας… Σας αρέσει η συμφωνία;
+[ALFREDO]
+49| Io v'obbedisco… Parto…
+   en: I obey you… I am leaving…
+   el: Σας υπακούω… Φεύγω…
+~ (per andarsene)
+   en: (about to go)
+   el: (κάνοντας να φύγει)
+[VIOLETTA]
+50| A tal giungeste?
+   en: Has it come to that?
+   el: Ως εκεί φτάσατε;
+~ (Si toglie un fior dal seno.)
+   en: (She takes a flower from her bosom.)
+   el: (Βγάζει ένα λουλούδι από το στήθος της.)
+51| Prendete questo fiore.
+   en: Take this flower.
+   el: Πάρτε αυτό το λουλούδι.
+[ALFREDO]
+52| Perché?
+   en: Why?
+   el: Γιατί;
+[VIOLETTA]
+53| Per riportarlo…
+   en: To bring it back…
+   el: Για να το φέρετε πίσω…
+~ (tornando)
+   en: (returning)
+   el: (γυρίζοντας)
+[ALFREDO]
+54| Quando?
+   en: When?
+   el: Πότε;
+[VIOLETTA]
+55| Quando
+   en: When
+   el: Όταν
+56| sarà appassito.
+   en: it has withered.
+   el: θα έχει μαραθεί.
+[ALFREDO]
+57| Oh ciel! Domani…
+   en: Oh heaven! Tomorrow…
+   el: Ω ουρανέ! Αύριο…
+[VIOLETTA]
+58| Ebbene, domani.
+   en: Very well, tomorrow.
+   el: Καλά λοιπόν, αύριο.
+~ (Prende con trasporto il fiore.)
+   en: (He takes the flower with rapture.)
+   el: (Παίρνει με έξαψη το λουλούδι.)
+[ALFREDO]
+59| Io son felice!
+   en: I am happy!
+   el: Είμαι ευτυχισμένος!
+[VIOLETTA]
+60| D'amarmi dite ancora?
+   en: Do you still say that you love me?
+   el: Λέτε ακόμη πως με αγαπάτε;
+~ (per partire)
+   en: (about to leave)
+   el: (κάνοντας να φύγει)
+[ALFREDO]
+61| Oh, quanto v'amo!…
+   en: Oh, how much I love you!…
+   el: Ω, πόσο σας αγαπώ!…
+[VIOLETTA]
+62| Partite?
+   en: Are you going?
+   el: Φεύγετε;
+~ (tornando a lei e baciandole la mano)
+   en: (returning to her and kissing her hand)
+   el: (ξαναγυρίζοντας κοντά της και φιλώντας της το χέρι)
+[ALFREDO]
+63| Parto.
+   en: I am going.
+   el: Φεύγω.
+[VIOLETTA]
+64| Addio.
+   en: Goodbye.
+   el: Αντίο.
+[ALFREDO]
+65| Di più non bramo.
+   en: I ask for nothing more.
+   el: Δεν ποθώ τίποτα περισσότερο.
+~ (Esce.)
+   en: (He leaves.)
+   el: (Βγαίνει.)

@@ -1,0 +1,270 @@
+title: Alfredo!… Voi!…
+title.en: Alfredo!… You!…
+title.el: Αλφρέντο!… Εσείς!…
+act: 2
+scene: Atto secondo, scena 12
+chorus: onstage
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+~ (Detti, ed Alfredo, quindi Violetta col Barone. Un servo a tempo.)
+   en: (The same, and Alfredo, then Violetta with the Baron. A servant in due course.)
+   el: (Οι ίδιοι, και ο Αλφρέντο, έπειτα η Βιολέτα με τον Βαρόνο. Ένας υπηρέτης στην ώρα του.)
+[TUTTI]
+1| Alfredo!… Voi!…
+   en: Alfredo!… You!…
+   el: Αλφρέντο!… Εσείς!…
+[ALFREDO]
+2| Sì, amici…
+   en: Yes, my friends…
+   el: Ναι, φίλοι…
+[FLORA]
+3| Violetta?
+   en: And Violetta?
+   el: Η Βιολέτα;
+[ALFREDO]
+4| Non ne so.
+   en: I know nothing of her.
+   el: Δεν ξέρω γι' αυτήν.
+[TUTTI]
+5| Ben disinvolto!… Bravo!… Or via, giuocar si può.
+   en: How very nonchalant!… Bravo!… Come now, we can play.
+   el: Τι άνεση!… Μπράβο!… Εμπρός λοιπόν, μπορούμε να παίξουμε.
+~ (Gastone si pone a tagliare, Alfredo ed altri puntano. Violetta entra al braccio del Barone.)
+   en: (Gastone begins to deal; Alfredo and others place their stakes. Violetta enters on the Baron's arm.)
+   el: (Ο Γκαστόνε αρχίζει να μοιράζει, ο Αλφρέντο και άλλοι ποντάρουν. Η Βιολέτα μπαίνει στο μπράτσο του Βαρόνου.)
+~ (andandole incontro)
+   en: (going to meet her)
+   el: (πηγαίνοντας να τη συναντήσει)
+[FLORA]
+6| Qui desiata giungi.
+   en: You arrive here much longed for.
+   el: Φτάνετε εδώ πολυπόθητη.
+[VIOLETTA]
+7| Cessi al cortese invito.
+   en: I yielded to your kind invitation.
+   el: Υποχώρησα στην ευγενική σας πρόσκληση.
+[FLORA]
+8| Grata vi son, Barone, d'averlo pur gradito.
+   en: I am grateful to you, Baron, for accepting it too.
+   el: Σας ευγνωμονώ, Βαρόνε, που τη δεχτήκατε κι εσείς.
+~ (piano a Violetta)
+   en: (softly to Violetta)
+   el: (σιγά στη Βιολέτα)
+[BARONE]
+9| (Germont è qui! Il vedete!)
+   en: (Germont is here! You see him!)
+   el: (Ο Ζερμόν είναι εδώ! Τον βλέπετε!)
+[VIOLETTA]
+10| (Ciel!… Gli è vero.) Il vedo.
+   en: (Heavens!… It's true.) I see him.
+   el: (Ουρανέ!… Αλήθεια είναι.) Τον βλέπω.
+~ (cupo)
+   en: (darkly)
+   el: (σκοτεινά)
+[BARONE]
+11| Da voi non un sol detto si volga a questo Alfredo.
+   en: Let not a single word from you be addressed to this Alfredo.
+   el: Ούτε μία λέξη από εσάς να μην απευθυνθεί σ' αυτόν τον Αλφρέντο.
+[VIOLETTA]
+12| (Ah, perché venni, incauta! Pietà di me, gran Dio!)
+   en: (Ah, why did I come, so rash! Have pity on me, great God!)
+   el: (Αχ, γιατί ήρθα, απερίσκεπτη! Ελέησέ με, μεγάλε Θεέ!)
+~ (a Violetta, facendola sedere presso di sé sul divano)
+   en: (to Violetta, seating her beside her on the sofa)
+   el: (στη Βιολέτα, βάζοντάς τη να καθίσει δίπλα της στον καναπέ)
+[FLORA]
+13| Meco t'assidi; narrami… quai novità vegg'io?
+   en: Sit with me; tell me… what is this new turn I see?
+   el: Κάθισε μαζί μου· πες μου… τι νέα είναι αυτά που βλέπω;
+~ (Il Dottore si avvicina ad esse, che sommessamente conversano. Il Marchese si trattiene a parte col Barone, Gastone taglia, Alfredo ed altri puntano, altri passeggiano.)
+   en: (The Doctor approaches the two women, who converse in low voices. The Marquis stays apart with the Baron, Gastone deals, Alfredo and others stake, others stroll about.)
+   el: (Ο Γιατρός πλησιάζει τις δύο γυναίκες, που συνομιλούν χαμηλόφωνα. Ο Μαρκήσιος στέκεται παράμερα με τον Βαρόνο, ο Γκαστόνε μοιράζει, ο Αλφρέντο και άλλοι ποντάρουν, άλλοι περπατούν.)
+[ALFREDO]
+14| Un quattro!
+   en: A four!
+   el: Ένα τεσσάρι!
+[GASTONE]
+15| Ancora hai vinto!
+   en: You've won again!
+   el: Πάλι κέρδισες!
+~ (Punta e vince.)
+   en: (He stakes and wins.)
+   el: (Ποντάρει και κερδίζει.)
+[ALFREDO]
+16| Sfortuna nell'amore
+   en: Bad luck in love
+   el: Ατυχία στον έρωτα
+17| vale fortuna al giuoco!…
+   en: means good luck at cards!…
+   el: σημαίνει τύχη στο παιχνίδι!…
+[TUTTI]
+18| È sempre vincitore!…
+   en: He keeps on winning!…
+   el: Συνέχεια κερδίζει!…
+[ALFREDO]
+19| Oh, vincerò stasera; e l'oro guadagnato
+   en: Oh, I shall win tonight; and with the gold I gain
+   el: Ω, απόψε θα κερδίσω· και με το χρυσάφι που θα πάρω
+20| poscia a goder tra' campi ritornerò beato.
+   en: I shall then go back to the country to enjoy it, a happy man.
+   el: θα γυρίσω έπειτα ευτυχισμένος στην εξοχή να το χαρώ.
+[FLORA]
+21| Solo?
+   en: Alone?
+   el: Μόνος;
+[ALFREDO]
+22| No, no, con tale che vi fu meco ancor,
+   en: No, no, with the one who was there with me before,
+   el: Όχι, όχι, με εκείνη που ήταν κι άλλοτε εκεί μαζί μου,
+23| poi mi sfuggia…
+   en: and then fled from me…
+   el: κι ύστερα μου ξέφυγε…
+[VIOLETTA]
+24| (Mio Dio!…)
+   en: (My God!…)
+   el: (Θεέ μου!…)
+~ (Ad Alfredo, indicando Violetta)
+   en: (To Alfredo, pointing to Violetta)
+   el: (Στον Αλφρέντο, δείχνοντας τη Βιολέτα)
+[GASTONE]
+25| (Pietà di lei!)
+   en: (Have pity on her!)
+   el: (Λυπήσου την!)
+~ (ad Alfredo, con mal frenata ira)
+   en: (to Alfredo, with ill-restrained anger)
+   el: (στον Αλφρέντο, με οργή που μόλις συγκρατεί)
+[BARONE]
+26| Signor!
+   en: Sir!
+   el: Κύριε!
+~ (al Barone)
+   en: (to the Baron)
+   el: (στον Βαρόνο)
+[VIOLETTA]
+27| (Frenatevi, o vi lascio.)
+   en: (Control yourself, or I shall leave you.)
+   el: (Συγκρατηθείτε, αλλιώς σας αφήνω.)
+~ (disinvolto)
+   en: (nonchalantly)
+   el: (με άνεση)
+[ALFREDO]
+28| Barone, m'appellaste?
+   en: Baron, did you call me?
+   el: Βαρόνε, με φωνάξατε;
+[BARONE]
+29| Siete in sì gran fortuna, che al giuoco mi tentaste.
+   en: You are in such luck that you have tempted me to play.
+   el: Έχετε τόσο μεγάλη τύχη, που με βάλατε σε πειρασμό να παίξω.
+~ (ironico)
+   en: (ironically)
+   el: (ειρωνικά)
+[ALFREDO]
+30| Sì?… La disfida accetto…
+   en: Really?… I accept the challenge…
+   el: Ναι;… Δέχομαι την πρόκληση…
+[VIOLETTA]
+31| (Che fia? Morir mi sento!)
+   en: (What will happen? I feel I am dying!)
+   el: (Τι θα γίνει; Νιώθω πως πεθαίνω!)
+~ (puntando)
+   en: (staking)
+   el: (ποντάροντας)
+[BARONE]
+32| Cento luigi a destra.
+   en: A hundred louis on the right.
+   el: Εκατό λουδοβίκια δεξιά.
+~ (puntando)
+   en: (staking)
+   el: (ποντάροντας)
+[ALFREDO]
+33| Ed alla manca cento.
+   en: And a hundred on the left.
+   el: Κι εκατό αριστερά.
+[GASTONE]
+34| Un asse… un fante… hai vinto!
+   en: An ace… a jack… you've won!
+   el: Ένας άσος… ένας βαλές… κέρδισες!
+[BARONE]
+35| Il doppio?
+   en: Double?
+   el: Τα διπλά;
+[ALFREDO]
+36| Il doppio sia.
+   en: Double it shall be.
+   el: Ας είναι τα διπλά.
+~ (tagliando)
+   en: (dealing)
+   el: (μοιράζοντας)
+[GASTONE]
+37| Un quattro, un sette.
+   en: A four, a seven.
+   el: Ένα τεσσάρι, ένα εφτάρι.
+[TUTTI]
+38| Ancora!
+   en: Again!
+   el: Πάλι!
+[ALFREDO]
+39| Pur la vittoria è mia!
+   en: Victory is mine once more!
+   el: Και πάλι η νίκη δική μου!
+[CORO]
+40| Bravo davver!… La sorte è tutta per Alfredo!…
+   en: Well done indeed!… Luck is all on Alfredo's side!…
+   el: Μα πραγματικά μπράβο!… Όλη η τύχη είναι με τον Αλφρέντο!…
+[FLORA]
+41| Del villeggiar la spesa farà il Baron, già il vedo.
+   en: The Baron will pay for the stay in the country, I can see it.
+   el: Τα έξοδα της εξοχής θα τα πληρώσει ο Βαρόνος, το βλέπω κιόλας.
+~ (al Barone)
+   en: (to the Baron)
+   el: (στον Βαρόνο)
+[ALFREDO]
+42| Seguite pur.
+   en: Do go on.
+   el: Συνεχίστε λοιπόν.
+[SERVO]
+43| La cena è pronta.
+   en: Supper is ready.
+   el: Το δείπνο είναι έτοιμο.
+[FLORA]
+44| Andiamo.
+   en: Let us go.
+   el: Πάμε.
+~ (avviandosi)
+   en: (setting off)
+   el: (ξεκινώντας)
+[CORO]
+45| Andiamo.
+   en: Let us go.
+   el: Πάμε.
+[ALFREDO]
+46| Se continuar v'aggrada…
+   en: If you care to continue…
+   el: Αν σας ευχαριστεί να συνεχίσουμε…
+~ (tra loro a parte)
+   en: (aside, between themselves)
+   el: (μεταξύ τους, παράμερα)
+[BARONE]
+47| Per ora nol possiamo:
+   en: We cannot for the present:
+   el: Προς το παρόν δεν μπορούμε:
+48| più tardi la rivincita.
+   en: later I will take my revenge.
+   el: αργότερα η ρεβάνς.
+[ALFREDO]
+49| Al gioco che vorrete.
+   en: At whatever game you wish.
+   el: Σε όποιο παιχνίδι θέλετε.
+[BARONE]
+50| Seguiamo gli amici; poscia…
+   en: Let us follow our friends; afterwards…
+   el: Ας ακολουθήσουμε τους φίλους· έπειτα…
+[ALFREDO]
+51| Sarò qual bramerete.
+   en: I shall be as you desire.
+   el: Θα είμαι όπως με επιθυμείτε.
+~ (Tutti entrano nella porta di mezzo: la scena rimane un istante vuota.)
+   en: (All go in through the middle door; the stage remains empty for a moment.)
+   el: (Όλοι μπαίνουν από τη μεσαία πόρτα: η σκηνή μένει για μια στιγμή άδεια.)
+
+@chorus waiting

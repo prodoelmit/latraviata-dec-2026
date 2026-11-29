@@ -1,0 +1,145 @@
+title: Libiam ne' lieti calici
+title.en: Let us drink from the joyful cups
+title.el: Ας πιούμε από τα χαρούμενα ποτήρια
+act: 1
+scene: Atto primo, scena 2 (brindisi)
+chorus: onstage
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+% The three "ex-" comments below only demonstrate the syntax. Delete or replace them.
+@before ex-transition EXAMPLE (transition): describe what the chorus does while this number begins.
+   el: ΠΑΡΑΔΕΙΓΜΑ (μετάβαση): περιγράψτε τι κάνει η χορωδία καθώς αρχίζει αυτό το νούμερο.
+
+[ALFREDO]
+1| Libiam ne' lieti calici
+   en: Let us drink from the joyful cups
+   el: Ας πιούμε από τα χαρούμενα ποτήρια
+2| che la bellezza infiora,
+   en: that beauty adorns with flowers,
+   el: που η ομορφιά στολίζει με άνθη,
+3| e la fuggevol ora
+   en: and may the fleeting hour
+   el: και η φευγαλέα ώρα
+4| s'inebri a voluttà.
+   en: grow drunk with delight.
+   el: ας μεθύσει από ηδονή.
+@note ex-note EXAMPLE (point note): something that happens at exactly this moment.
+   el: ΠΑΡΑΔΕΙΓΜΑ (σημείωση): κάτι που συμβαίνει ακριβώς αυτή τη στιγμή.
+@span ex-span 5..8 EXAMPLE (span): something that goes on during all of these lines.
+   el: ΠΑΡΑΔΕΙΓΜΑ (διάρκεια): κάτι που συνεχίζεται σε όλους αυτούς τους στίχους.
+5|Libiam ne' dolci fremiti
+   en: Let us drink amid the sweet tremors
+   el: Ας πιούμε μες στα γλυκά ρίγη
+6| che suscita l'amore,
+   en: that love awakens,
+   el: που ξυπνά ο έρωτας,
+7| poiché quell'occhio al core
+   en: for those eyes go to the heart
+   el: γιατί αυτό το βλέμμα στην καρδιά
+~ (indicando Violetta)
+   en: (pointing to Violetta)
+   el: (δείχνοντας τη Βιολέτα)
+8| onnipotente va.
+   en: with all-powerful force.
+   el: πηγαίνει παντοδύναμο.
+9| Libiamo, amor fra i calici
+   en: Let us drink: love among the cups
+   el: Ας πιούμε: ο έρωτας ανάμεσα στα ποτήρια
+10| più caldi baci avrà.
+   en: will have warmer kisses.
+   el: θα έχει πιο θερμά φιλιά.
+[TUTTI]
+11| Libiamo, amor fra i calici
+   en: Let us drink: love among the cups
+   el: Ας πιούμε: ο έρωτας ανάμεσα στα ποτήρια
+12| più caldi baci avrà.
+   en: will have warmer kisses.
+   el: θα έχει πιο θερμά φιλιά.
+~ (S'alza)
+   en: (He rises)
+   el: (Σηκώνεται)
+[VIOLETTA]
+13| Tra voi saprò dividere
+   en: Among you I shall be able to share
+   el: Μαζί σας θα ξέρω να μοιράζομαι
+14| il tempo mio giocondo;
+   en: my time of merriment;
+   el: τον χαρούμενο καιρό μου·
+15| tutto è follia nel mondo
+   en: all is folly in the world
+   el: όλα στον κόσμο είναι τρέλα,
+16| ciò che non è piacer.
+   en: that is not pleasure.
+   el: όσα δεν είναι απόλαυση.
+17| Godiam, fugace e rapido
+   en: Let us enjoy ourselves: fleeting and swift
+   el: Ας χαρούμε: φευγαλέα και γοργή
+18| è il gaudio dell'amore;
+   en: is the joy of love;
+   el: είναι η χαρά του έρωτα·
+19| è un fior che nasce e muore,
+   en: it is a flower that blooms and dies,
+   el: είναι ένα άνθος που γεννιέται και πεθαίνει,
+20| né più si può goder.
+   en: and can be enjoyed no more.
+   el: και δεν μπορείς πια να το χαρείς.
+21| Godiam… c'invita un fervido
+   en: Let us enjoy ourselves… a fervent,
+   el: Ας χαρούμε… μας καλεί μια φλογερή,
+22| accento lusinghier.
+   en: flattering voice invites us.
+   el: κολακευτική φωνή.
+[TUTTI]
+23| Godiam… la tazza e il cantico
+   en: Let us enjoy ourselves… the cup and the song
+   el: Ας χαρούμε… το ποτήρι και το τραγούδι
+24| la notte abbella e il riso;
+   en: and laughter make the night beautiful;
+   el: και το γέλιο ομορφαίνουν τη νύχτα·
+25| in questo paradiso
+   en: in this paradise
+   el: σ' αυτόν τον παράδεισο
+26| ne scopre il nuovo dì.
+   en: the new day discovers us.
+   el: μας βρίσκει η νέα μέρα.
+~ (ad Alfredo)
+   en: (to Alfredo)
+   el: (στον Αλφρέντο)
+[VIOLETTA]
+27| La vita è nel tripudio.
+   en: Life lies in revelry.
+   el: Η ζωή είναι στο ξεφάντωμα.
+~ (a Violetta)
+   en: (to Violetta)
+   el: (στη Βιολέτα)
+[ALFREDO]
+28| Quando non s'ami ancora.
+   en: For those not yet in love.
+   el: Όταν δεν αγαπά κανείς ακόμη.
+~ (ad Alfredo)
+   en: (to Alfredo)
+   el: (στον Αλφρέντο)
+[VIOLETTA]
+29| Nol dite a chi l'ignora.
+   en: Don't say that to one who knows nothing of it.
+   el: Μην το λέτε σε κάποια που δεν το γνωρίζει.
+~ (a Violetta)
+   en: (to Violetta)
+   el: (στη Βιολέτα)
+[ALFREDO]
+30| È il mio destin così…
+   en: Such is my fate…
+   el: Αυτή είναι η μοίρα μου…
+[TUTTI]
+31| Godiam… la tazza e il cantico
+   en: Let us enjoy ourselves… the cup and the song
+   el: Ας χαρούμε… το ποτήρι και το τραγούδι
+32| la notte abbella e il riso;
+   en: and laughter make the night beautiful;
+   el: και το γέλιο ομορφαίνουν τη νύχτα·
+33| in questo paradiso
+   en: in this paradise
+   el: σ' αυτόν τον παράδεισο
+34| ne scopra il nuovo dì.
+   en: may the new day discover us.
+   el: ας μας βρει η νέα μέρα.

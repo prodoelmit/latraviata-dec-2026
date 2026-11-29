@@ -1,0 +1,106 @@
+title: Noi siamo zingarelle
+title.en: We are gypsy girls
+title.el: Είμαστε τσιγγανοπούλες
+act: 2
+scene: Atto secondo, scena 10
+chorus: women=onstage men=waiting
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+% The last block is marked "Tutti" in the source; the men (matadors) only enter in the next scene.
+~ (Detti, e molte signore mascherate da zingare, che entrano dalla destra.)
+   en: (The same, and many ladies masked as gypsies, who enter from the right.)
+   el: (Οι ίδιοι, και πολλές κυρίες μεταμφιεσμένες σε τσιγγάνες, που μπαίνουν από δεξιά.)
+[ZINGARE]
+1| Noi siamo zingarelle
+   en: We are gypsy girls
+   el: Είμαστε τσιγγανοπούλες
+2| venute da lontano;
+   en: come from far away;
+   el: που ήρθαμε από μακριά·
+3| d'ognuno sulla mano
+   en: on everyone's hand
+   el: στο χέρι του καθενός
+4| leggiamo l'avvenir.
+   en: we read the future.
+   el: διαβάζουμε το μέλλον.
+5| Se consultiam le stelle
+   en: If we consult the stars,
+   el: Αν συμβουλευτούμε τ' άστρα,
+6| null'avvi a noi d'oscuro,
+   en: nothing is hidden from us,
+   el: τίποτα δεν μας μένει σκοτεινό,
+7| e i casi del futuro
+   en: and the events of the future
+   el: και τα μελλούμενα
+8| possiamo altrui predir.
+   en: we can foretell to others.
+   el: μπορούμε στους άλλους να προβλέψουμε.
+[ZINGARE-1]
+9| Vediamo! Voi, signora,
+   en: Let us see! You, my lady,
+   el: Για να δούμε! Εσείς, κυρία,
+~ (Prendono la mano a Flora e l'osservano.)
+   en: (They take Flora's hand and examine it.)
+   el: (Πιάνουν το χέρι της Φλόρας και το εξετάζουν.)
+10| rivali alquante avete.
+   en: have quite a few rivals.
+   el: έχετε αρκετές αντίζηλους.
+~ (Fanno lo stesso al Marchese.)
+   en: (They do the same to the Marquis.)
+   el: (Κάνουν το ίδιο στον Μαρκήσιο.)
+[ZINGARE-2]
+11| Marchese, voi non siete
+   en: Marquis, you are no
+   el: Μαρκήσιε, εσείς δεν είστε
+12| model di fedeltà.
+   en: model of fidelity.
+   el: υπόδειγμα πίστης.
+~ (al Marchese)
+   en: (to the Marquis)
+   el: (στον Μαρκήσιο)
+[FLORA]
+13| Fate il galante ancora?
+   en: Still playing the gallant?
+   el: Κάνετε ακόμη τον γαλάντη;
+14| Ben, vo' me la paghiate…
+   en: Good, I mean to make you pay for it…
+   el: Ωραία, θέλω να μου το πληρώσετε…
+~ (a Flora)
+   en: (to Flora)
+   el: (στη Φλόρα)
+[MARCHESE]
+15| Che dianci vi pensate?…
+   en: What the deuce are you thinking?…
+   el: Μα τι διάβολο φαντάζεστε;…
+16| L'accusa è falsità.
+   en: The accusation is false.
+   el: Η κατηγορία είναι ψέμα.
+[FLORA]
+17| La volpe lascia il pelo,
+   en: The fox may shed its coat,
+   el: Η αλεπού αλλάζει το τρίχωμα,
+18| non abbandona il vizio…
+   en: but never gives up its vice…
+   el: μα το χούι δεν το αφήνει…
+19| Marchese mio, giudizio…
+   en: My dear Marquis, behave yourself…
+   el: Μαρκήσιέ μου, φρόνιμα…
+20| o vi farò pentir.
+   en: or I shall make you sorry.
+   el: αλλιώς θα σας κάνω να το μετανιώσετε.
+[TUTTI]
+21| Su via, si stenda un velo
+   en: Come now, let a veil be drawn
+   el: Ελάτε τώρα, ας ρίξουμε ένα πέπλο
+22| sui fatti del passato;
+   en: over the deeds of the past;
+   el: στα περασμένα·
+23| già quel ch'è stato è stato,
+   en: what's done is done,
+   el: ό,τι έγινε, έγινε,
+24| badate, badiamo all'avvenir.
+   en: mind, let us mind the future.
+   el: προσέξτε, ας προσέξουμε το μέλλον.
+~ (Flora ed il Marchese si stringono la mano.)
+   en: (Flora and the Marquis shake hands.)
+   el: (Η Φλόρα και ο Μαρκήσιος σφίγγουν τα χέρια.)

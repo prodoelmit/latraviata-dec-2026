@@ -1,0 +1,43 @@
+title: Si ridesta in ciel l'aurora
+title.en: Dawn is reawakening in the sky
+title.el: Ξαναξυπνά στον ουρανό η αυγή
+act: 1
+scene: Atto primo, scena 4
+chorus: onstage
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+~ (Violetta e tutti gli altri che tornano dalla sala riscaldati dalle danze.)
+   en: (Violetta and all the others, returning from the other room, flushed from dancing.)
+   el: (Η Βιολέτα και όλοι οι άλλοι που επιστρέφουν από την αίθουσα, αναψοκοκκινισμένοι από τον χορό.)
+[TUTTI]
+1| Si ridesta in ciel l'aurora,
+   en: Dawn is reawakening in the sky,
+   el: Ξαναξυπνά στον ουρανό η αυγή,
+2| e n'è forza di partir;
+   en: and we are obliged to leave;
+   el: κι είμαστε αναγκασμένοι να φύγουμε·
+3| mercé a voi, gentil signora,
+   en: thanks to you, gracious lady,
+   el: σας ευχαριστούμε, ευγενική κυρία,
+4| di sì splendido gioir.
+   en: for such splendid enjoyment.
+   el: για μια τόσο λαμπρή διασκέδαση.
+5| La città di feste è piena,
+   en: The city is full of festivities,
+   el: Η πόλη είναι γεμάτη γιορτές,
+6| volge il tempo dei piacer;
+   en: the season of pleasures is passing;
+   el: κυλά ο καιρός των απολαύσεων·
+7| nel riposo ancor la lena
+   en: in rest, then, let our strength
+   el: στην ανάπαυση λοιπόν οι δυνάμεις
+8| si ritempri per goder.
+   en: be restored so we may enjoy ourselves.
+   el: ας ανανεωθούν, για να χαρούμε.
+~ (Partono dalla destra.)
+   en: (They leave on the right.)
+   el: (Φεύγουν από τα δεξιά.)
+
+@chorus absent
+
+@after omitted-sempre-libera Not included (no chorus): Violetta, alone, wonders whether this is real love ("È strano… Ah, fors'è lui"), then dismisses the idea and resolves to live free for pleasure ("Sempre libera"). End of Act 1.

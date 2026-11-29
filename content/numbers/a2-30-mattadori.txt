@@ -1,0 +1,145 @@
+title: Di Madride noi siam mattadori
+title.en: We are matadors from Madrid
+title.el: Είμαστε ταυρομάχοι από τη Μαδρίτη
+act: 2
+scene: Atto secondo, scena 11
+chorus: onstage
+source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
+
+~ (Detti, Gastone ed altri mascherati da mattadori, piccadori spagnuoli, ch'entrano vivamente dalla destra.)
+   en: (The same; Gastone and others masked as Spanish matadors and picadors, who enter briskly from the right.)
+   el: (Οι ίδιοι, ο Γκαστόνε και άλλοι μεταμφιεσμένοι σε Ισπανούς ταυρομάχους και πικαδόρους, που μπαίνουν ζωηρά από δεξιά.)
+[GASTONE + MATTADORI]
+1| Di Madride noi siam mattadori,
+   en: We are matadors from Madrid,
+   el: Είμαστε ταυρομάχοι από τη Μαδρίτη,
+2| siamo i prodi del circo de' tori,
+   en: we are the champions of the bullring,
+   el: είμαστε τα παλικάρια της αρένας των ταύρων,
+3| testé giunti a godere del chiasso
+   en: just arrived to enjoy the merry din
+   el: μόλις φτάσαμε να χαρούμε το πανηγύρι
+4| che a Parigi si fa pel Bue grasso;
+   en: that Paris makes for the Fatted Ox;
+   el: που στήνει το Παρίσι για το Παχύ Βόδι·
+5| e una storia, se udire vorrete,
+   en: and if you care to hear a story,
+   el: κι αν θέλετε ν' ακούσετε μια ιστορία,
+6| quali amanti noi siamo saprete.
+   en: you will learn what sort of lovers we are.
+   el: θα μάθετε τι εραστές είμαστε.
+[GLI-ALTRI]
+7| Sì, sì, bravi; narrate, narrate:
+   en: Yes, yes, bravo; tell us, tell us:
+   el: Ναι, ναι, μπράβο· διηγηθείτε, διηγηθείτε:
+8| con piacere l'udremo…
+   en: we shall hear it with pleasure…
+   el: με ευχαρίστηση θα την ακούσουμε…
+[GASTONE + MATTADORI]
+9| Ascoltate.
+   en: Listen.
+   el: Ακούστε.
+10| È Piquillo un bel gagliardo
+   en: Piquillo is a handsome, sturdy
+   el: Ο Πικίγιο είναι ένας ωραίος, γεροδεμένος
+11| biscaglino mattador:
+   en: matador from Biscay:
+   el: ταυρομάχος από τη Βισκαγία:
+12| forte il braccio, fiero il guardo,
+   en: strong of arm, proud of glance,
+   el: δυνατό το μπράτσο, περήφανη η ματιά,
+13| delle giostre egli è signor.
+   en: he is lord of the contests.
+   el: είναι ο άρχοντας των αγώνων.
+14| D'andalusa giovinetta
+   en: With a young Andalusian girl
+   el: Μια νεαρή Ανδαλουσιανή
+15| follemente innamorò;
+   en: he fell madly in love;
+   el: τρελά την ερωτεύτηκε·
+16| ma la bella ritrosetta
+   en: but the coy beauty
+   el: μα η όμορφη ακατάδεχτη
+17| così al giovine parlò:
+   en: spoke thus to the young man:
+   el: έτσι μίλησε στον νέο:
+18| cinque tori in un sol giorno
+   en: five bulls in a single day
+   el: πέντε ταύρους σε μία μόνο μέρα
+19| vo' vederti ad atterrar;
+   en: I want to see you bring down;
+   el: θέλω να σε δω να ρίχνεις κάτω·
+20| e, se vinci, al tuo ritorno
+   en: and, if you win, on your return
+   el: κι αν νικήσεις, στον γυρισμό σου
+21| mano e cor ti vo' donar.
+   en: I will give you my hand and heart.
+   el: το χέρι και την καρδιά μου θα σου χαρίσω.
+22| Sì, gli disse, e il mattadore
+   en: Yes, he told her, and the matador
+   el: Ναι, της είπε, και ο ταυρομάχος
+23| alle giostre mosse il pie';
+   en: set out for the contests;
+   el: κίνησε για τους αγώνες·
+24| cinque tori, vincitore,
+   en: five bulls, victorious,
+   el: πέντε ταύρους, νικητής,
+25| sull'arena egli stendé.
+   en: he stretched out on the sand of the arena.
+   el: ξάπλωσε στην άμμο της αρένας.
+[GLI-ALTRI]
+26| Bravo, bravo il mattadore,
+   en: Bravo, bravo to the matador,
+   el: Μπράβο, μπράβο στον ταυρομάχο,
+27| ben gagliardo si mostrò,
+   en: he showed himself truly valiant,
+   el: αληθινό παλικάρι φάνηκε,
+28| se alla giovane l'amore
+   en: if in such a way
+   el: αν στην κοπέλα τον έρωτά του
+29| in tal guisa egli provò.
+   en: he proved his love to the girl.
+   el: με τέτοιον τρόπο απέδειξε.
+[GASTONE + MATTADORI]
+30| Poi, tra plausi, ritornato
+   en: Then, returning amid applause
+   el: Έπειτα, γυρίζοντας μέσα σε χειροκροτήματα
+31| alla bella del suo cor,
+   en: to the fair one of his heart,
+   el: στην όμορφη της καρδιάς του,
+32| colse il premio desiato
+   en: he gathered the longed-for prize
+   el: κέρδισε το ποθητό βραβείο
+33| tra le braccia dell'amor.
+   en: in the arms of love.
+   el: στην αγκαλιά του έρωτα.
+[GLI-ALTRI]
+34| Con tai prove i mattadori
+   en: With feats like these the matadors
+   el: Με τέτοια κατορθώματα οι ταυρομάχοι
+35| san le belle conquistar!
+   en: know how to win fair ladies!
+   el: ξέρουν να κατακτούν τις όμορφες!
+[GASTONE + MATTADORI]
+36| Ma qui son più miti i cori;
+   en: But here hearts are gentler;
+   el: Μα εδώ οι καρδιές είναι πιο ήμερες·
+37| a noi basta folleggiar…
+   en: for us it is enough to make merry…
+   el: σ' εμάς αρκεί το ξεφάντωμα…
+[GLI-ALTRI]
+38| Sì, sì, allegri… Or pria tentiamo
+   en: Yes, yes, be merry… Now first let us try
+   el: Ναι, ναι, με κέφι… Τώρα ας δοκιμάσουμε πρώτα
+39| della sorte il vario umor;
+   en: the changing moods of fortune;
+   el: τα καπρίτσια της τύχης·
+40| la palestra dischiudiamo
+   en: let us open the lists
+   el: ας ανοίξουμε τον στίβο
+41| agli audaci giuocator.
+   en: to the daring gamblers.
+   el: στους τολμηρούς παίκτες.
+~ (Gli uomini si tolgono la maschera, chi passeggia e chi si accinge a giuocare.)
+   en: (The men take off their masks; some stroll about and some prepare to play.)
+   el: (Οι άνδρες βγάζουν τις μάσκες, άλλοι περπατούν κι άλλοι ετοιμάζονται να παίξουν.)

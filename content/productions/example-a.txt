@@ -1,0 +1,14 @@
+label: EXAMPLE — Placeholder production A
+youtube: TODO
+note: EXAMPLE. Replace with house, year, director, cast.
+order: 10
+
+% Replace "TODO" above with a YouTube video id or link, then add times.
+% Stamp them with `node tools/edit.mjs`, or type them below a "==" line.
+% Remove the leading % from entry lines and put real times:
+%
+% start      <m:ss>
+% 1          <m:ss>
+% ex-note    <m:ss>   optional short label
+
+== a1-20-libiamo
