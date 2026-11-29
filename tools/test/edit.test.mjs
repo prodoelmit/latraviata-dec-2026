@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -35,7 +36,7 @@ test('editing helper previews, stamps and rejects foreign requests', async (t) =
         let text = '';
         res.setEncoding('utf8');
         res.on('data', (c) => { text += c; });
-        res.on('end', () => resolve({ status: res.statusCode, text }));
+        res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, text }));
       });
       req.on('error', reject);
       req.end(body);
@@ -54,7 +55,22 @@ test('editing helper previews, stamps and rejects foreign requests', async (t) =
   assert.doesNotThrow(() => new Function(script.text));
   assert.equal((await request('/', { headers: { Host: 'evil.example' } })).status, 403);
 
-  assert.equal((await stamp({}, { Origin: 'http://evil.example' })).status, 403);
+  const manifest = JSON.parse(fs.readFileSync(path.join(copy, 'tools/chrome-extension/manifest.json'), 'utf8'));
+  const id = createHash('sha256').update(Buffer.from(manifest.key, 'base64')).digest('hex').slice(0, 32)
+    .replace(/./g, (h) => String.fromCharCode(97 + parseInt(h, 16)));
+  const extension = `chrome-extension://${id}`;
+
+  for (const foreign of ['http://evil.example', 'https://www.youtube.com', `chrome-extension://${'a'.repeat(32)}`, 'null']) {
+    assert.equal((await stamp({}, { Origin: foreign })).status, 403, foreign);
+  }
+  assert.equal((await stamp({}, { Origin: extension, Host: 'evil.example' })).status, 403);
+  assert.equal((await stamp({}, { Origin: extension, 'Content-Type': 'text/plain' })).status, 415);
+  const noOrigin = await request('/api/stamp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  assert.equal(noOrigin.status, 403);
+  const data = await request('/api/data', { headers: { Origin: 'http://evil.example' } });
+  assert.equal(data.headers['access-control-allow-origin'], undefined);
+  const rows = JSON.parse(data.text).numbers.find((n) => n.key === 'a1-20-libiamo').rows;
+  assert.equal(rows.find((r) => r.ref === '1').en, 'Let us drink from the joyful cups');
   assert.equal((await stamp({}, { 'Content-Type': 'text/plain' })).status, 415);
   assert.equal((await stamp({ production: '../site' })).status, 400);
   assert.equal((await stamp({ ref: 'nope' })).status, 400);
@@ -65,6 +81,9 @@ test('editing helper previews, stamps and rejects foreign requests', async (t) =
   assert.equal(fs.readFileSync(file, 'utf8'), original.replace('== a1-20-libiamo\n', '== a1-20-libiamo\n1        1:02\n'));
   assert.equal((await stamp({ time: null })).status, 200);
   assert.equal(fs.readFileSync(file, 'utf8'), original);
+
+  assert.equal((await stamp({}, { Origin: extension })).status, 200);
+  assert.match(fs.readFileSync(file, 'utf8'), /^1 +1:02$/m);
 
   fs.appendFileSync(path.join(copy, 'content/numbers/a1-20-libiamo.txt'), 'garbage\n');
   const broken = await request('/');

@@ -10,6 +10,8 @@ import { setEntry } from './lib/stamp-write.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PORT || 8137);
+// tools/chrome-extension; its id is fixed by the "key" in its manifest.
+const EXTENSION_ORIGIN = 'chrome-extension://ipfdgldkhhlkgjogjmcgelbhpocncccf';
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json' };
 
 function send(res, status, type, body) {
@@ -30,13 +32,13 @@ function stampData(content) {
       key: n.key,
       title: n.header.title,
       rows: [
-        { ref: 'start', kind: 'start', text: 'Start of the number' },
+        { ref: 'start', kind: 'start', text: 'Start of the number', en: '' },
         ...n.items.flatMap((i) => {
           if (i.type === 'line') {
             const who = i.keys.map((k) => content.cast.get(k)?.name ?? k).join(' + ');
-            return [{ ref: i.id, kind: 'line', text: `${who}: ${i.text}` }];
+            return [{ ref: i.id, kind: 'line', text: `${who}: ${i.text}`, en: i.tr.en ?? '' }];
           }
-          return i.type === 'comment' ? [{ ref: i.id, kind: i.kind, text: i.text }] : [];
+          return i.type === 'comment' ? [{ ref: i.id, kind: i.kind, text: i.text, en: i.tr.en ?? '' }] : [];
         }),
       ],
     })),
@@ -312,7 +314,9 @@ const server = http.createServer((req, res) => {
   try {
     const { pathname } = new URL(req.url, `http://${host}`);
     if (req.method === 'POST' && pathname === '/api/stamp') {
-      if (req.headers.origin !== `http://${host}`) return sendJson(res, 403, { error: 'forbidden origin' });
+      if (![`http://${host}`, EXTENSION_ORIGIN].includes(req.headers.origin)) {
+        return sendJson(res, 403, { error: 'forbidden origin' });
+      }
       if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') {
         return sendJson(res, 415, { error: 'content type must be application/json' });
       }

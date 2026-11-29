@@ -106,6 +106,25 @@ men-grab   13:02   optional short label
 - Time: `12:50`, `1:02:03`, seconds, or a pasted "copy video URL at current time" link.
 - If an act is a separate upload, put `youtube: <id>` directly below the `==` line.
 
+**On youtube.com** (for videos the stamping page can't play): load the Chrome
+extension once.
+
+1. Open `chrome://extensions` and switch on **Developer mode** (top right).
+2. Press **Load unpacked** and choose the folder `tools/chrome-extension`.
+3. Run `node tools/edit.mjs` (restart it if it was already running before you got the
+   extension), then open or reload the production's video on youtube.com.
+
+A panel appears beside the video. Pick the number (and the production, if several use
+this video), select a row and press **S** or "Stamp current time": the video's current
+time is saved and the next row is selected. `[` and `]` move between rows, clicking a
+time jumps there, × clears it. "–" collapses the panel and turns the keys off; the
+extension's toolbar icon shows or hides it. Keys are ignored while you type in a text
+box, and nothing is stamped while an ad plays. The panel says so when the editor is not
+running. It only talks to port 8137, so do not set `PORT`.
+
+After the extension's files change, press its reload button on `chrome://extensions`
+and reload the YouTube tab.
+
 ## Check and build
 
 ```

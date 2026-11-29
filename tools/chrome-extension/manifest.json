@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Traviata timecode stamper",
+  "version": "1.0.0",
+  "description": "Stamp libretto timecodes while watching on youtube.com. Needs the local editor: node tools/edit.mjs",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7t2mYp/hlkSo46nvFtbVWEw8/UTuv0J4hJRbKLbZHPTxnCmEIchmq6pQElysHe7+0q01sBHxRKDbxKJcutnmTBn8L3j+ESBksw6TQLftD2DGIRjzAelPYFTIAO+i3qg9kVI0Y2Lska30PysS3awTokd2paFwx/l+hj8ndi2QBtzUcmTAdA0hc0fUlcF61LzLuI6Jm5SBDtbXNO9d1m2deQ78KL1haThgmLZrcHHCn2hTiJZMlEKhPA2k9oUdkxAjdUVFGPIn/HGIH7yoMCJBkuUFlbh4yY7j2tv1ZeMvT+pQf8+teatp/AdtpdzpAbTudScqrHehrTzLNd0Nq5GSOQIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8137/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Show or hide the stamping panel"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "logic.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
