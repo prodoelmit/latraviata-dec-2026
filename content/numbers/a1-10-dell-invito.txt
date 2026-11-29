@@ -9,12 +9,9 @@ chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
 % Coro I are already with Violetta; Coro II are the guests who arrive.
-~ (Salotto in casa di Violetta. Nel fondo è la porta che mette ad altra sala; ve ne sono altre due laterali; a sinistra, un caminetto con sopra uno specchio. Nel mezzo è una tavola riccamente imbandita.)
-   en: (A drawing room in Violetta's house. At the back is the door leading to another room; there are two more at the sides; on the left, a fireplace with a mirror above it. In the middle is a richly laid table.)
-   el: (Σαλόνι στο σπίτι της Βιολέτας. Στο βάθος η πόρτα που οδηγεί σε άλλη αίθουσα· δύο ακόμη στα πλάγια· αριστερά, ένα τζάκι με καθρέφτη από πάνω. Στη μέση ένα πλούσια στρωμένο τραπέζι.)
-~ (Violetta, seduta sopra un divano, sta discorrendo col Dottore e con alcuni amici, mentre altri vanno ad incontrare quelli che sopraggiungono, tra i quali sono il Barone e Flora al braccio del Marchese.)
-   en: (Violetta, seated on a sofa, is conversing with the Doctor and some friends, while others go to meet the new arrivals, among whom are the Baron and Flora on the Marquis's arm.)
-   el: (Η Βιολέτα, καθισμένη σε έναν καναπέ, συζητά με τον Γιατρό και μερικούς φίλους, ενώ άλλοι πηγαίνουν να υποδεχτούν όσους καταφθάνουν, ανάμεσά τους ο Βαρόνος και η Φλόρα στο μπράτσο του Μαρκησίου.)
+~ (Altri vanno ad incontrare quelli che sopraggiungono, tra i quali sono il Barone e Flora al braccio del Marchese.)
+   en: (Others go to meet the new arrivals, among whom are the Baron and Flora on the Marquis's arm.)
+   el: (Άλλοι πηγαίνουν να υποδεχτούν όσους καταφθάνουν, ανάμεσά τους ο Βαρόνος και η Φλόρα στο μπράτσο του Μαρκησίου.)
 
 [CORO-1]
 1| Dell'invito trascorsa è già l'ora…
@@ -32,9 +29,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    el: και με το παιχνίδι πέταξαν οι ώρες.
 
 [VIOLETTA]
-~ (Andando loro incontro)
-   en: (Going to meet them)
-   el: (Πηγαίνοντας να τους υποδεχτεί)
 5| Flora, amici, la notte che resta
    en: Flora, friends, what is left of the night,
    el: Φλόρα, φίλοι, τη νύχτα που απομένει
@@ -63,13 +57,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Yes, life is doubled by enjoyment.
    el: Ναι, η ζωή διπλασιάζεται με τη χαρά.
 
-~ (Detti, il Visconte Gastone de Letorières, Alfredo Germont. Servi affaccendati intorno alla mensa.)
-   en: (The same; Viscount Gastone de Letorières, Alfredo Germont. Servants busy around the table.)
-   el: (Οι ίδιοι, ο υποκόμης Γκαστόνε ντε Λετοριέρ, ο Αλφρέντο Ζερμόν. Υπηρέτες απασχολημένοι γύρω από το τραπέζι.)
+~ (Detti, il Visconte Gastone de Letorières, Alfredo Germont.)
+   en: (The same; Viscount Gastone de Letorières, Alfredo Germont.)
+   el: (Οι ίδιοι, ο υποκόμης Γκαστόνε ντε Λετοριέρ, ο Αλφρέντο Ζερμόν.)
 [GASTONE]
-~ (entrando con Alfredo)
-   en: (entering with Alfredo)
-   el: (μπαίνοντας με τον Αλφρέντο)
 13| In Alfredo Germont, o signora,
    en: In Alfredo Germont, my lady,
    el: Στο πρόσωπο του Αλφρέντο Ζερμόν, κυρία,
@@ -80,9 +71,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: few friends are the equal of him.
    el: λίγοι φίλοι είναι σαν κι αυτόν.
 [VIOLETTA]
-~ (Dà la mano ad Alfredo, che gliela bacia.)
-   en: (She gives her hand to Alfredo, who kisses it.)
-   el: (Δίνει το χέρι της στον Αλφρέντο, που το φιλά.)
 16| Mio Visconte, mercé di tal dono.
    en: My dear Viscount, thank you for such a gift.
    el: Υποκόμη μου, ευχαριστώ για τέτοιο δώρο.
@@ -94,9 +82,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 18| Marchese…
    en: Marquis…
    el: Μαρκήσιε…
-~ (Si stringono la mano.)
-   en: (They shake hands.)
-   el: (Σφίγγουν τα χέρια.)
 [GASTONE]
 ~ (ad Alfredo)
    en: (to Alfredo)
@@ -107,9 +92,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 20| l'amistà qui s'intreccia al diletto.
    en: here friendship is entwined with pleasure.
    el: εδώ η φιλία πλέκεται με την απόλαυση.
-~ (I servi frattanto avranno imbandito le vivande.)
-   en: (Meanwhile the servants have set out the food.)
-   el: (Στο μεταξύ οι υπηρέτες έχουν σερβίρει τα φαγητά.)
 [VIOLETTA]
 ~ (ai servi)
    en: (to the servants)
@@ -117,9 +99,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 21| Pronto è tutto?
    en: Is everything ready?
    el: Είναι όλα έτοιμα;
-~ (Un servo accenna di sì.)
-   en: (A servant nods yes.)
-   el: (Ένας υπηρέτης γνέφει ναι.)
 22| Miei cari, sedete:
    en: My dear friends, be seated:
    el: Αγαπητοί μου, καθίστε:
@@ -137,9 +116,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 25a| È al convito che s'apre ogni cor.
    en: It is at the banquet that every heart opens.
    el: Στο συμπόσιο ανοίγει κάθε καρδιά.
-~ (Siedono in modo che Violetta resti tra Alfredo e Gastone, di fronte vi sarà Flora, tra il Marchese ed il Barone, gli altri siedono a piacere. V'ha un momento di silenzio; frattanto passano i piatti, e Violetta e Gastone parlano sottovoce tra loro, poi:)
-   en: (They sit so that Violetta is between Alfredo and Gastone; opposite will be Flora, between the Marquis and the Baron; the others sit as they please. There is a moment of silence; meanwhile the dishes are passed round, and Violetta and Gastone talk in low voices to each other, then:)
-   el: (Κάθονται έτσι ώστε η Βιολέτα να βρίσκεται ανάμεσα στον Αλφρέντο και τον Γκαστόνε, απέναντι θα είναι η Φλόρα, ανάμεσα στον Μαρκήσιο και τον Βαρόνο, οι υπόλοιποι κάθονται όπως θέλουν. Μια στιγμή σιωπής· στο μεταξύ περνούν τα πιάτα, και η Βιολέτα με τον Γκαστόνε μιλούν χαμηλόφωνα μεταξύ τους, έπειτα:)
 [GASTONE]
 ~ (piano, a Violetta)
    en: (softly, to Violetta)
@@ -177,9 +153,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: So it is true?… Why is that? I don't understand it.
    el: Είναι λοιπόν αλήθεια;… Και γιατί; Δεν το καταλαβαίνω.
 [ALFREDO]
-~ (sospirando)
-   en: (sighing)
-   el: (αναστενάζοντας)
 34| Sì, egli è ver.
    en: Yes, it is true.
    el: Ναι, είναι αλήθεια.
@@ -237,16 +210,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: It is up to Madame to rouse him…
    el: Στην κυρία πέφτει να τον ταρακουνήσει…
 [VIOLETTA]
-~ (Mesce ad Alfredo.)
-   en: (She pours wine for Alfredo.)
-   el: (Βάζει κρασί στον Αλφρέντο.)
 45| Sarò l'Ebe che versa.
    en: I shall be Hebe, who pours.
    el: Θα γίνω η Ήβη που κερνά.
 [ALFREDO]
-~ (con galanteria)
-   en: (gallantly)
-   el: (με ευγενική φιλοφροσύνη)
 46| E ch'io bramo
    en: And I wish you
    el: Κι εγώ σας εύχομαι
@@ -264,9 +231,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 50| troverete in quest'ora giuliva?
    en: to offer in this joyful hour?
    el: δεν θα βρείτε αυτή τη χαρούμενη ώρα;
-~ (Il Barone accenna di no.)
-   en: (The Baron shakes his head.)
-   el: (Ο Βαρόνος γνέφει όχι.)
 51| Dunque a te…
    en: Then it falls to you…
    el: Τότε σειρά σου…
@@ -300,9 +264,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Yes.
    el: Ναι.
 [ALFREDO]
-~ (S'alza.)
-   en: (He rises.)
-   el: (Σηκώνεται.)
 58| Sì?… L'ho già in cor.
    en: Yes?… I have it already in my heart.
    el: Ναι;… Το έχω ήδη στην καρδιά.
