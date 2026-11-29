@@ -224,6 +224,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 48| Beviamo.
    en: Let us drink.
    el: Ας πιούμε.
+% 48a is not in the Liber Liber e-text; it is in Verdi's score: vocal score, Paris, L. Escudier, p. 17, chorus (soloists sing "Beviamo, beviam"), https://archive.org/details/31761034914499
+48a| Beviamo, beviamo, beviam.
+   en: Let us drink, let us drink, let us drink.
+   el: Ας πιούμε, ας πιούμε, ας πιούμε.
 [GASTONE]
 49| O Barone, né un verso, né un viva
    en: Baron, have you not a verse, not a toast

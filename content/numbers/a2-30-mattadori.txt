@@ -142,3 +142,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 41| agli audaci giuocator.
    en: to the daring gamblers.
    el: στους τολμηρούς παίκτες.
+% 41a is not in the Liber Liber e-text; it is in Verdi's score: vocal score, Paris, L. Escudier, p. 173, Flora, Dottore, Marchese and chorus, https://archive.org/details/31761034914499
+[TUTTI]
+41a| Sì, dischiudiamo ai giocator.
+   en: Yes, let us open them to the gamblers.
+   el: Ναι, ας τον ανοίξουμε στους παίκτες.

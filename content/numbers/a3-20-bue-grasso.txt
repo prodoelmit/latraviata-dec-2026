@@ -72,6 +72,28 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 20| al trionfo del Bue grasso.
    en: for the triumph of the Fatted Ox.
    el: στον θρίαμβο του Παχιού Βοδιού.
+% 20a-20g are not in the Liber Liber e-text; they are in Verdi's score: vocal score, Paris, L. Escudier, p. 244, offstage chorus, https://archive.org/details/31761034914499
+20a| Largo al quadrupede
+   en: Make way for the four-footed
+   el: Τόπο στον τετράποδο
+20b| sir della festa,
+   en: lord of the feast,
+   el: άρχοντα της γιορτής,
+20c| di fiori e pampini
+   en: with flowers and vine leaves
+   el: με άνθη και κληματόφυλλα
+20d| cinta la testa…
+   en: his head wreathed…
+   el: στεφανωμένο το κεφάλι…
+20e| Largo al quadrupede
+   en: Make way for the four-footed
+   el: Τόπο στον τετράποδο
+20f| sir della festa,
+   en: lord of the feast,
+   el: άρχοντα της γιορτής,
+20g| largo, largo, largo!
+   en: make way, make way, make way!
+   el: τόπο, τόπο, τόπο!
 
 @chorus absent
 

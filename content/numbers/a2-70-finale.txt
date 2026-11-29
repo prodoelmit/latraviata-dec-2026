@@ -36,6 +36,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 8| ne desti orror.
    en: you fill us with horror.
    el: μας προκαλείς φρίκη.
+% 8a is not in the Liber Liber e-text; it is in Verdi's score: vocal score, Paris, L. Escudier, pp. 196-197, Gastone, Barone, Dottore, Marchese and chorus, https://archive.org/details/31761034914499; "ne desti orror" is then sung again
+8a| Va, va, va, va, va!
+   en: Go, go, go, go, go!
+   el: Φύγε, φύγε, φύγε, φύγε, φύγε!
 [GERMONT]
 9| Di sprezzo degno se stesso rende
    en: He makes himself deserving of scorn
