@@ -3,6 +3,8 @@ title.en: We are matadors from Madrid
 title.el: Είμαστε ταυρομάχοι από τη Μαδρίτη
 act: 2
 scene: Atto secondo, scena 11
+scene.en: Act Two, Scene 11
+scene.el: Πράξη δεύτερη, σκηνή 11
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 

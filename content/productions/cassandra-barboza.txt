@@ -1,0 +1,8 @@
+label: La Trav — Cassandra Barboza
+youtube: pefIN5jMOsg
+note: “La Trav” · YouTube channel: Cassandra Barboza
+note.el: «La Trav» · Κανάλι YouTube: Cassandra Barboza
+order: 10
+
+% No timecodes yet. Stamp them with `node tools/edit.mjs`, or type them below
+% a "== <number file name without .txt>" line, one "<ref> <time> [label]" per line.

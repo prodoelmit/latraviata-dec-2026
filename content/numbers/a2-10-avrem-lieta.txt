@@ -3,10 +3,13 @@ title.en: We shall have a merry night of masks
 title.el: Θα έχουμε μια χαρούμενη νύχτα με μάσκες
 act: 2
 scene: Atto secondo, scena 9
+scene.en: Act Two, Scene 9
+scene.el: Πράξη δεύτερη, σκηνή 9
 chorus: waiting
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
 @before omitted-act2-country Not included (no chorus): Violetta and Alfredo are living in a country house near Paris. Alfredo learns that she is selling her belongings and leaves for Paris. His father, Germont, persuades Violetta to give Alfredo up for the sake of his family. She writes Alfredo a farewell letter and goes; he reads it, finds Flora's invitation, and rushes to the party seeking revenge, ignoring his father's pleas.
+   el: Δεν περιλαμβάνεται (χωρίς χορωδία): Η Βιολέτα και ο Αλφρέντο ζουν σε ένα εξοχικό σπίτι κοντά στο Παρίσι. Ο Αλφρέντο μαθαίνει ότι εκείνη πουλάει τα υπάρχοντά της και φεύγει για το Παρίσι. Ο πατέρας του, ο Ζερμόν, πείθει τη Βιολέτα να εγκαταλείψει τον Αλφρέντο για χάρη της οικογένειάς του. Εκείνη του γράφει ένα αποχαιρετιστήριο γράμμα και φεύγει· εκείνος το διαβάζει, βρίσκει την πρόσκληση της Φλόρας και τρέχει στη γιορτή διψώντας για εκδίκηση, αγνοώντας τις παρακλήσεις του πατέρα του.
 
 % The libretto has "altri invitati" on stage here without saying whether chorus members are among them.
 ~ (Galleria nel palazzo di Flora, riccamente addobbata ed illuminata. Una porta nel fondo e due laterali. A destra, più avanti, un tavoliere con quanto occorre pel giuoco; a sinistra, ricco tavolino con fiori e rinfreschi, varie sedie e un divano.)

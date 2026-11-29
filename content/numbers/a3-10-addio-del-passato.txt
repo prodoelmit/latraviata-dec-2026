@@ -3,11 +3,14 @@ title.en: Farewell, happy dreams of the past
 title.el: Αντίο, όμορφα όνειρα του παρελθόντος
 act: 3
 scene: Atto terzo, scena 4
+scene.en: Act Three, Scene 4
+scene.el: Πράξη τρίτη, σκηνή 4
 chorus: waiting
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
 % Context only for the chorus: the offstage carnival chorus follows this aria.
 @before omitted-act3-opening Not included (no chorus): Violetta's bedroom, February. Violetta is gravely ill; Doctor Grenvil tells Annina she has only a few hours to live. It is carnival in Paris; Violetta sends Annina to give half of her remaining money to the poor.
+   el: Δεν περιλαμβάνεται (χωρίς χορωδία): Η κρεβατοκάμαρα της Βιολέτας, Φεβρουάριος. Η Βιολέτα είναι βαριά άρρωστη· ο γιατρός Γκρενβίλ λέει στην Αννίνα ότι της μένουν μόνο λίγες ώρες ζωής. Στο Παρίσι είναι Απόκριες· η Βιολέτα στέλνει την Αννίνα να δώσει στους φτωχούς τα μισά από τα χρήματα που της απομένουν.
 
 ~ (Violetta, sola.)
    en: (Violetta, alone.)

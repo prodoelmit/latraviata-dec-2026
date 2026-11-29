@@ -16,7 +16,7 @@ act: 1
 chorus: women=onstage men=waiting
 
 % remark
-@span ex-s 1..2 Sway.
+@span c-s 1..2 Sway.
 [A + CORO]
 1| <uno>
    en: one
@@ -28,7 +28,7 @@ chorus: women=onstage men=waiting
    en: (rises)
    el: (σηκώνεται)
 @chorus absent
-@after ex-exit Leave.
+@after c-exit Leave.
    el: Έξοδος.
 `;
 
@@ -44,7 +44,7 @@ test('parses a number file', () => {
   assert.deepEqual(warnings, []);
   assert.deepEqual(n.chorus, { women: 'onstage', men: 'waiting' });
   assert.deepEqual([...n.lineIndex.keys()], ['1', '2']);
-  assert.equal(n.comments.get('ex-exit').tr.el, 'Έξοδος.');
+  assert.equal(n.comments.get('c-exit').tr.el, 'Έξοδος.');
 });
 
 test('reports every error with file and line', () => {
@@ -88,11 +88,11 @@ test('times and videos', () => {
 
 test('parses productions and rejects bad entries', () => {
   const numbers = new Map([['a1-10-prova', number(sample).n]]);
-  const good = 'label: P\nyoutube: abcdefghijk\n\n== a1-10-prova\nyoutube: ABCDEFGHIJK\nstart 0:05\nex-s https://youtu.be/ABCDEFGHIJK?t=9 a label\n';
+  const good = 'label: P\nyoutube: abcdefghijk\n\n== a1-10-prova\nyoutube: ABCDEFGHIJK\nstart 0:05\nc-s https://youtu.be/ABCDEFGHIJK?t=9 a label\n';
   const errors = [];
   const p = parseProduction(good, 'p.txt', numbers, errors);
   assert.deepEqual(errors, []);
-  assert.deepEqual(p.sections.get('a1-10-prova').entries.get('ex-s'), { seconds: 9, label: 'a label' });
+  assert.deepEqual(p.sections.get('a1-10-prova').entries.get('c-s'), { seconds: 9, label: 'a label' });
   parseProduction('label: P\nyoutube: TODO\n\n== a1-99-no\n== a1-10-prova\n9 0:01\n1 x\n2 1\n2 2\n', 'p.txt', numbers, errors);
   assert.deepEqual(errors.map((e) => e.line), [4, 6, 7, 9]);
 });
@@ -114,7 +114,29 @@ test('renders escaped HTML with span rails', () => {
   assert.ok(html.includes('&lt;uno&gt;'));
   assert.ok(!html.includes('<uno>'));
   assert.ok(html.includes('class="rail c0"'));
-  assert.ok(html.includes('EXAMPLE'));
+});
+
+test('only sung lines carry both languages; other text has one version per language', () => {
+  const translatedCast = parseCast('A | Anna | solo\n   el: Άννα\nCORO | Coro | chorus | all\n', 'cast.txt', []);
+  const { n } = number(sample);
+  const html = renderSite({ site: { title: 'T' }, cast: translatedCast, numbers: [n], productions: [] }, root)
+    .get('n/a1-10-prova.html');
+  assert.ok(html.includes('<div class="it">due</div><div class="tr t-en" lang="en">two</div>'));
+  assert.ok(html.includes(
+    '<div class="direction"><span class="l-en" lang="en">(rises)</span><span class="l-el" lang="el">(σηκώνεται)</span></div>'));
+  assert.ok(!html.includes('si alza'));
+  // No "en:" for the comment, so English shows the base text.
+  assert.ok(html.includes('<span class="l-en" lang="">Leave.</span><span class="l-el" lang="el">Έξοδος.</span>'));
+  // No translation at all: one version.
+  assert.ok(html.includes('<div class="c-main"><span lang="">Sway.</span></div>'));
+  assert.ok(html.includes('<span class="l-en" lang="it">Anna</span><span class="l-el" lang="el">Άννα</span>'));
+  assert.ok(html.includes('id="hide-directions"'));
+});
+
+test('cast translations must follow an entry', () => {
+  const errors = [];
+  parseCast('   el: x\nA | Anna | solo\n   el: a\n   el: b\n', 'cast.txt', errors);
+  assert.deepEqual(errors.map((e) => e.line), [1, 4]);
 });
 
 // Missing translations are left to `build.mjs --strict`, so a half-edited file still publishes.

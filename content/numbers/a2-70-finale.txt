@@ -3,6 +3,8 @@ title.en: Oh, what horrible infamy
 title.el: Ω, φρικτή ατιμία
 act: 2
 scene: Atto secondo, scena 15 (finale)
+scene.en: Act Two, Scene 15 (finale)
+scene.el: Πράξη δεύτερη, σκηνή 15 (φινάλε)
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
@@ -63,6 +65,7 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: and yet, cruel fate, I must keep silent!)
    el: κι όμως, τι σκληρό, πρέπει να σωπάσω!)
 @span ensemble 17..40 Ensemble: Alfredo, Violetta, the Baron and the chorus have different words which in performance overlap with one another.
+   el: Σύνολο: ο Αλφρέντο, η Βιολέτα, ο Βαρόνος και η χορωδία έχουν διαφορετικά λόγια, που στην εκτέλεση συμπίπτουν χρονικά.
 ~ (da sé)
    en: (to himself)
    el: (μονολογώντας)

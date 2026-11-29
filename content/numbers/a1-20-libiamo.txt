@@ -3,12 +3,10 @@ title.en: Let us drink from the joyful cups
 title.el: Ας πιούμε από τα χαρούμενα ποτήρια
 act: 1
 scene: Atto primo, scena 2 (brindisi)
+scene.en: Act One, Scene 2 (drinking song)
+scene.el: Πράξη πρώτη, σκηνή 2 (πρόποση)
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
-
-% The three "ex-" comments below only demonstrate the syntax. Delete or replace them.
-@before ex-transition EXAMPLE (transition): describe what the chorus does while this number begins.
-   el: ΠΑΡΑΔΕΙΓΜΑ (μετάβαση): περιγράψτε τι κάνει η χορωδία καθώς αρχίζει αυτό το νούμερο.
 
 [ALFREDO]
 1| Libiam ne' lieti calici
@@ -23,10 +21,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 4| s'inebri a voluttà.
    en: grow drunk with delight.
    el: ας μεθύσει από ηδονή.
-@note ex-note EXAMPLE (point note): something that happens at exactly this moment.
-   el: ΠΑΡΑΔΕΙΓΜΑ (σημείωση): κάτι που συμβαίνει ακριβώς αυτή τη στιγμή.
-@span ex-span 5..8 EXAMPLE (span): something that goes on during all of these lines.
-   el: ΠΑΡΑΔΕΙΓΜΑ (διάρκεια): κάτι που συνεχίζεται σε όλους αυτούς τους στίχους.
 5|Libiam ne' dolci fremiti
    en: Let us drink amid the sweet tremors
    el: Ας πιούμε μες στα γλυκά ρίγη

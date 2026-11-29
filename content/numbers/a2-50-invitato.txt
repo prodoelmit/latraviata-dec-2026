@@ -3,6 +3,8 @@ title.en: Invited to follow me here
 title.el: Προσκλημένος να με ακολουθήσει εδώ
 act: 2
 scene: Atto secondo, scena 13
+scene.en: Act Two, Scene 13
+scene.el: Πράξη δεύτερη, σκηνή 13
 chorus: waiting
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 

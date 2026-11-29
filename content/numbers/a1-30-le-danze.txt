@@ -3,6 +3,8 @@ title.en: What is that? Wouldn't you like to dance now?
 title.el: Τι είναι αυτό; Δεν θα θέλατε τώρα να χορέψετε;
 act: 1
 scene: Atto primo, scena 2 (fine)
+scene.en: Act One, Scene 2 (end)
+scene.el: Πράξη πρώτη, σκηνή 2 (τέλος)
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 

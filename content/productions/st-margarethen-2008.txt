@@ -1,0 +1,8 @@
+label: St. Margarethen Opera Festival 2008 — EuroArtsChannel
+youtube: Y7aGgDy_KaE
+note: “Giuseppe Verdi - La Traviata | Full Opera with Subtitles (St. Margarethen Opera Festival 2008)” · YouTube channel: EuroArtsChannel
+note.el: «Giuseppe Verdi - La Traviata | Full Opera with Subtitles (St. Margarethen Opera Festival 2008)» · Κανάλι YouTube: EuroArtsChannel
+order: 30
+
+% No timecodes yet. Stamp them with `node tools/edit.mjs`, or type them below
+% a "== <number file name without .txt>" line, one "<ref> <time> [label]" per line.

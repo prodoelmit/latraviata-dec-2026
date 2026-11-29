@@ -3,6 +3,8 @@ title.en: Make way for the four-footed beast
 title.el: Τόπο στο τετράποδο
 act: 3
 scene: Atto terzo, scena 4 (coro interno)
+scene.en: Act Three, Scene 4 (offstage chorus)
+scene.el: Πράξη τρίτη, σκηνή 4 (χορωδία εκτός σκηνής)
 chorus: offstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
@@ -74,3 +76,4 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 @chorus absent
 
 @after omitted-act3-end Not included (no chorus): Alfredo returns and the lovers dream of leaving Paris, but Violetta's strength fails. Germont and the Doctor arrive; Violetta gives Alfredo a medallion with her portrait, feels a sudden surge of life, and dies. The "Tutti" of these last scenes are the soloists present (Alfredo, Germont, Annina, the Doctor). End of the opera.
+   el: Δεν περιλαμβάνεται (χωρίς χορωδία): Ο Αλφρέντο επιστρέφει και οι ερωτευμένοι ονειρεύονται να φύγουν από το Παρίσι, όμως οι δυνάμεις της Βιολέτας την εγκαταλείπουν. Φτάνουν ο Ζερμόν και ο Γιατρός· η Βιολέτα δίνει στον Αλφρέντο ένα μενταγιόν με το πορτρέτο της, νιώθει ένα ξαφνικό κύμα ζωής και πεθαίνει. Το «Tutti» αυτών των τελευταίων σκηνών αναφέρεται στους σολίστ που είναι παρόντες (Αλφρέντο, Ζερμόν, Αννίνα, Γιατρός). Τέλος της όπερας.

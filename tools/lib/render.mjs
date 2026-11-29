@@ -2,15 +2,55 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ACTS = { 1: 'Atto primo', 2: 'Atto secondo', 3: 'Atto terzo' };
-const STATE_LABEL = {
-  onstage: 'On stage',
-  waiting: 'Waiting offstage — follow the action',
-  offstage: 'Singing offstage',
-  absent: 'Chorus not involved',
+// Interface texts as [English, Greek].
+const ACTS = {
+  1: ['Act One', 'Πράξη πρώτη'],
+  2: ['Act Two', 'Πράξη δεύτερη'],
+  3: ['Act Three', 'Πράξη τρίτη'],
 };
-const STATE_SHORT = { onstage: 'On stage', waiting: 'Waiting', offstage: 'Offstage', absent: 'Not involved' };
-const KIND_LABEL = { note: 'Note', span: 'Meanwhile', before: 'Transition', after: 'Transition' };
+const STATE_LABEL = {
+  onstage: ['On stage', 'Στη σκηνή'],
+  waiting: ['Waiting offstage — follow the action', 'Αναμονή εκτός σκηνής — παρακολουθήστε τη δράση'],
+  offstage: ['Singing offstage', 'Τραγούδι εκτός σκηνής'],
+  absent: ['Chorus not involved', 'Η χορωδία δεν συμμετέχει'],
+};
+const STATE_SHORT = {
+  onstage: ['On stage', 'Στη σκηνή'],
+  waiting: ['Waiting', 'Αναμονή'],
+  offstage: ['Offstage', 'Εκτός σκηνής'],
+  absent: ['Not involved', 'Δεν συμμετέχει'],
+};
+const TRANSITION = ['Transition', 'Μετάβαση'];
+const KIND_LABEL = {
+  note: ['Note', 'Σημείωση'],
+  span: ['Meanwhile', 'Στο μεταξύ'],
+  before: TRANSITION,
+  after: TRANSITION,
+};
+const UI = {
+  contents: ['Contents', 'Περιεχόμενα'],
+  previous: ['← Previous', '← Προηγούμενο'],
+  next: ['Next →', 'Επόμενο →'],
+  women: ['Women', 'Γυναίκες'],
+  men: ['Men', 'Άνδρες'],
+  lines: ['lines', 'στίχοι'],
+  spanEnd: ['▲ end of “Meanwhile”, lines', '▲ τέλος του «Στο μεταξύ», στίχοι'],
+  chorus: ['chorus', 'χορωδία'],
+  videos: ['Videos — compare productions', 'Βίντεο — σύγκριση παραστάσεων'],
+  production: ['Production', 'Παράσταση'],
+  placeholderMark: [' (placeholder)', ' (προσωρινή)'],
+  placeholderVideo: [
+    'Placeholder production — no video has been added yet.',
+    'Προσωρινή παράσταση — δεν έχει προστεθεί ακόμη βίντεο.',
+  ],
+  openYouTube: ['Open on YouTube ↗', 'Άνοιγμα στο YouTube ↗'],
+  needsJs: ['Videos need JavaScript.', 'Τα βίντεο χρειάζονται JavaScript.'],
+  play: ['Play this moment in the video', 'Αναπαραγωγή αυτής της στιγμής στο βίντεο'],
+  translation: ['Translation', 'Μετάφραση'],
+  off: ['Off', 'Χωρίς'],
+  hideDirections: ['Hide stage directions', 'Απόκρυψη σκηνικών οδηγιών'],
+  source: ['Italian text:', 'Ιταλικό κείμενο:'],
+};
 const LANGS = ['en', 'el'];
 const RAIL_COLOURS = 4;
 
@@ -18,23 +58,40 @@ export const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const esc = escapeHtml;
 
-const translations = (tr, cls = 'tr') =>
-  LANGS.filter((l) => tr[l]).map((l) => `<div class="${cls} t-${l}" lang="${l}">${esc(tr[l])}</div>`).join('');
+// Translation of a sung line; the Italian stays above it.
+const translations = (tr) =>
+  LANGS.filter((l) => tr[l]).map((l) => `<div class="tr t-${l}" lang="${l}">${esc(tr[l])}</div>`).join('');
 
-const headerTranslations = (header, name, cls) =>
-  translations({ en: header[`${name}.en`], el: header[`${name}.el`] }, cls);
+// The [en, el] variants of a text that is not sung, falling back to the base text.
+const pick = (tr, base) => LANGS.map((l) => tr[l] || base);
+
+// Text that is not sung: only the variant in the chosen language is visible (see style.css).
+function localised(tr, base = '', baseLang = '') {
+  const [en, el] = LANGS.map((l) => ({ text: tr[l] || base, lang: tr[l] ? l : baseLang }));
+  const span = (v, cls = '') => `<span${cls} lang="${v.lang}">${esc(v.text)}</span>`;
+  return en.text === el.text ? span(en) : span(en, ' class="l-en"') + span(el, ' class="l-el"');
+}
+const ui = ([en, el]) => localised({ en, el });
+
+// Where markup is not allowed (attributes, <title>, <option>), app.js swaps the text.
+const textData = ([en, el]) => ` data-text-en="${esc(en)}" data-text-el="${esc(el)}"`;
+const ariaLabel = ([en, el]) => ` aria-label="${esc(en)}" data-label-en="${esc(en)}" data-label-el="${esc(el)}"`;
+
+const headerTr = (header, name) => ({ en: header[`${name}.en`], el: header[`${name}.el`] });
+const headerText = (header, name) => localised(headerTr(header, name), header[name], 'it');
+const plainHeader = (header, name) => pick(headerTr(header, name), header[name]);
 
 function page({ title, root, body, data = null }) {
   const json = data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : '';
   return `<!doctype html>
-<html lang="it" data-lang="en">
+<html lang="it" data-lang="en" data-tr="on" data-directions="show">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>${esc(title)}</title>
+<title${textData(title)}>${esc(title[0])}</title>
 <link rel="stylesheet" href="${root}style.css">
-<script>try{var l=localStorage.getItem('lang');if(l==='off'||l==='en'||l==='el')document.documentElement.dataset.lang=l}catch(e){}</script>
+<script>try{var d=document.documentElement.dataset,s=localStorage,l=s.getItem('lang');if(l==='en'||l==='el')d.lang=l;if(s.getItem('tr')==='off')d.tr='off';if(s.getItem('directions')==='hide')d.directions='hide'}catch(e){}</script>
 <script defer src="${root}app.js"></script>
 </head>
 <body>
@@ -44,31 +101,30 @@ ${json}</body>
 `;
 }
 
-const langSwitch = `<div class="langs" role="group" aria-label="Translation">${[
-  ['off', 'Off'],
+const langSwitch = `<div class="langs" role="group"${ariaLabel(UI.translation)}>${[
+  ['off', ui(UI.off)],
   ['en', 'EN'],
   ['el', 'ΕΛ'],
 ].map(([v, label]) => `<button type="button" data-set-lang="${v}" aria-pressed="false">${label}</button>`).join('')}</div>`;
 
+const directionsToggle = `<label class="toggle" hidden><input type="checkbox" id="hide-directions"> ${ui(UI.hideDirections)}</label>`;
+
 function stateBadge(state, { short = false } = {}) {
   const labels = short ? STATE_SHORT : STATE_LABEL;
-  if (state.all) return `<span class="state s-${state.all}">${labels[state.all]}</span>`;
+  if (state.all) return `<span class="state s-${state.all}">${ui(labels[state.all])}</span>`;
   return ['women', 'men']
-    .map((g) => `<span class="state s-${state[g]}">${g === 'women' ? 'Women' : 'Men'}: ${labels[state[g]]}</span>`)
+    .map((g) => `<span class="state s-${state[g]}">${ui(UI[g])}: ${ui(labels[state[g]])}</span>`)
     .join('');
 }
 
-const exampleBadge = (id) => (id.startsWith('ex-') ? '<span class="example">EXAMPLE</span> ' : '');
-
 const playButton = (numberKey, ref) =>
-  `<button type="button" class="play" data-moment="${esc(`${numberKey}/${ref}`)}" aria-label="Play this moment in the video" hidden>▶</button>`;
+  `<button type="button" class="play" data-moment="${esc(`${numberKey}/${ref}`)}"${ariaLabel(UI.play)} hidden>▶</button>`;
 
 function comment(item, numberKey, extraClass = '') {
-  const has = LANGS.filter((l) => item.tr[l]).map((l) => ` has-${l}`).join('');
-  const range = item.kind === 'span' ? ` · lines ${esc(item.from)}–${esc(item.to)}` : '';
-  return `<aside class="comment k-${item.kind}${has}${extraClass}" id="${esc(`${numberKey}--${item.id}`)}">
-<div class="c-head"><span>${exampleBadge(item.id)}${KIND_LABEL[item.kind]}${range}</span>${playButton(numberKey, item.id)}</div>
-<div class="c-main">${esc(item.text)}</div>${translations(item.tr, 'c-tr')}
+  const range = item.kind === 'span' ? ` · ${ui(UI.lines)} ${esc(item.from)}–${esc(item.to)}` : '';
+  return `<aside class="comment k-${item.kind}${extraClass}" id="${esc(`${numberKey}--${item.id}`)}">
+<div class="c-head"><span>${ui(KIND_LABEL[item.kind])}${range}</span>${playButton(numberKey, item.id)}</div>
+<div class="c-main">${localised(item.tr, item.text)}</div>
 </aside>`;
 }
 
@@ -111,15 +167,15 @@ function numberBody(number, cast) {
     if (item.type === 'tag') {
       const people = item.keys.map((k) => cast.get(k));
       const chorus = people.some((p) => p?.type === 'chorus');
-      const names = item.keys.map((k, i) => people[i]?.name ?? k).join(' + ');
-      out.push(row(`<h3 class="speaker${chorus ? ' chorus' : ''}">${esc(names)}${chorus ? ' <small>coro</small>' : ''}</h3>`, active));
+      const names = item.keys.map((k, i) => localised(people[i]?.tr ?? {}, people[i]?.name ?? k, 'it')).join(' + ');
+      out.push(row(`<h3 class="speaker${chorus ? ' chorus' : ''}">${names}${chorus ? ` <small>${ui(UI.chorus)}</small>` : ''}</h3>`, active));
     } else if (item.type === 'line') {
       const chorus = item.keys.some((k) => cast.get(k)?.type === 'chorus');
       out.push(row(`<div class="line${chorus ? ' chorus' : ''}" id="l${esc(item.id)}">
 <span class="n">${esc(item.id)}</span><div class="text"><div class="it">${esc(item.text)}</div>${translations(item.tr)}</div>${playButton(number.key, item.id)}
 </div>`, active));
     } else if (item.type === 'direction') {
-      out.push(row(`<div class="direction"><div class="it">${esc(item.text)}</div>${translations(item.tr)}</div>`, active));
+      out.push(row(`<div class="direction">${localised(item.tr, item.text, 'it')}</div>`, active));
     } else if (item.type === 'chorus') {
       out.push(row(`<div class="state-change">${stateBadge(item.state)}</div>`, active));
     } else if (item.kind === 'note') {
@@ -127,7 +183,7 @@ function numberBody(number, cast) {
     }
     for (const span of spans.filter((s) => s.end === index)) {
       out.push(row(
-        `<div class="span-end c${span.lane % RAIL_COLOURS}">▲ end of “Meanwhile”, lines ${esc(span.item.from)}–${esc(span.item.to)}</div>`,
+        `<div class="span-end c${span.lane % RAIL_COLOURS}">${ui(UI.spanEnd)} ${esc(span.item.from)}–${esc(span.item.to)}</div>`,
         active.filter((s) => s === span || s.end > index),
       ));
     }
@@ -144,9 +200,9 @@ const transitions = (pairs) => {
 function navigation(prev, next) {
   const link = (n, cls, label) =>
     n
-      ? `<a class="${cls}" href="${n.key}.html" rel="${cls}"><small>${label}</small><span lang="it">${esc(n.header.title)}</span></a>`
-      : `<a class="${cls}" href="../index.html"><small>${label}</small><span>Contents</span></a>`;
-  return `<nav class="pager">${link(prev, 'prev', '← Previous')}${link(next, 'next', 'Next →')}</nav>`;
+      ? `<a class="${cls}" href="${n.key}.html" rel="${cls}"><small>${ui(label)}</small>${headerText(n.header, 'title')}</a>`
+      : `<a class="${cls}" href="../index.html"><small>${ui(label)}</small>${ui(UI.contents)}</a>`;
+  return `<nav class="pager">${link(prev, 'prev', UI.previous)}${link(next, 'next', UI.next)}</nav>`;
 }
 
 // Times for every moment shown on a page (its own, plus neighbours' transitions).
@@ -161,8 +217,9 @@ function pageData(shown, current, productions) {
         videos[n.key] = section?.video ?? p.video;
         for (const [ref, e] of section?.entries ?? []) moments[`${n.key}/${ref}`] = [e.seconds, e.label];
       }
-      return { key: p.key, label: p.label, note: p.note, videos, moments };
+      return { key: p.key, label: pick(p.labelTr, p.label), note: pick(p.noteTr, p.note), videos, moments };
     }),
+    placeholder: UI.placeholderVideo,
   };
 }
 
@@ -170,17 +227,27 @@ const videoBlock = (number, productions) =>
   productions.length === 0
     ? ''
     : `<details id="video" class="video">
-<summary>Videos — compare productions</summary>
+<summary>${ui(UI.videos)}</summary>
 <div class="video-body">
-<label>Production <select id="production">${productions
-        .map((p) => `<option value="${esc(p.key)}">${esc(p.label)}${p.video === 'TODO' ? ' (placeholder)' : ''}</option>`)
+<label>${ui(UI.production)} <select id="production">${productions
+        .map((p) => {
+          const label = pick(p.labelTr, p.label).map((l, i) => (p.video === 'TODO' ? l + UI.placeholderMark[i] : l));
+          return `<option value="${esc(p.key)}"${textData(label)}>${esc(label[0])}</option>`;
+        })
         .join('')}</select></label>
 <p id="video-note" class="muted"></p>
 <div id="player"></div>
-<p class="video-links"><a id="open-youtube" target="_blank" rel="noopener" hidden>Open on YouTube ↗</a> <span id="moment-label" class="muted"></span></p>
+<p class="video-links"><a id="open-youtube" target="_blank" rel="noopener" hidden>${ui(UI.openYouTube)}</a> <span id="moment-label" class="muted"></span></p>
 </div>
 </details>
-<noscript><p class="muted">Videos need JavaScript.</p></noscript>`;
+<noscript><p class="muted">${ui(UI.needsJs)}</p></noscript>`;
+
+// There is no Italian summary, so each language falls back to the other.
+function summary(header) {
+  const tr = headerTr(header, 'summary');
+  const base = tr.en || tr.el;
+  return base ? `<p class="summary">${localised(tr, base, tr.en ? 'en' : 'el')}</p>` : '';
+}
 
 function numberPage(content, index) {
   const { numbers, cast, productions, site } = content;
@@ -188,26 +255,26 @@ function numberPage(content, index) {
   const prev = numbers[index - 1];
   const next = numbers[index + 1];
   const { header } = number;
-  const body = `<header class="bar"><a href="../index.html" class="home" aria-label="Contents">☰</a><span class="bar-title" lang="it">${esc(header.title)}</span>${langSwitch}</header>
+  const body = `<header class="bar"><a href="../index.html" class="home"${ariaLabel(UI.contents)}>☰</a><span class="bar-title">${headerText(header, 'title')}</span>${langSwitch}</header>
 <main>
 ${navigation(prev, next)}
+${directionsToggle}
 ${videoBlock(number, productions)}
 ${transitions([[prev, 'after'], [number, 'before']])}
 <div class="title">
-<p class="muted">${header.scene ? esc(header.scene) : ACTS[header.act]}</p>
-<h1 lang="it">${esc(header.title)}</h1>${playButton(number.key, 'start')}
-${headerTranslations(header, 'title', 'tr')}
-${headerTranslations(header, 'summary', 'tr summary')}
+<p class="muted scene">${header.scene ? headerText(header, 'scene') : ui(ACTS[header.act])}</p>
+<h1>${headerText(header, 'title')}</h1>${playButton(number.key, 'start')}
+${summary(header)}
 <div class="state-change">${stateBadge(number.chorus)}</div>
 </div>
 ${numberBody(number, cast)}
 ${transitions([[number, 'after'], [next, 'before']])}
 ${navigation(prev, next)}
-${header.source ? `<footer class="muted">Italian text: ${esc(header.source)}</footer>` : ''}
+${header.source ? `<footer class="muted">${ui(UI.source)} ${esc(header.source)}</footer>` : ''}
 </main>`;
   const shown = [prev, number, next].filter(Boolean);
   return page({
-    title: `${header.title} — ${site.title}`,
+    title: plainHeader(header, 'title').map((t, i) => `${t} — ${plainHeader(site, 'title')[i]}`),
     root: '../',
     body,
     data: productions.length ? pageData(shown, number, productions) : null,
@@ -220,17 +287,17 @@ function indexPage({ site, numbers }) {
       // The chorus state at the start, followed by each later change.
       const states = [n.chorus, ...n.items.filter((i) => i.type === 'chorus').map((i) => i.state)];
       const badges = states.map((s) => stateBadge(s, { short: true })).join('<span class="arrow">→</span>');
-      return `<li><a href="n/${n.key}.html"><span class="num-title" lang="it">${esc(n.header.title)}</span>${headerTranslations(n.header, 'title', 'tr')}<span class="badges">${badges}</span></a></li>`;
+      return `<li><a href="n/${n.key}.html"><span class="num-title">${headerText(n.header, 'title')}</span><span class="badges">${badges}</span></a></li>`;
     });
-    return rows.length ? `<h2 lang="it">${name}</h2>\n<ol class="numbers">\n${rows.join('\n')}\n</ol>` : '';
+    return rows.length ? `<h2>${ui(name)}</h2>\n<ol class="numbers">\n${rows.join('\n')}\n</ol>` : '';
   });
-  const body = `<header class="bar"><span class="bar-title">${esc(site.title)}</span>${langSwitch}</header>
+  const body = `<header class="bar"><span class="bar-title">${headerText(site, 'title')}</span>${langSwitch}</header>
 <main>
-<h1 lang="it">${esc(site.title)}</h1>
-${site.subtitle ? `<p class="muted">${esc(site.subtitle)}</p>` : ''}
+<h1>${headerText(site, 'title')}</h1>
+${site.subtitle ? `<p class="muted">${headerText(site, 'subtitle')}</p>` : ''}
 ${acts.join('\n')}
 </main>`;
-  return page({ title: site.title, root: '', body });
+  return page({ title: plainHeader(site, 'title'), root: '', body });
 }
 
 // root: project directory (for assets/). Returns Map of output path -> string.

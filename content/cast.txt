@@ -1,22 +1,55 @@
 % soloists
 VIOLETTA   | Violetta           | solo
+   el: Βιολέτα
 ALFREDO    | Alfredo            | solo
+   el: Αλφρέντο
 GERMONT    | Germont            | solo
+   el: Ζερμόν
 FLORA      | Flora              | solo
+   el: Φλόρα
 GASTONE    | Gastone            | solo
+   el: Γκαστόνε
 BARONE     | Barone Douphol     | solo
+   en: Baron Douphol
+   el: Βαρόνος Ντουφόλ
 MARCHESE   | Marchese d'Obigny  | solo
+   en: Marquis d'Obigny
+   el: Μαρκήσιος ντ' Ομπινύ
 DOTTORE    | Dottor Grenvil     | solo
+   en: Doctor Grenvil
+   el: Γιατρός Γκρενβίλ
 SERVO      | Servo              | solo
+   en: Servant
+   el: Υπηρέτης
 
 % chorus groups, as the libretto names them
 TUTTI      | Tutti              | chorus | all
+   en: All
+   el: Όλοι
 CORO       | Coro               | chorus | all
+   en: Chorus
+   el: Χορωδία
 CORO-1     | Coro I             | chorus | all
+   en: Chorus I
+   el: Χορωδία I
 CORO-2     | Coro II            | chorus | all
+   en: Chorus II
+   el: Χορωδία II
 GLI-ALTRI  | Gli altri          | chorus | all
+   en: The others
+   el: Οι άλλοι
 MASCHERE   | Coro di maschere   | chorus | all
+   en: Chorus of maskers
+   el: Χορωδία μασκαράδων
 ZINGARE    | Zingare            | chorus | women
+   en: Gypsy women
+   el: Τσιγγάνες
 ZINGARE-1  | Zingare I          | chorus | women
+   en: Gypsy women I
+   el: Τσιγγάνες I
 ZINGARE-2  | Zingare II         | chorus | women
+   en: Gypsy women II
+   el: Τσιγγάνες II
 MATTADORI  | Mattadori          | chorus | men
+   en: Matadors
+   el: Ταυρομάχοι

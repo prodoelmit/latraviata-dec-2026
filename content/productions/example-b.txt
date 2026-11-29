@@ -1,8 +1,0 @@
-label: EXAMPLE — Placeholder production B
-youtube: TODO
-note: EXAMPLE. Replace with house, year, director, cast.
-order: 20
-
-== a1-20-libiamo
-% A "youtube:" line directly below "==" is for a part uploaded as a separate video:
-% youtube: <video id>

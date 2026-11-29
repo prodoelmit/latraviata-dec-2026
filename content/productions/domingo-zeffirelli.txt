@@ -1,0 +1,8 @@
+label: Domingo, Zefirelli production — Librettos in English
+youtube: Sv1UKWkLEws
+note: “La traviata -Domingo, Zefirelli production - English Subtitles” · YouTube channel: Librettos in English
+note.el: «La traviata -Domingo, Zefirelli production - English Subtitles» · Κανάλι YouTube: Librettos in English
+order: 20
+
+% No timecodes yet. Stamp them with `node tools/edit.mjs`, or type them below
+% a "== <number file name without .txt>" line, one "<ref> <time> [label]" per line.

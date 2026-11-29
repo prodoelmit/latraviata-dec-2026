@@ -25,8 +25,7 @@ content/
     a1-10-<slug>.txt
     a1-20-<slug>.txt
   productions/               ONE file per YouTube production (timecodes live here)
-    example-a.txt
-    example-b.txt
+    <name>.txt
 tools/
   build.mjs                  content/ -> dist/   (--check, --strict)
   edit.mjs                   local preview + timecode stamping
@@ -62,11 +61,14 @@ Format example (the wording and ids only illustrate the syntax):
 title: Libiamo ne' lieti calici
 title.en: Let us drink from the joyful cups
 title.el: …
+scene: Atto primo, scena 2
+scene.en: Act One, Scene 2
+scene.el: …
 act: 1
 chorus: onstage
 source: <where the Italian text was taken from>
 
-@before ex-party The chorus starts to make merry.
+@before party The chorus starts to make merry.
   el: …
 
 [ALFREDO]
@@ -81,9 +83,9 @@ source: <where the Italian text was taken from>
    en: (Violetta rises)
    el: …
 
-@note ex-toast Everyone raises a glass.
+@note toast Everyone raises a glass.
 
-@span ex-sway 3..4 The chorus sways while the soloist sings.
+@span sway 3..4 The chorus sways while the soloist sings.
 
 [CORO]
 3| …
@@ -91,7 +93,7 @@ source: <where the Italian text was taken from>
 
 @chorus women=onstage men=waiting
 
-@after ex-exit Guests move to the next room.
+@after exit Guests move to the next room.
 ```
 
 ### Header keys
@@ -101,7 +103,8 @@ source: <where the Italian text was taken from>
 | `title` | yes | Italian title / incipit |
 | `title.en`, `title.el` | yes (strict) | translated titles |
 | `act` | yes | 1–3, must match the file name |
-| `scene` | no | free text |
+| `scene` | no | scene heading, free text |
+| `scene.en`, `scene.el` | with `scene` (strict) | translated headings |
 | `chorus` | yes | chorus state at the start of the number (see below) |
 | `source` | no | provenance of the Italian text |
 | `summary.en`, `summary.el` | no | "what is happening", shown under the title |
@@ -149,7 +152,6 @@ Either one state for everybody, or both groups: `women=onstage men=waiting`.
 ### Comments (staging notes)
 
 All have an **id**: starts with a letter, `[a-z][a-z0-9-]*`, unique within the file.
-Ids starting `ex-` are rendered with a visible **EXAMPLE** badge.
 
 | syntax | kind | position |
 |---|---|---|
@@ -158,8 +160,8 @@ Ids starting `ex-` are rendered with a visible **EXAMPLE** badge.
 | `@before <id> <text>` | transition into this number | between previous number and this one |
 | `@after <id> <text>` | transition out of this number | between this number and the next |
 
-- The main text may be in any language and is always shown. Optional indented
-  `en:` / `el:` lines under a comment replace it when that language is selected.
+- The main text may be in any language. Optional indented `en:` / `el:` lines under a
+  comment replace it when that language is selected; otherwise the main text shows.
   They are never required, even with `--strict`.
 - Spans may overlap or nest. `<from>` must not come after `<to>`. A span cannot cross
   files; use one in each.
@@ -178,12 +180,14 @@ CORO-DONNE  | Donne    | chorus | women
 CORO-UOMINI | Uomini   | chorus | men
 ```
 
+Optional indented `en:` / `el:` lines under an entry translate the display name.
+
 KEY = capital letters, digits, hyphens. Add one entry per distinct chorus group the
 libretto names. A tag that includes soloists and chorus (e.g. `TUTTI`) is `chorus`.
 
 ### site.txt
 
-Header keys only: `title`, `subtitle`.
+Header keys only: `title`, `subtitle`, each with optional `.en` / `.el` versions.
 
 ## 5. Productions and timecodes
 
@@ -191,7 +195,7 @@ Header keys only: `title`, `subtitle`.
 edits one file.
 
 ```
-label: Placeholder production A
+label: Teatro …, 2010
 youtube: TODO
 note: free text: house, year, director, cast
 order: 10
@@ -199,7 +203,7 @@ order: 10
 == a1-10-example
 start    12:34
 1        12:50
-ex-toast 13:02   optional short label
+toast 13:02   optional short label
 
 == a2-10-example
 youtube: <another video id, if this part is a separate upload>
@@ -209,6 +213,7 @@ start    0:00
 - `label` and `youtube` are required. `youtube` is the 11-character video id;
   a full YouTube URL is also accepted. `TODO` = placeholder: listed, marked as such,
   no player and no links.
+- `label.en`, `label.el`, `note.en`, `note.el` are optional translations.
 - `== <number key>` opens a section. A `youtube:` line directly below it overrides
   the video for that section.
 - Entry: `<ref> <time> [label]`. `ref` is `start`, a line id, or a comment id of that
@@ -245,9 +250,17 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
 
 ### Page behaviour (mobile first, designed at ~375 px)
 
-- Sticky top bar: back to index, number title, translation switch **Off / EN / ΕΛ**.
-  Choice kept in `localStorage`; default EN. Italian is always shown. Translation
-  sits under its Italian line.
+- Sticky top bar: back to index, number title, switch **Off / EN / ΕΛ**.
+- Only sung lines are bilingual: Italian always, the translation under it. **Off**
+  hides that translation.
+- All other text (titles, directions, scene and act headings, singer names, badges,
+  comments, UI labels) shows one version: the last chosen language (default EN),
+  falling back to the base text. The HTML holds both variants and CSS shows one;
+  `app.js` swaps the texts that cannot hold markup (`<title>`, `<option>`,
+  `aria-label`). UI texts are `[English, Greek]` pairs in `render.mjs`.
+- **Hide stage directions** (checkbox on number pages) hides `~` lines and the scene
+  heading. Comments and chorus badges stay.
+- All three choices are kept in `localStorage` (`lang`, `tr`, `directions`).
 - Chorus lines are visually distinct from soloists; a women/men filter is not needed.
 - Chorus state changes show as full-width badges; `waiting` is clearly different
   from `onstage`.
@@ -300,5 +313,5 @@ at the same time. Reject requests whose `Host` is not `127.0.0.1:<port>` or
 - Italian text comes from a public-domain source, recorded in `source:`.
 - Translations are written for this project (no copying of copyrighted translations),
   line by line: each translation line renders its own Italian line.
-- **No invented staging facts or timecodes.** Shipped comments are a few `ex-`
-  examples; shipped productions are placeholders with `youtube: TODO`.
+- **No invented staging facts or timecodes.** Shipped comments only summarise omitted
+  action and overlapping text; productions ship without timecodes.

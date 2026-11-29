@@ -3,6 +3,8 @@ title.en: Do you know this woman?
 title.el: Γνωρίζετε αυτή τη γυναίκα;
 act: 2
 scene: Atto secondo, scena 14
+scene.en: Act Two, Scene 14
+scene.el: Πράξη δεύτερη, σκηνή 14
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 

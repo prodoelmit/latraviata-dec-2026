@@ -41,7 +41,7 @@ export function parseSite(text, file, errors) {
   const err = reporter(file, errors);
   const lines = splitLines(text);
   const header = {};
-  for (let i = readHeader(lines, ['title', 'subtitle'], header, err); i < lines.length; i++) {
+  for (let i = readHeader(lines, ['title', 'title.en', 'title.el', 'subtitle', 'subtitle.en', 'subtitle.el'], header, err); i < lines.length; i++) {
     const t = lines[i].trim();
     if (t && !isRemark(t)) err(i + 1, `unrecognised line "${t}"`);
   }
@@ -52,16 +52,28 @@ export function parseSite(text, file, errors) {
 export function parseCast(text, file, errors) {
   const err = reporter(file, errors);
   const cast = new Map();
+  let open = null; // entry that indented en:/el: lines attach to
   splitLines(text).forEach((raw, i) => {
     const t = raw.trim();
     if (!t || isRemark(t)) return;
+    const tr = /^\s/.test(raw) ? t.match(/^(en|el)\s*:(.*)$/) : null;
+    if (tr) {
+      if (!open) err(i + 1, `"${tr[1]}:" does not follow a cast entry`);
+      else if (tr[1] in open.tr) err(i + 1, `second "${tr[1]}:" for the same entry`);
+      else open.tr[tr[1]] = tr[2].trim();
+      return;
+    }
+    open = null;
     const [key, name, type, voices, ...rest] = t.split('|').map((s) => s.trim());
     const solo = type === 'solo' && voices === undefined;
     const chorus = type === 'chorus' && ['women', 'men', 'all'].includes(voices) && rest.length === 0;
     if (!CAST_KEY.test(key) || !name || !(solo || chorus)) {
       err(i + 1, 'expected "KEY | Name | solo" or "KEY | Name | chorus | women|men|all"');
     } else if (cast.has(key)) err(i + 1, `cast key "${key}" given twice`);
-    else cast.set(key, { name, type, voices: voices ?? null });
+    else {
+      open = { name, type, voices: voices ?? null, tr: {} };
+      cast.set(key, open);
+    }
   });
   return cast;
 }
@@ -89,11 +101,12 @@ export function parseNumber(text, file, cast, errors, warnings) {
 
   const lines = splitLines(text);
   const header = {};
-  const allowed = ['title', 'title.en', 'title.el', 'act', 'scene', 'chorus', 'source', 'summary.en', 'summary.el'];
+  const allowed = ['title', 'title.en', 'title.el', 'act', 'scene', 'scene.en', 'scene.el', 'chorus', 'source', 'summary.en', 'summary.el'];
   const start = readHeader(lines, allowed, header, err);
 
   for (const k of ['title', 'act', 'chorus']) if (!header[k]) err(1, `missing header key "${k}"`);
-  for (const k of ['title.en', 'title.el']) if (!header[k]) warn(1, `missing translation "${k}"`);
+  const translated = header.scene ? ['title', 'scene'] : ['title'];
+  for (const k of translated.flatMap((name) => [`${name}.en`, `${name}.el`])) if (!header[k]) warn(1, `missing translation "${k}"`);
   if (header.act && (!/^[1-3]$/.test(header.act) || !key.startsWith(`a${header.act}-`))) {
     err(1, `"act: ${header.act}" must be 1-3 and match the file name "${key}"`);
   }
@@ -252,7 +265,7 @@ export function parseProduction(text, file, numbers, errors) {
   if (!PRODUCTION_KEY.test(key)) err(1, `bad production file name "${key}"`);
   const lines = splitLines(text);
   const header = {};
-  const start = readHeader(lines, ['label', 'youtube', 'note', 'order'], header, err, (t) => t.startsWith('=='));
+  const start = readHeader(lines, ['label', 'label.en', 'label.el', 'youtube', 'note', 'note.en', 'note.el', 'order'], header, err, (t) => t.startsWith('=='));
   for (const k of ['label', 'youtube']) if (!header[k]) err(1, `missing header key "${k}"`);
   const video = header.youtube ? parseVideo(header.youtube) : null;
   if (header.youtube && !video) err(1, `"youtube: ${header.youtube}" is not a video id, YouTube URL or TODO`);
@@ -296,7 +309,9 @@ export function parseProduction(text, file, numbers, errors) {
   return {
     key,
     label: header.label ?? key,
+    labelTr: { en: header['label.en'], el: header['label.el'] },
     note: header.note ?? '',
+    noteTr: { en: header['note.en'], el: header['note.el'] },
     order: header.order === undefined ? Infinity : Number(header.order),
     video,
     sections,

@@ -3,6 +3,8 @@ title.en: One day, happy and ethereal
 title.el: Μια μέρα, ευτυχισμένη, αιθέρια
 act: 1
 scene: Atto primo, scena 3
+scene.en: Act One, Scene 3
+scene.el: Πράξη πρώτη, σκηνή 3
 chorus: waiting
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 

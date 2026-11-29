@@ -3,6 +3,8 @@ title.en: Dawn is reawakening in the sky
 title.el: Ξαναξυπνά στον ουρανό η αυγή
 act: 1
 scene: Atto primo, scena 4
+scene.en: Act One, Scene 4
+scene.el: Πράξη πρώτη, σκηνή 4
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
@@ -41,3 +43,4 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 @chorus absent
 
 @after omitted-sempre-libera Not included (no chorus): Violetta, alone, wonders whether this is real love ("È strano… Ah, fors'è lui"), then dismisses the idea and resolves to live free for pleasure ("Sempre libera"). End of Act 1.
+   el: Δεν περιλαμβάνεται (χωρίς χορωδία): Η Βιολέτα, μόνη, αναρωτιέται αν αυτό είναι αληθινή αγάπη («È strano… Ah, fors'è lui»), έπειτα διώχνει τη σκέψη και αποφασίζει να ζήσει ελεύθερη για την ηδονή («Sempre libera»). Τέλος της πρώτης πράξης.

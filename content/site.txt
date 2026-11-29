@@ -1,2 +1,5 @@
 title: La traviata
+title.el: Η Τραβιάτα
 subtitle: Verdi · Piave — preparazione del coro
+subtitle.en: Verdi · Piave — chorus preparation
+subtitle.el: Βέρντι · Πιάβε — προετοιμασία της χορωδίας

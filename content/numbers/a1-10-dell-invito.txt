@@ -3,6 +3,8 @@ title.en: The hour of the invitation is already past
 title.el: Η ώρα της πρόσκλησης έχει πια περάσει
 act: 1
 scene: Atto primo, scene 1–2
+scene.en: Act One, Scenes 1–2
+scene.el: Πράξη πρώτη, σκηνές 1–2
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 

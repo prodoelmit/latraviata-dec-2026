@@ -40,8 +40,8 @@ unique in that file: small letters, digits, hyphens, starting with a letter.
 Write `@span` just above its first line. A transition also appears on the
 neighbouring number's page, so write it only once.
 
-The text can be in any language and is always shown. To give other versions, add
-indented lines directly below:
+The text can be in any language. To give other versions, add indented `en:` / `el:`
+lines directly below; readers see only the version in their language:
 
 ```
 @note men-grab Men grab Alfredo.
@@ -52,9 +52,23 @@ When the chorus enters or leaves, mark it on its own line:
 `@chorus onstage`, `@chorus waiting`, `@chorus offstage`, `@chorus absent`, or
 `@chorus women=onstage men=waiting`.
 
-The shipped comments whose id starts with `ex-` show a red **EXAMPLE** badge. They are
-in `content/numbers/a1-20-libiamo.txt`; delete them when you no longer need them (and
-any timecodes you gave them).
+## What readers see
+
+- **Sung lines** show the Italian with the translation under it. **Off** hides that
+  translation only.
+- **Everything else** (titles, stage directions, scene headings, singer names, chorus
+  badges, comments, buttons) shows in one language: the last one chosen with
+  **EN** / **ΕΛ** (English at first). Where that language is missing, the original
+  text shows.
+- **Hide stage directions** (on every number page) hides the libretto's own `~` lines
+  and the scene heading above the title. Your comments and chorus badges stay.
+
+All three choices are remembered on the reader's device.
+
+The other versions come from `en:` / `el:` lines (comments, `~` lines, sung lines, and
+singers in `content/cast.txt`) and from `title.el`-style header lines (`title`, `scene`,
+`summary`; `subtitle` in `content/site.txt`; `label` and `note` in a production). The
+button texts are in `tools/lib/render.mjs`.
 
 ## Add a production
 
@@ -64,11 +78,12 @@ Create `content/productions/<short-name>.txt` (letters, digits, hyphens):
 label: Teatro …, 2010
 youtube: https://www.youtube.com/watch?v=XXXXXXXXXXX
 note: director, cast, anything useful
-order: 30
+order: 40
 ```
 
 `youtube:` takes a link or the 11-character video id. `TODO` means "not chosen yet".
-Delete `example-a.txt` and `example-b.txt` once you have real ones.
+Optional `label.el:` and `note.el:` give Greek versions. Three productions are already
+there, without timecodes.
 
 ## Add timecodes
 
@@ -83,7 +98,7 @@ time jumps there. (Click a row first: keys do nothing while the video has focus.
 == a1-20-libiamo
 start      12:34
 1          12:50
-ex-note    13:02   optional short label
+men-grab   13:02   optional short label
 ```
 
 - The `==` line is the number's file name without `.txt`.

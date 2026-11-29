@@ -1,4 +1,4 @@
-// Translation switch and the video player. All content is already in the HTML.
+// Language and display switches, and the video player. All content is already in the HTML.
 (() => {
   const html = document.documentElement;
   const store = {
@@ -10,32 +10,59 @@
     },
   };
 
+  const LANGS = ['en', 'el'];
   const langButtons = [...document.querySelectorAll('[data-set-lang]')];
-  const showLang = () => {
-    for (const b of langButtons) b.setAttribute('aria-pressed', String(b.dataset.setLang === html.dataset.lang));
+  const directions = document.getElementById('hide-directions');
+
+  // Brings the controls, and the texts CSS cannot switch, in line with the settings.
+  const show = () => {
+    const { lang, tr } = html.dataset;
+    for (const b of langButtons) {
+      const value = b.dataset.setLang;
+      b.setAttribute('aria-pressed', String(value === 'off' ? tr === 'off' : tr === 'on' && value === lang));
+      b.dataset.current = String(value === lang);
+    }
+    if (directions) directions.checked = html.dataset.directions === 'hide';
+    for (const e of document.querySelectorAll('[data-text-en]')) e.textContent = e.getAttribute(`data-text-${lang}`);
+    for (const e of document.querySelectorAll('[data-label-en]')) {
+      e.setAttribute('aria-label', e.getAttribute(`data-label-${lang}`));
+    }
   };
-  // Keeps the line being read in place when translations appear or disappear.
+  // Keeps the line being read in place when text above it appears, disappears or changes.
   const keepInPlace = (element, change) => {
     const before = element.getBoundingClientRect().top;
     change();
     window.scrollBy(0, element.getBoundingClientRect().top - before);
   };
+  const choose = (settings) => {
+    const anchor = [...document.querySelectorAll('.line')].find((l) => l.getBoundingClientRect().top > 60);
+    const change = () => {
+      Object.assign(html.dataset, settings);
+      show();
+    };
+    if (anchor && window.scrollY > 0) keepInPlace(anchor, change);
+    else change();
+    for (const [key, value] of Object.entries(settings)) store.set(key, value);
+  };
   for (const button of langButtons) {
     button.addEventListener('click', () => {
-      const anchor = [...document.querySelectorAll('.line')].find((l) => l.getBoundingClientRect().top > 60);
-      const change = () => { html.dataset.lang = button.dataset.setLang; };
-      if (anchor && window.scrollY > 0) keepInPlace(anchor, change);
-      else change();
-      store.set('lang', html.dataset.lang);
-      showLang();
+      const value = button.dataset.setLang;
+      // "Off" hides the translation of sung lines only; everything else keeps its language.
+      choose(value === 'off' ? { tr: 'off' } : { lang: value, tr: 'on' });
     });
   }
-  showLang();
+  if (directions) {
+    directions.parentElement.hidden = false;
+    directions.addEventListener('change', () => choose({ directions: directions.checked ? 'hide' : 'show' }));
+  }
+  show();
   // A page restored by the back button must pick up a choice made elsewhere.
   window.addEventListener('pageshow', () => {
-    const saved = store.get('lang');
-    if (saved) html.dataset.lang = saved;
-    showLang();
+    const allowed = { lang: LANGS, tr: ['on', 'off'], directions: ['show', 'hide'] };
+    for (const [key, values] of Object.entries(allowed)) {
+      if (values.includes(store.get(key))) html.dataset[key] = store.get(key);
+    }
+    show();
   });
 
   const dataElement = document.getElementById('data');
@@ -58,6 +85,13 @@
   const videoOf = (p, m) => p.videos[m.split('/')[0]];
   const playable = (p, m) => m in p.moments && videoOf(p, m) && videoOf(p, m) !== 'TODO';
 
+  // Sets a text in both languages and shows the chosen one.
+  const setText = (element, [en, el]) => {
+    element.dataset.textEn = en;
+    element.dataset.textEl = el;
+    element.textContent = html.dataset.lang === 'el' ? el : en;
+  };
+
   const showButtons = () => {
     const p = production();
     for (const b of playButtons) b.hidden = !playable(p, b.dataset.moment);
@@ -69,13 +103,13 @@
     const target = moment in p.moments ? moment : start;
     const video = videoOf(p, target);
     const [seconds = 0, label = ''] = p.moments[target] ?? [];
-    note.textContent = p.note;
+    setText(note, p.note);
     player.replaceChildren();
     momentLabel.textContent = label;
     if (!video || video === 'TODO') {
       const placeholder = document.createElement('div');
       placeholder.className = 'placeholder';
-      placeholder.textContent = 'Placeholder production — no video has been added yet.';
+      setText(placeholder, data.placeholder);
       player.append(placeholder);
       link.hidden = true;
       return;
@@ -84,7 +118,7 @@
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
-    frame.title = p.label;
+    frame.title = p.label[html.dataset.lang === 'el' ? 1 : 0];
     const id = encodeURIComponent(video);
     frame.src = `https://www.youtube-nocookie.com/embed/${id}?start=${seconds}&playsinline=1${autoplay ? '&autoplay=1' : ''}`;
     player.append(frame);

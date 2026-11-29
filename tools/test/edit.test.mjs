@@ -15,7 +15,7 @@ test('editing helper previews, stamps and rejects foreign requests', async (t) =
   t.after(() => fs.rmSync(copy, { recursive: true, force: true }));
   for (const dir of ['content', 'tools', 'assets']) fs.cpSync(path.join(root, dir), path.join(copy, dir), { recursive: true });
 
-  // Its own production, so the shipped examples can be deleted or stamped freely.
+  // Its own production, so the shipped ones can be replaced or stamped freely.
   const file = path.join(copy, 'content/productions/test-fixture.txt');
   const original = 'label: Test\nyoutube: TODO\n\n== a1-20-libiamo\n';
   fs.mkdirSync(path.dirname(file), { recursive: true });

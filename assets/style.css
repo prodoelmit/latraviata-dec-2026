@@ -34,12 +34,17 @@ button, select { font: inherit; color: inherit; }
 .langs { display: flex; flex: none; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .langs button { border: 0; background: transparent; padding: 7px 11px; min-width: 44px; cursor: pointer; }
 .langs button[aria-pressed="true"] { background: var(--accent); color: var(--card); font-weight: 700; }
+.langs button[data-current="true"][aria-pressed="false"] { text-decoration: underline; text-underline-offset: 4px; }
+.toggle { display: flex; align-items: center; gap: 8px; padding: 6px 2px; font-size: .88rem; cursor: pointer; }
+.toggle input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 
-/* translation switch */
-.tr, .c-tr { display: none; }
-html[data-lang="en"] .tr.t-en, html[data-lang="el"] .tr.t-el { display: block; }
-html[data-lang="en"] .c-tr.t-en, html[data-lang="el"] .c-tr.t-el { display: block; }
-html[data-lang="en"] .has-en > .c-main, html[data-lang="el"] .has-el > .c-main { display: none; }
+/* text that is not sung: one version, in the chosen language */
+html[data-lang="en"] .l-el, html[data-lang="el"] .l-en { display: none; }
+/* translation of sung lines */
+.tr { display: none; }
+html[data-tr="on"][data-lang="en"] .tr.t-en, html[data-tr="on"][data-lang="el"] .tr.t-el { display: block; }
+/* the libretto's own directions and headings */
+html[data-directions="hide"] .direction, html[data-directions="hide"] .scene { display: none; }
 
 .numbers { list-style: none; margin: 0; padding: 0; }
 .numbers a {
@@ -72,8 +77,7 @@ html[data-lang="en"] .has-en > .c-main, html[data-lang="el"] .has-el > .c-main {
 .title { position: relative; margin: 16px 0 4px; }
 .title h1 { padding-right: 48px; }
 .title .play { position: absolute; right: 0; top: 1.4rem; }
-.title .tr { color: var(--muted); }
-.title .summary { margin-top: 6px; }
+.title .summary { margin: 6px 0 0; color: var(--muted); }
 
 .libretto { padding-top: 4px; }
 /* Vertical spacing inside rows is padding only, so span rails stay continuous. */
@@ -96,7 +100,6 @@ html[data-lang="en"] .has-en > .c-main, html[data-lang="el"] .has-el > .c-main {
 .text { flex: 1; min-width: 0; }
 .line .tr { color: var(--muted); font-size: .93rem; }
 .direction { padding: 6px 8px 6px 40px; font-style: italic; font-size: .9rem; color: var(--muted); }
-.direction .tr { opacity: .85; }
 :target { outline: 3px solid var(--note-border); }
 
 .play {
@@ -117,10 +120,6 @@ html[data-lang="en"] .has-en > .c-main, html[data-lang="el"] .has-el > .c-main {
 .k-before, .k-after { border-style: dashed; border-width: 2px; }
 .transitions { display: grid; gap: 8px; margin: 12px 0; }
 .span-end { padding: 2px 8px 8px 40px; font-size: .72rem; font-weight: 700; color: var(--rail); }
-.example {
-  display: inline-block; background: #c00; color: #fff; border-radius: 4px; padding: 0 5px;
-  font-size: .7rem; font-weight: 800; letter-spacing: .05em;
-}
 
 .video { margin: 12px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
 .video summary { padding: 11px 12px; cursor: pointer; font-weight: 600; }
