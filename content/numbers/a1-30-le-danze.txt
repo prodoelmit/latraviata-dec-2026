@@ -67,9 +67,9 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 12| Voi soffrite?
    en: Are you in pain?
    el: Υποφέρετε;
-@note soloists-only Not everybody here, probably only other soloists, no choir
-   el: Όχι όλοι εδώ, πιθανώς μόνο οι άλλοι σολίστ, χωρίς χορωδία
-[TUTTI]
+@note soloists-only Soloists only (Flora, Gastone, Barone, Marchese), no choir
+   el: Μόνο σολίστ (Φλόρα, Γκαστόνε, Βαρόνος, Μαρκήσιος), χωρίς χορωδία
+[FLORA + GASTONE + BARONE + MARCHESE]
 13| O ciel!… Ch'è questo?
    en: Oh heaven!… What is this?
    el: Ω ουρανέ!… Τι είναι αυτό;
