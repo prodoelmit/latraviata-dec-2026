@@ -7,10 +7,11 @@ order: 10
 % No timecodes yet. Stamp them with `node tools/edit.mjs`, or type them below
 % a "== <number file name without .txt>" line, one "<ref> <time> [label]" per line.
 
-== a1-10-dell-invito
-start    6:59
-1        7:45
-10       8:15
-13       8:28
-21       9:04
-24       9:19
+% Hidden until fully marked up — remove the leading "% " to bring them back.
+% == a1-10-dell-invito
+% start    6:59
+% 1        7:45
+% 10       8:15
+% 13       8:28
+% 21       9:04
+% 24       9:19
