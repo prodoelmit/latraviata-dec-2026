@@ -32,3 +32,52 @@ start    9:32
 == a1-30-le-danze
 start    12:55
 1        12:56
+
+== a2-10-avrem-lieta
+pairs-join 1:16:32
+1        1:16:55
+to-side  1:17:32
+
+== a2-20-zingarelle
+start    1:17:34
+flora-hand 1:18:30
+marquis-hand 1:18:48
+13       1:18:58
+21       1:19:26
+
+== a2-30-mattadori
+matadors-front 1:20:29
+7        1:20:53
+9        1:21:02
+18       1:21:33
+26       1:22:02
+30       1:22:14
+34       1:22:26
+38       1:22:38
+
+== a2-40-il-gioco
+start    1:23:42
+6        1:24:16
+watch-table 1:25:09
+31       1:25:51
+37       1:26:11
+servant  1:26:28
+leave    1:26:35
+
+== a2-50-invitato
+start    1:27:15
+33       1:28:51
+
+== a2-60-questa-donna
+start    1:29:10
+8        1:29:33
+14       1:30:03
+
+== a2-70-finale
+1        1:30:25
+8a       1:30:34
+sprezzo  1:31:00
+retract  1:31:17
+
+== a3-20-bue-grasso
+start    1:52:52
