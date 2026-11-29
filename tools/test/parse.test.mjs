@@ -153,6 +153,25 @@ test('renders escaped HTML with span rails', () => {
   assert.ok(html.includes('class="rail c0"'));
 });
 
+test('a transition shows only where it is written, once', () => {
+  const numbers = new Map(['a', 'b', 'c'].map((name, i) => {
+    const text = `title: ${name}\nact: 1\nchorus: onstage\n\n@before in-${name} In.\n[A]\n1| x\n@after out-${name} Out.\n`;
+    const { n } = number(text, `a1-${i + 1}0-${name}.txt`);
+    return [n.key, n];
+  }));
+  const errors = [];
+  const pieces = parsePieces('== 1 One\na1-10-a\n== 2 Two\na1-20-b\na1-30-c\n', 'pieces.txt', numbers, errors);
+  assert.deepEqual(errors, []);
+  const productions = [parseProduction('label: P\nyoutube: abcdefghijk\n', 'p.txt', numbers, errors)];
+  const files = renderSite({ site: { title: 'T' }, cast, pieces, productions }, root);
+  const shown = (page) => [...files.get(page).matchAll(/class="comment k-(?:before|after)" id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(shown('n/no-1.html'), ['a1-10-a--in-a', 'a1-10-a--out-a']);
+  assert.deepEqual(shown('n/no-2.html'),
+    ['a1-20-b--in-b', 'a1-20-b--out-b', 'a1-30-c--in-c', 'a1-30-c--out-c']);
+  // The player data covers the page's own numbers only.
+  assert.ok(!files.get('n/no-2.html').includes('a1-10-a'));
+});
+
 test('only sung lines carry both languages; other text has one version per language', () => {
   const translatedCast = parseCast('A | Anna | solo\n   el: Άννα\nCORO | Coro | chorus | all\n', 'cast.txt', []);
   const { n } = number(sample);

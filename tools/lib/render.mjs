@@ -207,7 +207,7 @@ function partBody(part, cast) {
 // pairs: [part, kind]. A number split between pieces has each transition on one side only.
 const transitions = (pairs) => {
   const html = pairs.flatMap(([part, kind]) =>
-    part ? part.items.filter((i) => i.kind === kind).map((i) => comment(i, part.number.key)) : []);
+    part.items.filter((i) => i.kind === kind).map((i) => comment(i, part.number.key)));
   return html.length ? `<section class="transitions">${html.join('\n')}</section>` : '';
 };
 
@@ -228,14 +228,14 @@ const momentsOf = (parts) => parts.flatMap((part) => [
   ...part.items.flatMap((i) => (i.type === 'line' || i.type === 'comment' ? [i.id] : [])),
 ].map((ref) => `${part.number.key}/${ref}`));
 
-// Times for every moment shown on a page (its own, plus neighbours' transitions).
-function pageData(shown, own, productions) {
+// Times for every moment shown on a page.
+function pageData(parts, productions) {
   return {
-    order: momentsOf(own),
+    order: momentsOf(parts),
     productions: productions.map((p) => {
       const videos = {};
       const moments = {};
-      for (const n of shown) {
+      for (const { number: n } of parts) {
         const section = p.sections.get(n.key);
         videos[n.key] = section?.video ?? p.video;
         for (const [ref, e] of section?.entries ?? []) moments[`${n.key}/${ref}`] = [e.seconds, e.label];
@@ -297,8 +297,6 @@ function piecePage(content, index) {
   const prev = pieces[index - 1];
   const next = pieces[index + 1];
   const { parts } = piece;
-  const before = prev?.parts.at(-1);
-  const after = next?.parts[0];
   const sections = parts.map((part, i) => [
     i ? transitions([[parts[i - 1], 'after'], [part, 'before']]) : '',
     partSection(part, piece, cast),
@@ -310,18 +308,17 @@ ${navigation(prev, next)}
 ${directionsToggle}
 ${videoBlock(productions)}
 <h1>${pieceName(piece)}</h1>
-${transitions([[before, 'after'], [parts[0], 'before']])}
+${transitions([[parts[0], 'before']])}
 ${sections.join('\n')}
-${transitions([[parts.at(-1), 'after'], [after, 'before']])}
+${transitions([[parts.at(-1), 'after']])}
 ${navigation(prev, next)}
 ${sources.map((source) => `<footer class="muted">${ui(UI.source)} ${esc(source)}</footer>`).join('\n')}
 </main>`;
-  const shown = [before, ...parts, after].filter(Boolean).map((p) => p.number);
   return page({
     title: plainHeader(site, 'title').map((t) => `${piece.label} — ${t}`),
     root: '../',
     body,
-    data: productions.length ? pageData(shown, parts, productions) : null,
+    data: productions.length ? pageData(parts, productions) : null,
   });
 }
 

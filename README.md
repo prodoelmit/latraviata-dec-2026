@@ -54,8 +54,8 @@ unique in that file: small letters, digits, hyphens, starting with a letter.
 | going into the number | `@before enter The chorus starts to make merry.` | top of the page |
 | leaving the number | `@after exit Guests move to the next room.` | bottom of the page |
 
-Write `@span` just above its first line. A transition also appears on the
-neighbouring file's place, so write it only once.
+Write `@span` just above its first line. A transition shows only where it is
+written; to show it on the neighbouring page too, write it in that file as well.
 
 The text can be in any language. To give other versions, add indented `en:` / `el:`
 lines directly below; readers see only the version in their language:

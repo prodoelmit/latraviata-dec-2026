@@ -160,8 +160,8 @@ All have an **id**: starts with a letter, `[a-z][a-z0-9-]*`, unique within the f
 |---|---|---|
 | `@note <id> <text>` | point | where it is written, between lines |
 | `@span <id> <from>..<to> <text>` | range of line ids, both inclusive | rendered at line `<from>`; write it just above that line |
-| `@before <id> <text>` | transition into this number | between previous number and this one |
-| `@after <id> <text>` | transition out of this number | between this number and the next |
+| `@before <id> <text>` | transition into this number | above this number |
+| `@after <id> <text>` | transition out of this number | below this number |
 
 - The main text may be in any language. Optional indented `en:` / `el:` lines under a
   comment replace it when that language is selected; otherwise the main text shows.
@@ -169,7 +169,8 @@ All have an **id**: starts with a letter, `[a-z][a-z0-9-]*`, unique within the f
 - Spans may overlap or nest. `<from>` must not come after `<to>`. A span cannot cross
   files; use one in each.
 - `@before` / `@after` may appear anywhere in the file; convention is top / bottom.
-  A transition is written once, on either of the two neighbouring numbers.
+  A transition shows only where it is written, never on a neighbouring number or
+  page; where both sides need it, write it in both files.
   They also carry "what happened in the scenes we left out".
 
 ### cast.txt
@@ -294,8 +295,9 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
   from `onstage`.
 - Point notes: boxed, between lines. Spans: a box at the first line, a coloured side
   rail down to the last line, a small end marker; overlapping spans get parallel rails.
-- Transitions: shown where two numbers meet, inside a page and at its top and bottom
-  (the neighbouring page's number included).
+- Transitions: each shows once, with its own number: `@before` above it, `@after`
+  below it. Where two files meet inside a page, the first one's `@after` and the
+  second one's `@before` share one block. A page shows nothing from its neighbours.
 - Bottom (and top) previous / next piece navigation.
 - Videos: one collapsed `<details>` block per page with a production selector. The
   `youtube-nocookie.com/embed/ID?start=S` iframe is created only when opened, with
