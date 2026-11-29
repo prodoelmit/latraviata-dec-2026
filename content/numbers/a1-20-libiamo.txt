@@ -8,6 +8,10 @@ scene.el: Πράξη πρώτη, σκηνή 2 (πρόποση)
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
+@before chatting Choir happily chatting, laughing
+   el: Η χορωδία κουβεντιάζει χαρούμενα, γελάει
+@before singer-starts When singer starts, silent, less movement
+   el: Όταν αρχίζει ο τραγουδιστής, σιωπή, λιγότερη κίνηση
 [ALFREDO]
 1| Libiam ne' lieti calici
    en: Let us drink from the joyful cups

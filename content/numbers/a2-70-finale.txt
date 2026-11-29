@@ -8,9 +8,8 @@ scene.el: Πράξη δεύτερη, σκηνή 15 (φινάλε)
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-~ (Detti, ed il signor Germont, ch'entra all'ultime parole.)
-   en: (The same, and Signor Germont, who enters at the last words.)
-   el: (Οι ίδιοι, και ο κύριος Ζερμόν, που μπαίνει στα τελευταία λόγια.)
+@before see-last See last one
+   el: Δείτε το προηγούμενο
 [TUTTI]
 1| Oh, infamia orribile
    en: Oh, what horrible infamy
@@ -36,10 +35,12 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 8| ne desti orror.
    en: you fill us with horror.
    el: μας προκαλείς φρίκη.
-% 8a is not in the Liber Liber e-text; it is in Verdi's score: vocal score, Paris, L. Escudier, pp. 196-197, Gastone, Barone, Dottore, Marchese and chorus, https://archive.org/details/31761034914499; "ne desti orror" is then sung again
 8a| Va, va, va, va, va!
    en: Go, go, go, go, go!
    el: Φύγε, φύγε, φύγε, φύγε, φύγε!
+
+@span sprezzo 9..10 Start of di sprezzo degno. Everybody stop active acting
+   el: Αρχή του di sprezzo degno. Όλοι σταματούν την έντονη υποκριτική
 [GERMONT]
 9| Di sprezzo degno se stesso rende
    en: He makes himself deserving of scorn
@@ -47,6 +48,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 10| chi pur nell'ira la donna offende.
    en: who, even in anger, insults a woman.
    el: όποιος, έστω και στην οργή του, προσβάλλει μια γυναίκα.
+@note retract Choir starts retracting back to their places, sit down
+   el: Η χορωδία αρχίζει να αποσύρεται στις θέσεις της, κάθεται
 11| Dov'è mio figlio?… Più non lo vedo:
    en: Where is my son?… I see him no longer:
    el: Πού είναι ο γιος μου;… Δεν τον βλέπω πια:
@@ -156,4 +159,5 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: (Germont takes his son away with him; the Baron follows him. Violetta is led into another room by the Doctor and Flora; the others disperse.)
    el: (Ο Ζερμόν παίρνει μαζί του τον γιο του· ο Βαρόνος τον ακολουθεί. Ο Γιατρός και η Φλόρα οδηγούν τη Βιολέτα σε άλλο δωμάτιο· οι υπόλοιποι διασκορπίζονται.)
 
-@chorus absent
+@after curtain End of act, curtain closes
+   el: Τέλος πράξης, η αυλαία κλείνει

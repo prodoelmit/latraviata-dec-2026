@@ -8,9 +8,12 @@ scene.el: Πράξη δεύτερη, σκηνή 11
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-~ (Detti, Gastone ed altri mascherati da mattadori, piccadori spagnuoli, ch'entrano vivamente dalla destra.)
-   en: (The same; Gastone and others masked as Spanish matadors and picadors, who enter briskly from the right.)
-   el: (Οι ίδιοι, ο Γκαστόνε και άλλοι μεταμφιεσμένοι σε Ισπανούς ταυρομάχους και πικαδόρους, που μπαίνουν ζωηρά από δεξιά.)
+@before matadors-front 5 Matador dancers in front
+   el: 5 χορευτές ταυρομάχοι μπροστά
+@before women-listen Now men tell the story, women listen
+   el: Τώρα οι άντρες διηγούνται την ιστορία, οι γυναίκες ακούν
+% Women listen ?in awe?
+% what's GLI-ALTRI? There's women part of choir, maybe some other soloists
 [GASTONE + MATTADORI]
 1| Di Madride noi siam mattadori,
    en: We are matadors from Madrid,
@@ -65,6 +68,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 17| così al giovine parlò:
    en: spoke thus to the young man:
    el: έτσι μίλησε στον νέο:
+@note cinque [ch]inque, not [s]inque!
+   el: [ch]inque, όχι [s]inque!
 18| cinque tori in un sol giorno
    en: five bulls in a single day
    el: πέντε ταύρους σε μία μόνο μέρα
@@ -129,10 +134,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 37| a noi basta folleggiar…
    en: for us it is enough to make merry…
    el: σ' εμάς αρκεί το ξεφάντωμα…
-[GLI-ALTRI]
-38| Sì, sì, allegri… Or pria tentiamo
-   en: Yes, yes, be merry… Now first let us try
-   el: Ναι, ναι, με κέφι… Τώρα ας δοκιμάσουμε πρώτα
+[TUTTI]
+38| Sì, allegri… Or pria tentiamo
+   en: Yes, be merry… Now first let us try
+   el: Ναι, με κέφι… Τώρα ας δοκιμάσουμε πρώτα
 39| della sorte il vario umor;
    en: the changing moods of fortune;
    el: τα καπρίτσια της τύχης·
@@ -142,8 +147,3 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 41| agli audaci giuocator.
    en: to the daring gamblers.
    el: στους τολμηρούς παίκτες.
-% 41a is not in the Liber Liber e-text; it is in Verdi's score: vocal score, Paris, L. Escudier, p. 173, Flora, Dottore, Marchese and chorus, https://archive.org/details/31761034914499
-[TUTTI]
-41a| Sì, dischiudiamo ai giocator.
-   en: Yes, let us open them to the gamblers.
-   el: Ναι, ας τον ανοίξουμε στους παίκτες.

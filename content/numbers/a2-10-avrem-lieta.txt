@@ -11,10 +11,12 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 @before omitted-act2-country Not included (no chorus): Violetta and Alfredo are living in a country house near Paris. Alfredo learns that she is selling her belongings and leaves for Paris. His father, Germont, persuades Violetta to give Alfredo up for the sake of his family. She writes Alfredo a farewell letter and goes; he reads it, finds Flora's invitation, and rushes to the party seeking revenge, ignoring his father's pleas.
    el: Δεν περιλαμβάνεται (χωρίς χορωδία): Η Βιολέτα και ο Αλφρέντο ζουν σε ένα εξοχικό σπίτι κοντά στο Παρίσι. Ο Αλφρέντο μαθαίνει ότι εκείνη πουλάει τα υπάρχοντά της και φεύγει για το Παρίσι. Ο πατέρας του, ο Ζερμόν, πείθει τη Βιολέτα να εγκαταλείψει τον Αλφρέντο για χάρη της οικογένειάς του. Εκείνη του γράφει ένα αποχαιρετιστήριο γράμμα και φεύγει· εκείνος το διαβάζει, βρίσκει την πρόσκληση της Φλόρας και τρέχει στη γιορτή διψώντας για εκδίκηση, αγνοώντας τις παρακλήσεις του πατέρα του.
 
-% The libretto has "altri invitati" on stage here without saying whether chorus members are among them.
-~ (Flora, il Marchese, il Dottore ed altri invitati entrano dalla sinistra discorrendo fra loro.)
-   en: (Flora, the Marquis, the Doctor and other guests enter from the left, talking among themselves.)
-   el: (Η Φλόρα, ο Μαρκήσιος, ο Γιατρός και άλλοι καλεσμένοι μπαίνουν από αριστερά συζητώντας μεταξύ τους.)
+@before on-stage Most of the choir already on stage with glasses (they'll be moved behind the scene after first act)
+   el: Το μεγαλύτερο μέρος της χορωδίας ήδη στη σκηνή με ποτήρια (θα μεταφερθούν πίσω από τη σκηνή μετά την πρώτη πράξη)
+@before pairs-join Several pairs join them from the sides
+   el: Αρκετά ζευγάρια τους πλησιάζουν από τα πλάγια
+@before welcome-flora Everybody chat, welcome Flora, enjoy
+   el: Όλοι κουβεντιάζουν, καλωσορίζουν τη Φλόρα, διασκεδάζουν
 [FLORA]
 1| Avrem lieta di maschere la notte:
    en: We shall have a merry night of masks:
@@ -29,6 +31,9 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 4| La novità ignorate?
    en: You haven't heard the news?
    el: Δεν μάθατε τα νέα;
+% Choir hears that?
+@note gossip Surprised, spilling the tea
+   el: Έκπληξη, πέφτει το κουτσομπολιό
 5| Violetta e Germont sono disgiunti.
    en: Violetta and Germont have parted.
    el: Η Βιολέτα και ο Ζερμόν χώρισαν.
@@ -52,9 +57,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Silence… do you hear?…
    el: Σιωπή… ακούτε;…
 [TUTTI]
-~ (Vanno verso la destra.)
-   en: (They go towards the right.)
-   el: (Πηγαίνουν προς τα δεξιά.)
+@note to-side they go to the side
+   el: πηγαίνουν στο πλάι
 10| Giungono gli amici.
    en: Our friends are arriving.
    el: Φτάνουν οι φίλοι.

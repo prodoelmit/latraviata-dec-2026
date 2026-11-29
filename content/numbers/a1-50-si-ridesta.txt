@@ -8,9 +8,9 @@ scene.el: Πράξη πρώτη, σκηνή 4
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-~ (Violetta e tutti gli altri che tornano dalla sala riscaldati dalle danze.)
-   en: (Violetta and all the others, returning from the other room, flushed from dancing.)
-   el: (Η Βιολέτα και όλοι οι άλλοι που επιστρέφουν από την αίθουσα, αναψοκοκκινισμένοι από τον χορό.)
+@before lights-up Lights at choir, choir starts acting again
+   el: Φως στη χορωδία, η χορωδία αρχίζει πάλι να παίζει
+
 [TUTTI]
 1| Si ridesta in ciel l'aurora,
    en: Dawn is reawakening in the sky,
@@ -36,11 +36,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 8| si ritempri per goder.
    en: be restored so we may enjoy ourselves.
    el: ας ανανεωθούν, για να χαρούμε.
-~ (Partono dalla destra.)
-   en: (They leave on the right.)
-   el: (Φεύγουν από τα δεξιά.)
-
-@chorus absent
+@after leaving Choir starts leaving, still singing
+   el: Η χορωδία αρχίζει να φεύγει, τραγουδώντας ακόμα
+@after glasses-stay The glasses stay on stage!!!
+   el: Τα ποτήρια μένουν στη σκηνή!!!
 
 @after omitted-sempre-libera Not included (no chorus): Violetta, alone, wonders whether this is real love ("È strano… Ah, fors'è lui"), then dismisses the idea and resolves to live free for pleasure ("Sempre libera"). End of Act 1.
    el: Δεν περιλαμβάνεται (χωρίς χορωδία): Η Βιολέτα, μόνη, αναρωτιέται αν αυτό είναι αληθινή αγάπη («È strano… Ah, fors'è lui»), έπειτα διώχνει τη σκέψη και αποφασίζει να ζήσει ελεύθερη για την ηδονή («Sempre libera»). Τέλος της πρώτης πράξης.

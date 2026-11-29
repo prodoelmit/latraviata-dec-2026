@@ -8,10 +8,12 @@ scene.el: Πράξη δεύτερη, σκηνή 10
 chorus: women=onstage men=waiting
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-% The last block is marked "Tutti" in the source; the men (matadors) only enter in the next scene.
-~ (Detti, e molte signore mascherate da zingare, che entrano dalla destra.)
-   en: (The same, and many ladies masked as gypsies, who enter from the right.)
-   el: (Οι ίδιοι, και πολλές κυρίες μεταμφιεσμένες σε τσιγγάνες, που μπαίνουν από δεξιά.)
+@before dancers 5 dancers get inside the circle, they do all the interaction
+   el: 5 χορευτές μπαίνουν μέσα στον κύκλο, αυτοί κάνουν όλη την αλληλεπίδραση
+@before women-props Women sing and play with their props
+   el: Οι γυναίκες τραγουδούν και παίζουν με τα αντικείμενά τους
+@before men-watch Men enjoy the show, don't startle into abyss
+   el: Οι άντρες απολαμβάνουν το θέαμα, δεν κοιτούν αποσβολωμένοι στο κενό
 [ZINGARE]
 1| Noi siamo zingarelle
    en: We are gypsy girls
@@ -38,6 +40,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: we can foretell to others.
    el: μπορούμε στους άλλους να προβλέψουμε.
 [ZINGARE-1]
+@note flora-hand One of dancers reads the hand of Flora
+   el: Ένας από τους χορευτές διαβάζει το χέρι της Φλόρας
+@note follow-story Choir follows that story
+   el: Η χορωδία παρακολουθεί αυτή την ιστορία
 9| Vediamo! Voi, signora,
    en: Let us see! You, my lady,
    el: Για να δούμε! Εσείς, κυρία,
@@ -45,6 +51,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: have quite a few rivals.
    el: έχετε αρκετές αντίζηλους.
 [ZINGARE-2]
+@note marquis-hand One of dancers reads the hand of Marquis
+   el: Ένας από τους χορευτές διαβάζει το χέρι του Μαρκήσιου
 11| Marchese, voi non siete
    en: Marquis, you are no
    el: Μαρκήσιε, εσείς δεν είστε
@@ -52,6 +60,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: model of fidelity.
    el: υπόδειγμα πίστης.
 [FLORA]
+@note argument Choir sees the argument of Flora and Marchese, whispers among them, sends eye signals
+   el: Η χορωδία βλέπει τον καβγά της Φλόρας και του Μαρκήσιου, ψιθυρίζουν μεταξύ τους, ανταλλάσσουν ματιές
 ~ (al Marchese)
    en: (to the Marquis)
    el: (στον Μαρκήσιο)

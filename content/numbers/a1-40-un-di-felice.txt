@@ -8,7 +8,8 @@ scene.el: Πράξη πρώτη, σκηνή 3
 chorus: waiting
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-% Context only for the chorus: they are in the other room and return for "Si ridesta".
+@before frozen Chorus on stage with low lights, completely immobile
+   el: Η χορωδία στη σκηνή με χαμηλό φωτισμό, εντελώς ακίνητη
 [VIOLETTA]
 1| Oh qual pallor!…
    en: Oh, how pale I am!…

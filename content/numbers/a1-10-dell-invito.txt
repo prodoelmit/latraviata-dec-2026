@@ -16,6 +16,9 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
   el: Η αυλαία ανοίγει, αρχίστε να κουβεντιάζετε, να γελάτε, να τσουγκρίζετε τα ποτήρια κ.λπ.
 % Coro I are already with Violetta; Coro II are the guests who arrive.
 
+@before glasses Already with their glasses
+   el: Ήδη με τα ποτήρια τους
+
 [CORO-1]
 1| Dell'invito trascorsa è già l'ora…
    en: The hour of the invitation is already past…

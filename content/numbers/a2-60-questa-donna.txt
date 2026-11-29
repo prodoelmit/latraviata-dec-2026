@@ -8,9 +8,8 @@ scene.el: Πράξη δεύτερη, σκηνή 14
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-~ (Detti, e tutti i precedenti che confusamente ritornano.)
-   en: (The same, and all those present before, who return in confusion.)
-   el: (Οι ίδιοι, και όλοι οι προηγούμενοι που επιστρέφουν αναστατωμένοι.)
+@before rushed-in Choir rushed in, worried, attention at Alfredo
+   el: Η χορωδία έχει ορμήσει μέσα, ανήσυχη, με την προσοχή στον Αλφρέντο
 [TUTTI]
 1| Ne appellaste?… Che volete?
    en: You called us?… What do you want?
@@ -33,6 +32,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 5| non sapete?
    en: you do not know?
    el: δεν ξέρετε;
+@note wait-ah-taci Choir wait for "ah taci"!
+   el: Η χορωδία περιμένει το «ah taci»!
 [VIOLETTA]
 6| Ah, taci…
    en: Ah, be silent…
@@ -66,6 +67,15 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 15| che qui pagata io l'ho.
    en: that here I have paid her.
    el: ότι εδώ την πλήρωσα.
-~ (Getta con furente sprezzo una borsa ai piedi di Violetta, che sviene tra le braccia di Flora e del Dottore. In tal momento entra il padre.)
-   en: (With furious contempt he throws a purse at Violetta's feet; she faints into the arms of Flora and the Doctor. At that moment his father enters.)
-   el: (Με έξαλλη περιφρόνηση πετά ένα πουγκί στα πόδια της Βιολέτας, που λιποθυμά στην αγκαλιά της Φλόρας και του Γιατρού. Εκείνη τη στιγμή μπαίνει ο πατέρας.)
+@after purse on "l'ho" throws money at Violetta, she falls
+   el: στο «l'ho» πετά χρήματα στη Βιολέτα, εκείνη πέφτει
+% (faints?)
+@after men-grab Several men grasp Alfredo
+   el: Αρκετοί άντρες αρπάζουν τον Αλφρέντο
+% (and Baron who also tries to attack Alfredo?)
+@after women-hold Several women get on the floor to hold Violetta
+   el: Αρκετές γυναίκες πέφτουν στο πάτωμα για να κρατήσουν τη Βιολέτα
+@after men-front All men get out front and sing the next part to the face of Alfredo
+   el: Όλοι οι άντρες βγαίνουν μπροστά και τραγουδούν το επόμενο μέρος κατάμουτρα στον Αλφρέντο
+@after disgust Everybody agitated / angry / disgusted
+   el: Όλοι ταραγμένοι / θυμωμένοι / αηδιασμένοι

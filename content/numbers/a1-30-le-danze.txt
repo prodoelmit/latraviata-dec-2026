@@ -8,9 +8,8 @@ scene.el: Πράξη πρώτη, σκηνή 2 (τέλος)
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-~ (S'ode musica dall'altra sala)
-   en: (Music is heard from the other room)
-   el: (Ακούγεται μουσική από την άλλη αίθουσα)
+@before music Everybody hears music, and Violetta suggests to go to dance
+   el: Όλοι ακούν μουσική και η Βιολέτα προτείνει να πάνε να χορέψουν
 [TUTTI]
 1| Che è ciò?
    en: What is that?
@@ -27,13 +26,14 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 4| Usciamo dunque…
    en: Let us go, then…
    el: Ας βγούμε λοιπόν…
-~ (S'avviano alla porta di mezzo, ma Violetta è colta da subito pallore.)
-   en: (They move towards the middle door, but Violetta is seized by a sudden pallor.)
-   el: (Κατευθύνονται προς τη μεσαία πόρτα, αλλά η Βιολέτα χλωμιάζει ξαφνικά.)
+@note faint They move towards dancing, but Violetta is fainting
+   el: Κινούνται προς τον χορό, αλλά η Βιολέτα λιποθυμά
 5| Ohimé!…
    en: Alas!…
    el: Αλίμονο!…
 [TUTTI]
+@note worried Worried
+   el: Ανήσυχοι
 6| Che avete?…
    en: What is wrong with you?…
    el: Τι έχετε;…
@@ -42,6 +42,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Nothing, nothing.
    el: Τίποτα, τίποτα.
 [TUTTI]
+@note still-worried Still worried
+   el: Ακόμα ανήσυχοι
 8| Che mai v'arresta…
    en: What is it that stops you…
    el: Μα τι σας σταματά…
@@ -56,6 +58,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Oh God!…
    el: Ω Θεέ μου!…
 [TUTTI]
+@note worried-again Worried
+   el: Ανήσυχοι
 11| Ancora!…
    en: Again!…
    el: Πάλι!…
@@ -63,6 +67,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 12| Voi soffrite?
    en: Are you in pain?
    el: Υποφέρετε;
+@note soloists-only Not everybody here, probably only other soloists, no choir
+   el: Όχι όλοι εδώ, πιθανώς μόνο οι άλλοι σολίστ, χωρίς χορωδία
 [TUTTI]
 13| O ciel!… Ch'è questo?
    en: Oh heaven!… What is this?
@@ -78,8 +84,5 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 16| Come bramate.
    en: As you wish.
    el: Όπως επιθυμείτε.
-~ (Tutti passano all'altra sala, meno Alfredo che resta indietro.)
-   en: (All pass into the other room, except Alfredo, who stays behind.)
-   el: (Όλοι περνούν στην άλλη αίθουσα, εκτός από τον Αλφρέντο που μένει πίσω.)
-
-@chorus waiting
+@after lights-down Lights at choir go down, choir becomes immobile until Si ridesta. Next - Duo, choir is "not there" though on stage
+   el: Τα φώτα στη χορωδία χαμηλώνουν, η χορωδία μένει ακίνητη μέχρι το Si ridesta. Ακολουθεί ντουέτο, η χορωδία «δεν είναι εκεί», αν και βρίσκεται στη σκηνή

@@ -8,7 +8,8 @@ scene.el: Πράξη δεύτερη, σκηνή 13
 chorus: waiting
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-% Context only for the chorus: they rush back when Alfredo calls ("Or tutti a me").
+@before ready Choir is ready to rush in. No glasses, other props in hands.
+   el: Η χορωδία έτοιμη να ορμήσει μέσα. Χωρίς ποτήρια, άλλα αντικείμενα στα χέρια.
 [VIOLETTA]
 1| Invitato a qui seguirmi,
    en: Invited to follow me here,
@@ -145,9 +146,9 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Well then… I love him…
    el: Ε λοιπόν… τον αγαπώ…
 [ALFREDO]
-~ (Corre furente sulla porta e grida:)
-   en: (He runs to the door in a fury and shouts:)
-   el: (Τρέχει έξαλλος στην πόρτα και φωνάζει:)
 39| Or tutti a me.
    en: Now come to me, all of you.
    el: Τώρα όλοι εδώ, σ' εμένα.
+
+@after rush-in Choir rushes in, worried, attention to Alfredo
+   el: Η χορωδία ορμά μέσα, ανήσυχη, με την προσοχή στον Αλφρέντο

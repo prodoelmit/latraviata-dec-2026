@@ -8,9 +8,8 @@ scene.el: Πράξη δεύτερη, σκηνή 12
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-~ (Detti, ed Alfredo, quindi Violetta col Barone.)
-   en: (The same, and Alfredo, then Violetta with the Baron.)
-   el: (Οι ίδιοι, και ο Αλφρέντο, έπειτα η Βιολέτα με τον Βαρόνο.)
+@before alfredo-enters Alfredo enters the stage, choir sings that to him
+   el: Ο Αλφρέντο μπαίνει στη σκηνή, η χορωδία το τραγουδά σε αυτόν
 [TUTTI]
 1| Alfredo!… Voi!…
    en: Alfredo!… You!…
@@ -72,6 +71,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 13| Meco t'assidi; narrami… quai novità vegg'io?
    en: Sit with me; tell me… what is this new turn I see?
    el: Κάθισε μαζί μου· πες μου… τι νέα είναι αυτά που βλέπω;
+@note watch-table Choir attention moves to the gambling table
+   el: Η προσοχή της χορωδίας στρέφεται στο τραπέζι του παιχνιδιού
 [ALFREDO]
 14| Un quattro!
    en: A four!
@@ -150,6 +151,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 31| (Che fia? Morir mi sento!)
    en: (What will happen? I feel I am dying!)
    el: (Τι θα γίνει; Νιώθω πως πεθαίνω!)
+@note watch-duel Attention moves to gambling table
+   el: Η προσοχή στρέφεται στο τραπέζι του παιχνιδιού
 [BARONE]
 32| Cento luigi a destra.
    en: A hundred louis on the right.
@@ -197,6 +200,8 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 42| Seguite pur.
    en: Do go on.
    el: Συνεχίστε λοιπόν.
+@note servant Enters the servant
+   el: Μπαίνει ο υπηρέτης
 [SERVO]
 43| La cena è pronta.
    en: Supper is ready.
@@ -206,12 +211,13 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: Let us go.
    el: Πάμε.
 [CORO]
-~ (avviandosi)
-   en: (setting off)
-   el: (ξεκινώντας)
 45| Andiamo.
    en: Let us go.
    el: Πάμε.
+@note leave Choir agrees on leaving, leaves with glasses
+   el: Η χορωδία συμφωνεί να φύγει, φεύγει με τα ποτήρια
+@note regroup Leave glasses behind the stage, regroup for quick entering
+   el: Αφήστε τα ποτήρια πίσω από τη σκηνή, ανασυνταχθείτε για γρήγορη είσοδο
 [ALFREDO]
 46| Se continuar v'aggrada…
    en: If you care to continue…
@@ -238,8 +244,5 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 51| Sarò qual bramerete.
    en: I shall be as you desire.
    el: Θα είμαι όπως με επιθυμείτε.
-~ (Tutti entrano nella porta di mezzo: la scena rimane un istante vuota.)
-   en: (All go in through the middle door; the stage remains empty for a moment.)
-   el: (Όλοι μπαίνουν από τη μεσαία πόρτα: η σκηνή μένει για μια στιγμή άδεια.)
 
 @chorus waiting

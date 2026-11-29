@@ -8,6 +8,9 @@ scene.el: Πράξη τρίτη, σκηνή 4 (χορωδία εκτός σκη�
 chorus: offstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
+@before outside Choir is outside, at sides
+   el: Η χορωδία είναι έξω, στα πλάγια
+% Where is conductor?
 [MASCHERE]
 ~ (all'esterno)
    en: (outside)
@@ -72,7 +75,6 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 20| al trionfo del Bue grasso.
    en: for the triumph of the Fatted Ox.
    el: στον θρίαμβο του Παχιού Βοδιού.
-% 20a-20g are not in the Liber Liber e-text; they are in Verdi's score: vocal score, Paris, L. Escudier, p. 244, offstage chorus, https://archive.org/details/31761034914499
 20a| Largo al quadrupede
    en: Make way for the four-footed
    el: Τόπο στον τετράποδο
