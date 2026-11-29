@@ -132,3 +132,11 @@ html[data-directions="hide"] .direction, html[data-directions="hide"] .scene { d
 #player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 42vh; border: 0; }
 #player .placeholder { padding: 14px; border: 2px dashed var(--border); border-radius: 8px; text-align: center; }
 footer { margin-top: 24px; }
+
+/* Wide screens: each translation sits to the right of its own sung line. "Off" keeps one column. */
+@media (min-width: 900px) {
+  html[data-tr="on"] main.number { max-width: 64rem; }
+  html[data-tr="on"] .line .text {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: baseline;
+  }
+}

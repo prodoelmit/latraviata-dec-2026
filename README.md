@@ -54,8 +54,8 @@ When the chorus enters or leaves, mark it on its own line:
 
 ## What readers see
 
-- **Sung lines** show the Italian with the translation under it. **Off** hides that
-  translation only.
+- **Sung lines** show the Italian with the translation under it, or to its right on
+  wide screens. **Off** hides that translation only.
 - **Everything else** (titles, stage directions, scene headings, singer names, chorus
   badges, comments, buttons) shows in one language: the last one chosen with
   **EN** / **ΕΛ** (English at first). Where that language is missing, the original

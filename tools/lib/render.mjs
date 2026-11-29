@@ -256,7 +256,7 @@ function numberPage(content, index) {
   const next = numbers[index + 1];
   const { header } = number;
   const body = `<header class="bar"><a href="../index.html" class="home"${ariaLabel(UI.contents)}>☰</a><span class="bar-title">${headerText(header, 'title')}</span>${langSwitch}</header>
-<main>
+<main class="number">
 ${navigation(prev, next)}
 ${directionsToggle}
 ${videoBlock(number, productions)}

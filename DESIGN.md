@@ -251,8 +251,9 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
 ### Page behaviour (mobile first, designed at ~375 px)
 
 - Sticky top bar: back to index, number title, switch **Off / EN / ΕΛ**.
-- Only sung lines are bilingual: Italian always, the translation under it. **Off**
-  hides that translation.
+- Only sung lines are bilingual: Italian always, the translation under it. From 900 px
+  wide the translation is a second column beside its line (number pages widen to
+  64rem). **Off** hides that translation and keeps one column.
 - All other text (titles, directions, scene and act headings, singer names, badges,
   comments, UI labels) shows one version: the last chosen language (default EN),
   falling back to the base text. The HTML holds both variants and CSS shows one;
