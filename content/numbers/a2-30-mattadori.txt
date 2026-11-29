@@ -95,10 +95,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: he showed himself truly valiant,
    el: αληθινό παλικάρι φάνηκε,
 28| se alla giovane l'amore
-   en: if in such a way
+   en: if to the girl his love
    el: αν στην κοπέλα τον έρωτά του
 29| in tal guisa egli provò.
-   en: he proved his love to the girl.
+   en: in such a way he proved.
    el: με τέτοιον τρόπο απέδειξε.
 [GASTONE + MATTADORI]
 30| Poi, tra plausi, ritornato

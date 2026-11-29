@@ -114,7 +114,7 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    el: (στη Βιολέτα)
 [ALFREDO]
 28| Quando non s'ami ancora.
-   en: For those not yet in love.
+   en: When one does not yet love.
    el: Όταν δεν αγαπά κανείς ακόμη.
 ~ (ad Alfredo)
    en: (to Alfredo)

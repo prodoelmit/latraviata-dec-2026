@@ -15,6 +15,12 @@ test('editing helper previews, stamps and rejects foreign requests', async (t) =
   t.after(() => fs.rmSync(copy, { recursive: true, force: true }));
   for (const dir of ['content', 'tools', 'assets']) fs.cpSync(path.join(root, dir), path.join(copy, dir), { recursive: true });
 
+  // Its own production, so the shipped examples can be deleted or stamped freely.
+  const file = path.join(copy, 'content/productions/test-fixture.txt');
+  const original = 'label: Test\nyoutube: TODO\n\n== a1-20-libiamo\n';
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, original);
+
   const server = spawn(process.execPath, [path.join(copy, 'tools/edit.mjs')], { env: { ...process.env, PORT: '0' } });
   t.after(() => server.kill());
   const port = await new Promise((resolve, reject) => {
@@ -38,7 +44,7 @@ test('editing helper previews, stamps and rejects foreign requests', async (t) =
     request('/api/stamp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Origin: origin, ...headers },
-      body: JSON.stringify({ production: 'example-a', number: 'a1-20-libiamo', ref: 'ex-note', time: 62, ...value }),
+      body: JSON.stringify({ production: 'test-fixture', number: 'a1-20-libiamo', ref: '1', time: 62, ...value }),
     });
 
   for (const url of ['/', '/n/a1-20-libiamo.html', '/style.css', '/app.js', '/stamp', '/api/data']) {
@@ -48,8 +54,6 @@ test('editing helper previews, stamps and rejects foreign requests', async (t) =
   assert.doesNotThrow(() => new Function(script.text));
   assert.equal((await request('/', { headers: { Host: 'evil.example' } })).status, 403);
 
-  const file = path.join(copy, 'content/productions/example-a.txt');
-  const original = fs.readFileSync(file, 'utf8');
   assert.equal((await stamp({}, { Origin: 'http://evil.example' })).status, 403);
   assert.equal((await stamp({}, { 'Content-Type': 'text/plain' })).status, 415);
   assert.equal((await stamp({ production: '../site' })).status, 400);
@@ -58,7 +62,7 @@ test('editing helper previews, stamps and rejects foreign requests', async (t) =
   assert.equal(fs.readFileSync(file, 'utf8'), original);
 
   assert.equal((await stamp({})).status, 200);
-  assert.equal(fs.readFileSync(file, 'utf8'), original.replace('== a1-20-libiamo\n', '== a1-20-libiamo\nex-note  1:02\n'));
+  assert.equal(fs.readFileSync(file, 'utf8'), original.replace('== a1-20-libiamo\n', '== a1-20-libiamo\n1        1:02\n'));
   assert.equal((await stamp({ time: null })).status, 200);
   assert.equal(fs.readFileSync(file, 'utf8'), original);
 
