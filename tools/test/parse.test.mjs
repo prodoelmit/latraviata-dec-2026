@@ -97,6 +97,16 @@ test('parses productions and rejects bad entries', () => {
   assert.deepEqual(errors.map((e) => e.line), [4, 6, 7, 9]);
 });
 
+test('a production can be link-only', () => {
+  const parse = (header, errors = []) => parseProduction(`label: P\nyoutube: abcdefghijk\n${header}`, 'p.txt', new Map(), errors);
+  assert.equal(parse('').embed, true);
+  assert.equal(parse('embed: yes\n').embed, true);
+  assert.equal(parse('embed: no\n').embed, false);
+  const errors = [];
+  parse('embed: maybe\n', errors);
+  assert.equal(errors.length, 1);
+});
+
 test('stamping changes only the entry line', () => {
   const file = '% top\r\nlabel: P\r\nyoutube: TODO\r\n\r\n== a1-10-prova\r\n1    0:01   keep me\r\n% tail\r\n\r\n== a1-20-b\r\n1 0:09';
   assert.equal(setEntry(file, 'a1-10-prova', '1', '0:42'), file.replace('0:01', '0:42'));

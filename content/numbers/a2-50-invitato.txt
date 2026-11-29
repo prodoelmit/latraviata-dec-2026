@@ -135,10 +135,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 35| Fu Douphol?…
    en: Was it Douphol?…
    el: Ήταν ο Ντουφόλ;…
+[VIOLETTA]
 ~ (con supremo sforzo)
    en: (with a supreme effort)
    el: (με υπέρτατη προσπάθεια)
-[VIOLETTA]
 36| Sì.
    en: Yes.
    el: Ναι.
@@ -150,10 +150,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 38| Ebben… l'amo…
    en: Well then… I love him…
    el: Ε λοιπόν… τον αγαπώ…
+[ALFREDO]
 ~ (Corre furente sulla porta e grida:)
    en: (He runs to the door in a fury and shouts:)
    el: (Τρέχει έξαλλος στην πόρτα και φωνάζει:)
-[ALFREDO]
 39| Or tutti a me.
    en: Now come to me, all of you.
    el: Τώρα όλοι εδώ, σ' εμένα.

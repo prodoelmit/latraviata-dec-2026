@@ -36,10 +36,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 8| ne desti orror.
    en: you fill us with horror.
    el: μας προκαλείς φρίκη.
+[GERMONT]
 ~ (con dignitoso fuoco)
    en: (with dignified fire)
    el: (με αξιοπρεπή θέρμη)
-[GERMONT]
 9| Di sprezzo degno se stesso rende
    en: He makes himself deserving of scorn
    el: Άξιο περιφρόνησης κάνει τον εαυτό του
@@ -66,10 +66,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    el: κι όμως, τι σκληρό, πρέπει να σωπάσω!)
 @span ensemble 17..40 Ensemble: Alfredo, Violetta, the Baron and the chorus have different words which in performance overlap with one another.
    el: Σύνολο: ο Αλφρέντο, η Βιολέτα, ο Βαρόνος και η χορωδία έχουν διαφορετικά λόγια, που στην εκτέλεση συμπίπτουν χρονικά.
+[ALFREDO]
 ~ (da sé)
    en: (to himself)
    el: (μονολογώντας)
-[ALFREDO]
 17| (Ah sì… che feci!… Ne sento orrore.
    en: (Ah yes… what have I done!… I am horrified by it.
    el: (Αχ ναι… τι έκανα!… Νιώθω φρίκη γι' αυτό.
@@ -94,10 +94,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 24| me sciagurato!… – Rimorso n'ho.)
    en: wretch that I am!… I feel remorse.)
    el: ο δύστυχος!… Με τρώνε οι τύψεις.)
+[VIOLETTA]
 ~ (riavendosi)
    en: (coming to her senses)
    el: (συνερχόμενη)
-[VIOLETTA]
 25| Alfredo, Alfredo, di questo core
    en: Alfredo, Alfredo, you cannot understand
    el: Αλφρέντο, Αλφρέντο, αυτής της καρδιάς
@@ -122,10 +122,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 32| io spenta ancora – pur t'amerò.
    en: even when I am dead, I shall still love you.
    el: εγώ και νεκρή ακόμη θα σ' αγαπώ.
+[BARONE]
 ~ (piano ad Alfredo)
    en: (softly to Alfredo)
    el: (σιγά στον Αλφρέντο)
-[BARONE]
 33| A questa donna l'atroce insulto
    en: The dreadful insult to this woman
    el: Η φρικτή προσβολή σ' αυτή τη γυναίκα

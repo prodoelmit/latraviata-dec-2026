@@ -15,10 +15,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 1| Ne appellaste?… Che volete?
    en: You called us?… What do you want?
    el: Μας καλέσατε;… Τι θέλετε;
+[ALFREDO]
 ~ (additando Violetta che abbattuta si appoggia al tavolino)
    en: (pointing to Violetta, who leans, crushed, against the table)
    el: (δείχνοντας τη Βιολέτα που, καταρρακωμένη, στηρίζεται στο τραπεζάκι)
-[ALFREDO]
 2| Questa donna conoscete?
    en: Do you know this woman?
    el: Γνωρίζετε αυτή τη γυναίκα;

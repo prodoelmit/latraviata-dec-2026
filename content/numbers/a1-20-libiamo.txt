@@ -49,10 +49,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 12| più caldi baci avrà.
    en: will have warmer kisses.
    el: θα έχει πιο θερμά φιλιά.
-~ (S'alza)
-   en: (He rises)
-   el: (Σηκώνεται)
 [VIOLETTA]
+~ (S'alza)
+   en: (She rises)
+   el: (Σηκώνεται)
 13| Tra voi saprò dividere
    en: Among you I shall be able to share
    el: Μαζί σας θα ξέρω να μοιράζομαι
@@ -96,31 +96,31 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 26| ne scopre il nuovo dì.
    en: the new day discovers us.
    el: μας βρίσκει η νέα μέρα.
+[VIOLETTA]
 ~ (ad Alfredo)
    en: (to Alfredo)
    el: (στον Αλφρέντο)
-[VIOLETTA]
 27| La vita è nel tripudio.
    en: Life lies in revelry.
    el: Η ζωή είναι στο ξεφάντωμα.
+[ALFREDO]
 ~ (a Violetta)
    en: (to Violetta)
    el: (στη Βιολέτα)
-[ALFREDO]
 28| Quando non s'ami ancora.
    en: When one does not yet love.
    el: Όταν δεν αγαπά κανείς ακόμη.
+[VIOLETTA]
 ~ (ad Alfredo)
    en: (to Alfredo)
    el: (στον Αλφρέντο)
-[VIOLETTA]
 29| Nol dite a chi l'ignora.
    en: Don't say that to one who knows nothing of it.
    el: Μην το λέτε σε κάποια που δεν το γνωρίζει.
+[ALFREDO]
 ~ (a Violetta)
    en: (to Violetta)
    el: (στη Βιολέτα)
-[ALFREDO]
 30| È il mio destin così…
    en: Such is my fate…
    el: Αυτή είναι η μοίρα μου…

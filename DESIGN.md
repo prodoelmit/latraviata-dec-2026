@@ -133,7 +133,9 @@ Different texts sung at the same time are written one block after another, with 
 ### Libretto stage directions
 
 `~ <Italian>` followed by indented `en:` / `el:`. These are Piave's own directions.
-They have no id.
+They have no id. They render where they are written: directly below a `[KEY]` for that
+singer's own direction (addressee, manner, own action), above it for scene directions
+and other people's actions.
 
 ### Chorus state (on stage / waiting)
 
@@ -213,6 +215,8 @@ start    0:00
 - `label` and `youtube` are required. `youtube` is the 11-character video id;
   a full YouTube URL is also accepted. `TODO` = placeholder: listed, marked as such,
   no player and no links.
+- `embed: no` (default `yes`) marks a video that YouTube will not play on other sites:
+  no player and no ▶ for that production, only links to YouTube.
 - `label.en`, `label.el`, `note.en`, `note.el` are optional translations.
 - `== <number key>` opens a section. A `youtube:` line directly below it overrides
   the video for that section.
@@ -278,6 +282,9 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
   at that second and keeps the player visible while scrolling (sticky). Next to the
   player: "Open on YouTube" → `https://www.youtube.com/watch?v=ID&t=Ss`.
   ▶ buttons follow the selected production; hidden when it has no time there.
+  With `embed: no` each ▶ is replaced by a ↗ link to
+  `https://www.youtube.com/watch?v=ID&t=Ss`, and the block holds a short message and
+  "Open on YouTube" instead of the iframe.
 
 ### Deploy
 

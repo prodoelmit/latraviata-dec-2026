@@ -25,6 +25,23 @@ It runs only on your computer. Stop it with Ctrl-C.
 - **Never renumber lines.** Comments and timecodes point at the numbers. To add a line
   after 12, call it `12a`.
 
+## Stage directions
+
+A `~` line is shown where you write it, so its place says whose it is:
+
+- directly **below** `[GASTONE]`: that singer's own direction, shown under the name,
+  as Piave prints "GASTONE (ad Alfredo)";
+- **above** the `[…]` line: a scene direction or something other people do.
+
+```
+~ (Si stringono la mano.)
+   en: (They shake hands.)
+[GASTONE]
+~ (ad Alfredo)
+   en: (to Alfredo)
+19| T'ho detto:
+```
+
 ## Add a comment
 
 Open the number's file in `content/numbers/`. Every comment needs an id that is
@@ -83,7 +100,13 @@ order: 40
 
 `youtube:` takes a link or the 11-character video id. `TODO` means "not chosen yet".
 Optional `label.el:` and `note.el:` give Greek versions. Three productions are already
-there, without timecodes.
+there.
+
+Some uploads refuse to play inside other sites ("This video is unavailable"). Add
+`embed: no` to such a production: instead of the player and the ▶ buttons, readers get
+↗ links that open YouTube at the stamped time. The default is `embed: yes`. The
+stamping page cannot play these videos either, so use the Chrome extension (below) or
+type the times by hand.
 
 ## Add timecodes
 

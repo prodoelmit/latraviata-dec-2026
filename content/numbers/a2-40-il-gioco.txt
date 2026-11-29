@@ -34,10 +34,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 ~ (Gastone si pone a tagliare, Alfredo ed altri puntano. Violetta entra al braccio del Barone.)
    en: (Gastone begins to deal; Alfredo and others place their stakes. Violetta enters on the Baron's arm.)
    el: (Ο Γκαστόνε αρχίζει να μοιράζει, ο Αλφρέντο και άλλοι ποντάρουν. Η Βιολέτα μπαίνει στο μπράτσο του Βαρόνου.)
+[FLORA]
 ~ (andandole incontro)
    en: (going to meet her)
    el: (πηγαίνοντας να τη συναντήσει)
-[FLORA]
 6| Qui desiata giungi.
    en: You arrive here much longed for.
    el: Φτάνετε εδώ πολυπόθητη.
@@ -49,10 +49,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 8| Grata vi son, Barone, d'averlo pur gradito.
    en: I am grateful to you, Baron, for accepting it too.
    el: Σας ευγνωμονώ, Βαρόνε, που τη δεχτήκατε κι εσείς.
+[BARONE]
 ~ (piano a Violetta)
    en: (softly to Violetta)
    el: (σιγά στη Βιολέτα)
-[BARONE]
 9| (Germont è qui! Il vedete!)
    en: (Germont is here! You see him!)
    el: (Ο Ζερμόν είναι εδώ! Τον βλέπετε!)
@@ -60,10 +60,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 10| (Ciel!… Gli è vero.) Il vedo.
    en: (Heavens!… It's true.) I see him.
    el: (Ουρανέ!… Αλήθεια είναι.) Τον βλέπω.
+[BARONE]
 ~ (cupo)
    en: (darkly)
    el: (σκοτεινά)
-[BARONE]
 11| Da voi non un sol detto si volga a questo Alfredo.
    en: Let not a single word from you be addressed to this Alfredo.
    el: Ούτε μία λέξη από εσάς να μην απευθυνθεί σ' αυτόν τον Αλφρέντο.
@@ -71,10 +71,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 12| (Ah, perché venni, incauta! Pietà di me, gran Dio!)
    en: (Ah, why did I come, so rash! Have pity on me, great God!)
    el: (Αχ, γιατί ήρθα, απερίσκεπτη! Ελέησέ με, μεγάλε Θεέ!)
+[FLORA]
 ~ (a Violetta, facendola sedere presso di sé sul divano)
    en: (to Violetta, seating her beside her on the sofa)
    el: (στη Βιολέτα, βάζοντάς τη να καθίσει δίπλα της στον καναπέ)
-[FLORA]
 13| Meco t'assidi; narrami… quai novità vegg'io?
    en: Sit with me; tell me… what is this new turn I see?
    el: Κάθισε μαζί μου· πες μου… τι νέα είναι αυτά που βλέπω;
@@ -89,10 +89,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 15| Ancora hai vinto!
    en: You've won again!
    el: Πάλι κέρδισες!
+[ALFREDO]
 ~ (Punta e vince.)
    en: (He stakes and wins.)
    el: (Ποντάρει και κερδίζει.)
-[ALFREDO]
 16| Sfortuna nell'amore
    en: Bad luck in love
    el: Ατυχία στον έρωτα
@@ -125,31 +125,31 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 24| (Mio Dio!…)
    en: (My God!…)
    el: (Θεέ μου!…)
+[GASTONE]
 ~ (Ad Alfredo, indicando Violetta)
    en: (To Alfredo, pointing to Violetta)
    el: (Στον Αλφρέντο, δείχνοντας τη Βιολέτα)
-[GASTONE]
 25| (Pietà di lei!)
    en: (Have pity on her!)
    el: (Λυπήσου την!)
+[BARONE]
 ~ (ad Alfredo, con mal frenata ira)
    en: (to Alfredo, with ill-restrained anger)
    el: (στον Αλφρέντο, με οργή που μόλις συγκρατεί)
-[BARONE]
 26| Signor!
    en: Sir!
    el: Κύριε!
+[VIOLETTA]
 ~ (al Barone)
    en: (to the Baron)
    el: (στον Βαρόνο)
-[VIOLETTA]
 27| (Frenatevi, o vi lascio.)
    en: (Control yourself, or I shall leave you.)
    el: (Συγκρατηθείτε, αλλιώς σας αφήνω.)
+[ALFREDO]
 ~ (disinvolto)
    en: (nonchalantly)
    el: (με άνεση)
-[ALFREDO]
 28| Barone, m'appellaste?
    en: Baron, did you call me?
    el: Βαρόνε, με φωνάξατε;
@@ -157,10 +157,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 29| Siete in sì gran fortuna, che al giuoco mi tentaste.
    en: You are in such luck that you have tempted me to play.
    el: Έχετε τόσο μεγάλη τύχη, που με βάλατε σε πειρασμό να παίξω.
+[ALFREDO]
 ~ (ironico)
    en: (ironically)
    el: (ειρωνικά)
-[ALFREDO]
 30| Sì?… La disfida accetto…
    en: Really?… I accept the challenge…
    el: Ναι;… Δέχομαι την πρόκληση…
@@ -168,17 +168,17 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 31| (Che fia? Morir mi sento!)
    en: (What will happen? I feel I am dying!)
    el: (Τι θα γίνει; Νιώθω πως πεθαίνω!)
+[BARONE]
 ~ (puntando)
    en: (staking)
    el: (ποντάροντας)
-[BARONE]
 32| Cento luigi a destra.
    en: A hundred louis on the right.
    el: Εκατό λουδοβίκια δεξιά.
+[ALFREDO]
 ~ (puntando)
    en: (staking)
    el: (ποντάροντας)
-[ALFREDO]
 33| Ed alla manca cento.
    en: And a hundred on the left.
    el: Κι εκατό αριστερά.
@@ -194,10 +194,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 36| Il doppio sia.
    en: Double it shall be.
    el: Ας είναι τα διπλά.
+[GASTONE]
 ~ (tagliando)
    en: (dealing)
    el: (μοιράζοντας)
-[GASTONE]
 37| Un quattro, un sette.
    en: A four, a seven.
    el: Ένα τεσσάρι, ένα εφτάρι.
@@ -217,10 +217,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 41| Del villeggiar la spesa farà il Baron, già il vedo.
    en: The Baron will pay for the stay in the country, I can see it.
    el: Τα έξοδα της εξοχής θα τα πληρώσει ο Βαρόνος, το βλέπω κιόλας.
+[ALFREDO]
 ~ (al Barone)
    en: (to the Baron)
    el: (στον Βαρόνο)
-[ALFREDO]
 42| Seguite pur.
    en: Do go on.
    el: Συνεχίστε λοιπόν.
@@ -232,10 +232,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 44| Andiamo.
    en: Let us go.
    el: Πάμε.
+[CORO]
 ~ (avviandosi)
    en: (setting off)
    el: (ξεκινώντας)
-[CORO]
 45| Andiamo.
    en: Let us go.
    el: Πάμε.
@@ -243,10 +243,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 46| Se continuar v'aggrada…
    en: If you care to continue…
    el: Αν σας ευχαριστεί να συνεχίσουμε…
+[BARONE]
 ~ (tra loro a parte)
    en: (aside, between themselves)
    el: (μεταξύ τους, παράμερα)
-[BARONE]
 47| Per ora nol possiamo:
    en: We cannot for the present:
    el: Προς το παρόν δεν μπορούμε:

@@ -47,30 +47,30 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 10| rivali alquante avete.
    en: have quite a few rivals.
    el: έχετε αρκετές αντίζηλους.
+[ZINGARE-2]
 ~ (Fanno lo stesso al Marchese.)
    en: (They do the same to the Marquis.)
    el: (Κάνουν το ίδιο στον Μαρκήσιο.)
-[ZINGARE-2]
 11| Marchese, voi non siete
    en: Marquis, you are no
    el: Μαρκήσιε, εσείς δεν είστε
 12| model di fedeltà.
    en: model of fidelity.
    el: υπόδειγμα πίστης.
+[FLORA]
 ~ (al Marchese)
    en: (to the Marquis)
    el: (στον Μαρκήσιο)
-[FLORA]
 13| Fate il galante ancora?
    en: Still playing the gallant?
    el: Κάνετε ακόμη τον γαλάντη;
 14| Ben, vo' me la paghiate…
    en: Good, I mean to make you pay for it…
    el: Ωραία, θέλω να μου το πληρώσετε…
+[MARCHESE]
 ~ (a Flora)
    en: (to Flora)
    el: (στη Φλόρα)
-[MARCHESE]
 15| Che dianci vi pensate?…
    en: What the deuce are you thinking?…
    el: Μα τι διάβολο φαντάζεστε;…

@@ -75,7 +75,8 @@
   const note = document.getElementById('video-note');
   const link = document.getElementById('open-youtube');
   const momentLabel = document.getElementById('moment-label');
-  const playButtons = [...document.querySelectorAll('.play[data-moment]')];
+  const playButtons = [...document.querySelectorAll('button[data-moment]')];
+  const momentLinks = [...document.querySelectorAll('a[data-moment]')];
   const start = `${data.current}/start`;
   let moment = start;
 
@@ -92,9 +93,24 @@
     element.textContent = html.dataset.lang === 'el' ? el : en;
   };
 
+  const watchUrl = (video, seconds) => `https://www.youtube.com/watch?v=${encodeURIComponent(video)}&t=${seconds}s`;
+
   const showButtons = () => {
     const p = production();
-    for (const b of playButtons) b.hidden = !playable(p, b.dataset.moment);
+    for (const b of playButtons) b.hidden = !p.embed || !playable(p, b.dataset.moment);
+    for (const a of momentLinks) {
+      const m = a.dataset.moment;
+      a.hidden = p.embed || !playable(p, m);
+      if (a.hidden) a.removeAttribute('href');
+      else a.href = watchUrl(videoOf(p, m), p.moments[m][0]);
+    }
+  };
+
+  const showMessage = (text) => {
+    const box = document.createElement('div');
+    box.className = 'placeholder';
+    setText(box, text);
+    player.append(box);
   };
 
   const load = (autoplay) => {
@@ -107,11 +123,14 @@
     player.replaceChildren();
     momentLabel.textContent = label;
     if (!video || video === 'TODO') {
-      const placeholder = document.createElement('div');
-      placeholder.className = 'placeholder';
-      setText(placeholder, data.placeholder);
-      player.append(placeholder);
+      showMessage(data.placeholder);
       link.hidden = true;
+      return;
+    }
+    link.href = watchUrl(video, seconds);
+    link.hidden = false;
+    if (!p.embed) {
+      showMessage(data.linkOnly);
       return;
     }
     const frame = document.createElement('iframe');
@@ -122,8 +141,6 @@
     const id = encodeURIComponent(video);
     frame.src = `https://www.youtube-nocookie.com/embed/${id}?start=${seconds}&playsinline=1${autoplay ? '&autoplay=1' : ''}`;
     player.append(frame);
-    link.href = `https://www.youtube.com/watch?v=${id}&t=${seconds}s`;
-    link.hidden = false;
   };
 
   // "toggle" fires asynchronously, so the click handler loads the player itself.

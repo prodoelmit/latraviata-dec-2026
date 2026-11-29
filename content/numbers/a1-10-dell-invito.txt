@@ -31,10 +31,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
    en: and as we played the hours flew by.
    el: και με το παιχνίδι πέταξαν οι ώρες.
 
+[VIOLETTA]
 ~ (Andando loro incontro)
    en: (Going to meet them)
    el: (Πηγαίνοντας να τους υποδεχτεί)
-[VIOLETTA]
 5| Flora, amici, la notte che resta
    en: Flora, friends, what is left of the night,
    el: Φλόρα, φίλοι, τη νύχτα που απομένει
@@ -66,10 +66,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 ~ (Detti, il Visconte Gastone de Letorières, Alfredo Germont. Servi affaccendati intorno alla mensa.)
    en: (The same; Viscount Gastone de Letorières, Alfredo Germont. Servants busy around the table.)
    el: (Οι ίδιοι, ο υποκόμης Γκαστόνε ντε Λετοριέρ, ο Αλφρέντο Ζερμόν. Υπηρέτες απασχολημένοι γύρω από το τραπέζι.)
+[GASTONE]
 ~ (entrando con Alfredo)
    en: (entering with Alfredo)
    el: (μπαίνοντας με τον Αλφρέντο)
-[GASTONE]
 13| In Alfredo Germont, o signora,
    en: In Alfredo Germont, my lady,
    el: Στο πρόσωπο του Αλφρέντο Ζερμόν, κυρία,
@@ -79,10 +79,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 15| pochi amici a lui simili sono.
    en: few friends are the equal of him.
    el: λίγοι φίλοι είναι σαν κι αυτόν.
+[VIOLETTA]
 ~ (Dà la mano ad Alfredo, che gliela bacia.)
    en: (She gives her hand to Alfredo, who kisses it.)
    el: (Δίνει το χέρι της στον Αλφρέντο, που το φιλά.)
-[VIOLETTA]
 16| Mio Visconte, mercé di tal dono.
    en: My dear Viscount, thank you for such a gift.
    el: Υποκόμη μου, ευχαριστώ για τέτοιο δώρο.
@@ -97,10 +97,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 ~ (Si stringono la mano.)
    en: (They shake hands.)
    el: (Σφίγγουν τα χέρια.)
+[GASTONE]
 ~ (ad Alfredo)
    en: (to Alfredo)
    el: (στον Αλφρέντο)
-[GASTONE]
 19| T'ho detto:
    en: I told you:
    el: Σου το είπα:
@@ -110,10 +110,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 ~ (I servi frattanto avranno imbandito le vivande.)
    en: (Meanwhile the servants have set out the food.)
    el: (Στο μεταξύ οι υπηρέτες έχουν σερβίρει τα φαγητά.)
+[VIOLETTA]
 ~ (ai servi)
    en: (to the servants)
    el: (στους υπηρέτες)
-[VIOLETTA]
 21| Pronto è tutto?
    en: Is everything ready?
    el: Είναι όλα έτοιμα;
@@ -136,10 +136,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 ~ (Siedono in modo che Violetta resti tra Alfredo e Gastone, di fronte vi sarà Flora, tra il Marchese ed il Barone, gli altri siedono a piacere. V'ha un momento di silenzio; frattanto passano i piatti, e Violetta e Gastone parlano sottovoce tra loro, poi:)
    en: (They sit so that Violetta is between Alfredo and Gastone; opposite will be Flora, between the Marquis and the Baron; the others sit as they please. There is a moment of silence; meanwhile the dishes are passed round, and Violetta and Gastone talk in low voices to each other, then:)
    el: (Κάθονται έτσι ώστε η Βιολέτα να βρίσκεται ανάμεσα στον Αλφρέντο και τον Γκαστόνε, απέναντι θα είναι η Φλόρα, ανάμεσα στον Μαρκήσιο και τον Βαρόνο, οι υπόλοιποι κάθονται όπως θέλουν. Μια στιγμή σιωπής· στο μεταξύ περνούν τα πιάτα, και η Βιολέτα με τον Γκαστόνε μιλούν χαμηλόφωνα μεταξύ τους, έπειτα:)
+[GASTONE]
 ~ (piano, a Violetta)
    en: (softly, to Violetta)
    el: (σιγά, στη Βιολέτα)
-[GASTONE]
 26| Sempre Alfredo a voi pensa.
    en: Alfredo thinks of you constantly.
    el: Ο Αλφρέντο σας σκέφτεται διαρκώς.
@@ -165,24 +165,24 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 32| Non v'inganno.
    en: I am not deceiving you.
    el: Δεν σας ξεγελώ.
+[VIOLETTA]
 ~ (Ad Alfredo)
    en: (To Alfredo)
    el: (Στον Αλφρέντο)
-[VIOLETTA]
 33| Vero è dunque?… Onde ciò? Nol comprendo.
    en: So it is true?… Why is that? I don't understand it.
    el: Είναι λοιπόν αλήθεια;… Και γιατί; Δεν το καταλαβαίνω.
+[ALFREDO]
 ~ (sospirando)
    en: (sighing)
    el: (αναστενάζοντας)
-[ALFREDO]
 34| Sì, egli è ver.
    en: Yes, it is true.
    el: Ναι, είναι αλήθεια.
+[VIOLETTA]
 ~ (ad Alfredo)
    en: (to Alfredo)
    el: (στον Αλφρέντο)
-[VIOLETTA]
 35| Le mie grazie vi rendo.
    en: I give you my thanks.
    el: Σας ευχαριστώ.
@@ -197,17 +197,17 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 38| Ed ei solo da qualche minuto.
    en: And he for only a few minutes.
    el: Κι εκείνος μόνο λίγα λεπτά.
+[FLORA]
 ~ (piano al Barone)
    en: (softly to the Baron)
    el: (σιγά στον Βαρόνο)
-[FLORA]
 39| Meglio fora se aveste taciuto.
    en: It would have been better if you had kept quiet.
    el: Θα ήταν καλύτερα να είχατε σωπάσει.
+[BARONE]
 ~ (piano a Flora)
    en: (softly to Flora)
    el: (σιγά στη Φλόρα)
-[BARONE]
 40| M'è increscioso quel giovin…
    en: I find that young man irksome…
    el: Μου είναι ενοχλητικός αυτός ο νέος…
@@ -218,31 +218,31 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 42| A me invece simpatico egli è.
    en: I, on the contrary, find him likeable.
    el: Εμένα, αντίθετα, μου είναι συμπαθής.
+[GASTONE]
 ~ (ad Alfredo)
    en: (to Alfredo)
    el: (στον Αλφρέντο)
-[GASTONE]
 43| E tu dunque non apri più bocca?
    en: So you won't open your mouth any more?
    el: Κι εσύ λοιπόν δεν θα ξανανοίξεις το στόμα σου;
+[MARCHESE]
 ~ (a Violetta)
    en: (to Violetta)
    el: (στη Βιολέτα)
-[MARCHESE]
 44| È a madama che scuoterlo tocca…
    en: It is up to Madame to rouse him…
    el: Στην κυρία πέφτει να τον ταρακουνήσει…
+[VIOLETTA]
 ~ (Mesce ad Alfredo.)
    en: (She pours wine for Alfredo.)
    el: (Βάζει κρασί στον Αλφρέντο.)
-[VIOLETTA]
 45| Sarò l'Ebe che versa.
    en: I shall be Hebe, who pours.
    el: Θα γίνω η Ήβη που κερνά.
+[ALFREDO]
 ~ (con galanteria)
    en: (gallantly)
    el: (με ευγενική φιλοφροσύνη)
-[ALFREDO]
 46| E ch'io bramo
    en: And I wish you
    el: Κι εγώ σας εύχομαι
@@ -266,10 +266,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 51| Dunque a te…
    en: Then it falls to you…
    el: Τότε σειρά σου…
+[TUTTI]
 ~ (ad Alfredo)
    en: (to Alfredo)
    el: (στον Αλφρέντο)
-[TUTTI]
 52| Sì, sì, un brindisi.
    en: Yes, yes, a drinking song.
    el: Ναι, ναι, ένα τραγούδι της πρόποσης.
@@ -284,10 +284,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 55| E non se' tu maestro?
    en: And are you not a master of it?
    el: Μα δεν είσαι μάστορας σ' αυτό;
+[ALFREDO]
 ~ (a Violetta)
    en: (to Violetta)
    el: (στη Βιολέτα)
-[ALFREDO]
 56| Vi fia grato?
    en: Would it please you?
    el: Θα σας ήταν ευχάριστο;
@@ -295,10 +295,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 57| Sì.
    en: Yes.
    el: Ναι.
+[ALFREDO]
 ~ (S'alza.)
    en: (He rises.)
    el: (Σηκώνεται.)
-[ALFREDO]
 58| Sì?… L'ho già in cor.
    en: Yes?… I have it already in my heart.
    el: Ναι;… Το έχω ήδη στην καρδιά.

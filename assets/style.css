@@ -129,6 +129,7 @@ html[data-directions="hide"] .direction, html[data-directions="hide"] .scene { d
 .video-body label { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
 .video-body select { flex: 1; min-width: 0; padding: 4px; background: var(--bg); }
 .video-body p { margin: 4px 0; }
+a.play { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 #player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 42vh; border: 0; }
 #player .placeholder { padding: 14px; border: 2px dashed var(--border); border-radius: 8px; text-align: center; }
 footer { margin-top: 24px; }
@@ -139,4 +140,6 @@ footer { margin-top: 24px; }
   html[data-tr="on"] .line .text {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: baseline;
   }
+  /* Lines without a visible ▶ keep its space (button + gap), so the columns line up. */
+  html[data-tr="on"] .line:not(:has(.play:not([hidden]))) .text { margin-right: 48px; }
 }

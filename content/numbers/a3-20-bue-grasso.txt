@@ -8,10 +8,10 @@ scene.el: Πράξη τρίτη, σκηνή 4 (χορωδία εκτός σκη�
 chorus: offstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
+[MASCHERE]
 ~ (all'esterno)
    en: (outside)
    el: (απ' έξω)
-[MASCHERE]
 1| Largo al quadrupede
    en: Make way for the four-footed
    el: Τόπο στον τετράποδο

@@ -15,10 +15,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 ~ (Violetta, sola.)
    en: (Violetta, alone.)
    el: (Η Βιολέτα, μόνη.)
+[VIOLETTA]
 ~ (Trae dal seno una lettera.)
    en: (She draws a letter from her bosom.)
    el: (Βγάζει από το στήθος της ένα γράμμα.)
-[VIOLETTA]
 1| Teneste la promessa… la disfida
    en: "You kept your promise… the duel
    el: «Κρατήσατε την υπόσχεση… η μονομαχία

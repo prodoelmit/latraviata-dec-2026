@@ -54,10 +54,10 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 9| Silenzio… udite?…
    en: Silence… do you hear?…
    el: Σιωπή… ακούτε;…
+[TUTTI]
 ~ (Vanno verso la destra.)
    en: (They go towards the right.)
    el: (Πηγαίνουν προς τα δεξιά.)
-[TUTTI]
 10| Giungono gli amici.
    en: Our friends are arriving.
    el: Φτάνουν οι φίλοι.

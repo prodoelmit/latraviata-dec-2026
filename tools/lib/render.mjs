@@ -46,6 +46,11 @@ const UI = {
   openYouTube: ['Open on YouTube ↗', 'Άνοιγμα στο YouTube ↗'],
   needsJs: ['Videos need JavaScript.', 'Τα βίντεο χρειάζονται JavaScript.'],
   play: ['Play this moment in the video', 'Αναπαραγωγή αυτής της στιγμής στο βίντεο'],
+  openMoment: ['Open this moment on YouTube', 'Άνοιγμα αυτής της στιγμής στο YouTube'],
+  linkOnly: [
+    'This video cannot be played here. Open it on YouTube.',
+    'Αυτό το βίντεο δεν μπορεί να αναπαραχθεί εδώ. Ανοίξτε το στο YouTube.',
+  ],
   translation: ['Translation', 'Μετάφραση'],
   off: ['Off', 'Χωρίς'],
   hideDirections: ['Hide stage directions', 'Απόκρυψη σκηνικών οδηγιών'],
@@ -117,8 +122,13 @@ function stateBadge(state, { short = false } = {}) {
     .join('');
 }
 
-const playButton = (numberKey, ref) =>
-  `<button type="button" class="play" data-moment="${esc(`${numberKey}/${ref}`)}"${ariaLabel(UI.play)} hidden>▶</button>`;
+// Both stay hidden until app.js knows what the selected production offers for this moment:
+// a button for the embedded player, or a link for a video that can only be watched on YouTube.
+const playButton = (numberKey, ref) => {
+  const moment = `data-moment="${esc(`${numberKey}/${ref}`)}"`;
+  return `<button type="button" class="play" ${moment}${ariaLabel(UI.play)} hidden>▶</button>`
+    + `<a class="play" ${moment}${ariaLabel(UI.openMoment)} target="_blank" rel="noopener" hidden>↗</a>`;
+};
 
 function comment(item, numberKey, extraClass = '') {
   const range = item.kind === 'span' ? ` · ${ui(UI.lines)} ${esc(item.from)}–${esc(item.to)}` : '';
@@ -217,9 +227,10 @@ function pageData(shown, current, productions) {
         videos[n.key] = section?.video ?? p.video;
         for (const [ref, e] of section?.entries ?? []) moments[`${n.key}/${ref}`] = [e.seconds, e.label];
       }
-      return { key: p.key, label: pick(p.labelTr, p.label), note: pick(p.noteTr, p.note), videos, moments };
+      return { key: p.key, label: pick(p.labelTr, p.label), note: pick(p.noteTr, p.note), embed: p.embed, videos, moments };
     }),
     placeholder: UI.placeholderVideo,
+    linkOnly: UI.linkOnly,
   };
 }
 
