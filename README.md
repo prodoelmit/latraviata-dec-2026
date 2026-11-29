@@ -129,6 +129,9 @@ type the times by hand.
 
 ## Add timecodes
 
+The site shows a production on a piece page only once that page has at least one of its
+timecodes; the stamping page and the Chrome extension always list every production.
+
 **With the helper:** open the stamping page, pick production and piece, play the
 video, and press "set" next to a row. Keys: Space play/pause, ← → 5 seconds,
 ↑ ↓ choose a row, Enter stamp and go to the next. "clear" removes a time; clicking a

@@ -162,7 +162,8 @@ test('a transition shows only where it is written, once', () => {
   const errors = [];
   const pieces = parsePieces('== 1 One\na1-10-a\n== 2 Two\na1-20-b\na1-30-c\n', 'pieces.txt', numbers, errors);
   assert.deepEqual(errors, []);
-  const productions = [parseProduction('label: P\nyoutube: abcdefghijk\n', 'p.txt', numbers, errors)];
+  const productions = [parseProduction(
+    'label: P\nyoutube: abcdefghijk\n\n== a1-10-a\n1 0:01\n== a1-20-b\n1 0:02\n', 'p.txt', numbers, errors)];
   const files = renderSite({ site: { title: 'T' }, cast, pieces, productions }, root);
   const shown = (page) => [...files.get(page).matchAll(/class="comment k-(?:before|after)" id="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(shown('n/no-1.html'), ['a1-10-a--in-a', 'a1-10-a--out-a']);
@@ -170,6 +171,23 @@ test('a transition shows only where it is written, once', () => {
     ['a1-20-b--in-b', 'a1-20-b--out-b', 'a1-30-c--in-c', 'a1-30-c--out-c']);
   // The player data covers the page's own numbers only.
   assert.ok(!files.get('n/no-2.html').includes('a1-10-a'));
+});
+
+test('a page offers only the productions with a time on it', () => {
+  const text = 'title: T\nact: 1\nchorus: onstage\n\n[A]\n1| x\n2| y\n';
+  const { n } = number(text);
+  const numbers = new Map([[n.key, n]]);
+  const errors = [];
+  const pieces = parsePieces('== 1 One\na1-10-prova ..1\n== 2 Two\na1-10-prova 2..\n', 'pieces.txt', numbers, errors);
+  const production = (key, entries) => parseProduction(
+    `label: ${key}\nyoutube: abcdefghijk\n\n== a1-10-prova\n${entries}`, `${key}.txt`, numbers, errors);
+  const productions = [production('first', 'start 0:01\n'), production('second', '2 0:02\n'), production('never', '')];
+  assert.deepEqual(errors, []);
+  const files = renderSite({ site: { title: 'T' }, cast, pieces, productions }, root);
+  const offered = (page) => [...files.get(page).matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(offered('n/no-1.html'), ['first']);
+  assert.deepEqual(offered('n/no-2.html'), ['second']);
+  assert.ok([...files.values()].every((html) => !html.includes('never')));
 });
 
 test('only sung lines carry both languages; other text has one version per language', () => {

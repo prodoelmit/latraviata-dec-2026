@@ -228,6 +228,12 @@ const momentsOf = (parts) => parts.flatMap((part) => [
   ...part.items.flatMap((i) => (i.type === 'line' || i.type === 'comment' ? [i.id] : [])),
 ].map((ref) => `${part.number.key}/${ref}`));
 
+// A page offers only the productions with a time for at least one of its moments.
+const stampedOn = (parts, productions) => {
+  const moments = momentsOf(parts).map((m) => m.split('/'));
+  return productions.filter((p) => moments.some(([number, ref]) => p.sections.get(number)?.entries.has(ref)));
+};
+
 // Times for every moment shown on a page.
 function pageData(parts, productions) {
   return {
@@ -292,11 +298,12 @@ ${partBody(part, cast)}
 }
 
 function piecePage(content, index) {
-  const { pieces, cast, productions, site } = content;
+  const { pieces, cast, site } = content;
   const piece = pieces[index];
   const prev = pieces[index - 1];
   const next = pieces[index + 1];
   const { parts } = piece;
+  const productions = stampedOn(parts, content.productions);
   const sections = parts.map((part, i) => [
     i ? transitions([[parts[i - 1], 'after'], [part, 'before']]) : '',
     partSection(part, piece, cast),
