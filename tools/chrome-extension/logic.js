@@ -6,26 +6,37 @@ globalThis.TraviataStamp = (() => {
     return url.pathname === '/watch' ? url.searchParams.get('v') : null;
   }
 
-  // Productions that use this video, each with only the numbers that do (a
-  // "youtube:" line under a "==" overrides the production's video for that number).
+  // Productions that use this video, each with only the pieces and rows that do (a
+  // "youtube:" line under a "==" overrides the production's video for that number file).
   function matches(data, videoId) {
     return data.productions
       .map((production) => ({
         production,
-        numbers: data.numbers.filter((n) => (production.sections[n.key]?.video ?? production.video) === videoId),
+        pieces: data.pieces
+          .map((p) => ({
+            ...p,
+            rows: p.rows.filter((r) => (production.sections[r.number]?.video ?? production.video) === videoId),
+          }))
+          .filter((p) => p.rows.length),
       }))
-      .filter((m) => m.numbers.length);
+      .filter((m) => m.pieces.length);
   }
+
+  // The saved time of a row, if any. Line ids repeat between number files.
+  const entryOf = (production, row) => {
+    const entries = production.sections[row.number]?.entries ?? {};
+    return Object.hasOwn(entries, row.ref) ? entries[row.ref] : undefined;
+  };
 
   const knownVideos = (data) => [...new Set(data.productions.flatMap(
     (p) => [p.video, ...Object.values(p.sections).map((s) => s.video)],
   ).filter((v) => v && v !== 'TODO'))];
 
-  // Where to start in a number: the first row after the last stamped one.
-  function resumeRow(rows, entries) {
-    const last = rows.findLastIndex((row) => Object.hasOwn(entries, row.ref));
+  // Where to start in a piece: the first row after the last stamped one.
+  function resumeRow(rows, production) {
+    const last = rows.findLastIndex((row) => entryOf(production, row));
     return Math.min(last + 1, rows.length - 1);
   }
 
-  return { videoIdFromUrl, matches, knownVideos, resumeRow };
+  return { videoIdFromUrl, matches, entryOf, knownVideos, resumeRow };
 })();

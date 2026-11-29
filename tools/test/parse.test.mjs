@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseCast, parseNumber, parseProduction, parseTime, parseVideo, formatTime, loadContent, formatProblem } from '../lib/parse.mjs';
+import { parseCast, parseNumber, parsePieces, parseProduction, parseTime, parseVideo, formatTime, loadContent, formatProblem } from '../lib/parse.mjs';
 import { renderSite } from '../lib/render.mjs';
 import { setEntry } from '../lib/stamp-write.mjs';
 
@@ -117,10 +117,37 @@ test('stamping changes only the entry line', () => {
   assert.equal(setEntry(file, 'a1-30-c', '1', null), file);
 });
 
+const onePiece = (n, errors = []) =>
+  parsePieces(`== 1 Prova\n${n.key}\n`, 'pieces.txt', new Map([[n.key, n]]), errors);
+
+test('pieces split a number at a line and must cover everything once', () => {
+  const { n } = number(sample.replace('2| due', '@after c-mid Mid.\n@span c-two 2..2 Two.\n[A]\n2| due'));
+  const numbers = new Map([[n.key, n]]);
+  const parse = (text) => {
+    const errors = [];
+    return { pieces: parsePieces(text, 'pieces.txt', numbers, errors), errors: errors.map((e) => e.message) };
+  };
+  const split = '== 1 One\na1-10-prova ..1\n== 2 Two\na1-10-prova 2.. lead-in\n';
+  const { pieces, errors } = parse(split);
+  // The span over 1..2 now crosses the boundary.
+  assert.deepEqual(errors, ['@span c-s crosses a piece boundary; use one in each piece']);
+  const ids = (p) => p.parts[0].items.flatMap((i) => i.id ?? []);
+  assert.deepEqual(ids(pieces[0]), ['c-s', '1']);
+  assert.deepEqual(ids(pieces[1]), ['c-mid', 'c-two', '2', 'c-exit']);
+  assert.equal(pieces[1].label, 'No.2 Two');
+  assert.equal(pieces[1].parts[0].leadIn, true);
+  assert.deepEqual(pieces[1].parts[0].chorus, n.chorus);
+  for (const bad of ['== 1 One\n', '== 1 One\na1-10-prova ..1\n', '== 1 One\na1-10-prova 2..\n',
+    '== 1 One\na1-10-prova\na1-10-prova\n', '== 2 One\na1-10-prova ..1\n== 1 Two\na1-10-prova 2..\n',
+    '== 1 One\na1-10-prova ..9\n', 'a1-10-prova\n']) {
+    assert.notDeepEqual(parse(bad).errors.filter((m) => !m.startsWith('@span')), [], bad);
+  }
+});
+
 test('renders escaped HTML with span rails', () => {
   const { n } = number(sample);
-  const files = renderSite({ site: { title: 'T' }, cast, numbers: [n], productions: [] }, root);
-  const html = files.get('n/a1-10-prova.html');
+  const files = renderSite({ site: { title: 'T' }, cast, pieces: onePiece(n), productions: [] }, root);
+  const html = files.get('n/no-1.html');
   assert.ok(html.includes('&lt;uno&gt;'));
   assert.ok(!html.includes('<uno>'));
   assert.ok(html.includes('class="rail c0"'));
@@ -129,8 +156,8 @@ test('renders escaped HTML with span rails', () => {
 test('only sung lines carry both languages; other text has one version per language', () => {
   const translatedCast = parseCast('A | Anna | solo\n   el: Άννα\nCORO | Coro | chorus | all\n', 'cast.txt', []);
   const { n } = number(sample);
-  const html = renderSite({ site: { title: 'T' }, cast: translatedCast, numbers: [n], productions: [] }, root)
-    .get('n/a1-10-prova.html');
+  const html = renderSite({ site: { title: 'T' }, cast: translatedCast, pieces: onePiece(n), productions: [] }, root)
+    .get('n/no-1.html');
   assert.ok(html.includes('<div class="it">due</div><div class="tr t-en" lang="en">two</div>'));
   assert.ok(html.includes(
     '<div class="direction"><span class="l-en" lang="en">(rises)</span><span class="l-el" lang="el">(σηκώνεται)</span></div>'));

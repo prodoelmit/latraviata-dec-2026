@@ -22,24 +22,27 @@ test('only watch pages have a video id', () => {
   assert.equal(videoIdFromUrl('https://www.youtube.com/results?search_query=x&v=pefIN5jMOsg'), null);
 });
 
-test('matches productions and numbers by video, honouring section overrides', () => {
+test('matches productions, pieces and rows by video, honouring section overrides', () => {
+  const row = (number) => ({ number, ref: '1' });
   const data = {
-    numbers: [{ key: 'one' }, { key: 'two' }],
+    pieces: [{ key: 'x', rows: [row('one'), row('two')] }, { key: 'y', rows: [row('two')] }],
     productions: [
       { key: 'p', video: 'AAAAAAAAAAA', sections: { two: { video: 'BBBBBBBBBBB' } } },
       { key: 'q', video: 'TODO', sections: {} },
     ],
   };
-  const summary = (id) => plain(matches(data, id).map((m) => [m.production.key, m.numbers.map((n) => n.key)]));
-  assert.deepEqual(summary('AAAAAAAAAAA'), [['p', ['one']]]);
-  assert.deepEqual(summary('BBBBBBBBBBB'), [['p', ['two']]]);
+  const summary = (id) => plain(matches(data, id)
+    .map((m) => [m.production.key, m.pieces.map((p) => `${p.key}:${p.rows.map((r) => r.number)}`)]));
+  assert.deepEqual(summary('AAAAAAAAAAA'), [['p', ['x:one']]]);
+  assert.deepEqual(summary('BBBBBBBBBBB'), [['p', ['x:two', 'y:two']]]);
   assert.deepEqual(summary('CCCCCCCCCCC'), []);
   assert.deepEqual(plain(knownVideos(data)), ['AAAAAAAAAAA', 'BBBBBBBBBBB']);
 });
 
-test('resumes after the last stamped row', () => {
-  const rows = [{ ref: 'start' }, { ref: '1' }, { ref: '2' }, { ref: '3' }];
-  assert.equal(resumeRow(rows, {}), 0);
-  assert.equal(resumeRow(rows, { start: 1, 2: 1 }), 3);
-  assert.equal(resumeRow(rows, { 3: 1 }), 3);
+test('resumes after the last stamped row, telling files of a piece apart', () => {
+  const rows = [['a', 'start'], ['a', '1'], ['b', 'start'], ['b', '1']].map(([number, ref]) => ({ number, ref }));
+  const production = (sections) => ({ sections });
+  assert.equal(resumeRow(rows, production({})), 0);
+  assert.equal(resumeRow(rows, production({ a: { entries: { start: 1, 1: 1 } } })), 2);
+  assert.equal(resumeRow(rows, production({ b: { entries: { 1: 1 } } })), 3);
 });

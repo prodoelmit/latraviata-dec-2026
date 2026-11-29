@@ -44,7 +44,7 @@ A `~` line is shown where you write it, so its place says whose it is:
 
 ## Add a comment
 
-Open the number's file in `content/numbers/`. Every comment needs an id that is
+Open the file in `content/numbers/`. Every comment needs an id that is
 unique in that file: small letters, digits, hyphens, starting with a letter.
 
 | what | write | where it shows |
@@ -55,7 +55,7 @@ unique in that file: small letters, digits, hyphens, starting with a letter.
 | leaving the number | `@after exit Guests move to the next room.` | bottom of the page |
 
 Write `@span` just above its first line. A transition also appears on the
-neighbouring number's page, so write it only once.
+neighbouring file's place, so write it only once.
 
 The text can be in any language. To give other versions, add indented `en:` / `el:`
 lines directly below; readers see only the version in their language:
@@ -77,7 +77,7 @@ When the chorus enters or leaves, mark it on its own line:
   badges, comments, buttons) shows in one language: the last one chosen with
   **EN** / **ΕΛ** (English at first). Where that language is missing, the original
   text shows.
-- **Hide stage directions** (on every number page) hides the libretto's own `~` lines
+- **Hide stage directions** (on every piece page) hides the libretto's own `~` lines
   and the scene heading above the title. Your comments and chorus badges stay.
 
 All three choices are remembered on the reader's device.
@@ -86,6 +86,25 @@ The other versions come from `en:` / `el:` lines (comments, `~` lines, sung line
 singers in `content/cast.txt`) and from `title.el`-style header lines (`title`, `scene`,
 `summary`; `subtitle` in `content/site.txt`; `label` and `note` in a production). The
 button texts are in `tools/lib/render.mjs`.
+
+## Pieces
+
+The site is organised by the choir's pieces (Ricordi numbering). `content/pieces.txt`
+says which files, or which lines of a file, make up each piece:
+
+```
+== 14 Alfredo! Voi!
+a2-60-questa-donna
+a2-70-finale          ..8a
+
+== 15 Di sprezzo degno
+a2-70-finale          9..
+```
+
+`..8a` means up to line 8a, `9..` from line 9; `lead-in` after a name marks context
+sung before the piece. Every file must be listed, whole and in order, so add a new
+file here too. A `@span` cannot cross two pieces. Line ids, comment ids and timecodes
+belong to the files, so moving a boundary loses nothing.
 
 ## Add a production
 
@@ -110,7 +129,7 @@ type the times by hand.
 
 ## Add timecodes
 
-**With the helper:** open the stamping page, pick production and number, play the
+**With the helper:** open the stamping page, pick production and piece, play the
 video, and press "set" next to a row. Keys: Space play/pause, ← → 5 seconds,
 ↑ ↓ choose a row, Enter stamp and go to the next. "clear" removes a time; clicking a
 time jumps there. (Click a row first: keys do nothing while the video has focus.)
@@ -137,7 +156,7 @@ extension once.
 3. Run `node tools/edit.mjs` (restart it if it was already running before you got the
    extension), then open or reload the production's video on youtube.com.
 
-A panel appears beside the video. Pick the number (and the production, if several use
+A panel appears beside the video. Pick the piece (and the production, if several use
 this video), select a row and press **S** or "Stamp current time": the video's current
 time is saved and the next row is selected. `[` and `]` move between rows, clicking a
 time jumps there, × clears it. "–" collapses the panel and turns the keys off; the

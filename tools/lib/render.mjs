@@ -36,6 +36,7 @@ const UI = {
   lines: ['lines', 'στίχοι'],
   spanEnd: ['▲ end of “Meanwhile”, lines', '▲ τέλος του «Στο μεταξύ», στίχοι'],
   chorus: ['chorus', 'χορωδία'],
+  leadIn: ['Lead-in to', 'Εισαγωγή στο'],
   videos: ['Videos — compare productions', 'Βίντεο — σύγκριση παραστάσεων'],
   production: ['Production', 'Παράσταση'],
   placeholderMark: [' (placeholder)', ' (προσωρινή)'],
@@ -154,9 +155,11 @@ function layoutSpans(number) {
   return { spans, lanes: laneEnds.length };
 }
 
-function numberBody(number, cast) {
-  const { items } = number;
-  const { spans, lanes } = layoutSpans(number);
+const lineAnchor = (numberKey, id) => `${numberKey}--l.${id}`; // no comment id has a dot
+
+function partBody(part, cast) {
+  const { items, number } = part;
+  const { spans, lanes } = layoutSpans(part);
   // A span box goes above the speaker tag and directions that lead into its first line.
   for (const span of spans) {
     let at = span.start;
@@ -181,7 +184,7 @@ function numberBody(number, cast) {
       out.push(row(`<h3 class="speaker${chorus ? ' chorus' : ''}">${names}${chorus ? ` <small>${ui(UI.chorus)}</small>` : ''}</h3>`, active));
     } else if (item.type === 'line') {
       const chorus = item.keys.some((k) => cast.get(k)?.type === 'chorus');
-      out.push(row(`<div class="line${chorus ? ' chorus' : ''}" id="l${esc(item.id)}">
+      out.push(row(`<div class="line${chorus ? ' chorus' : ''}" id="${esc(lineAnchor(number.key, item.id))}">
 <span class="n">${esc(item.id)}</span><div class="text"><div class="it">${esc(item.text)}</div>${translations(item.tr)}</div>${playButton(number.key, item.id)}
 </div>`, active));
     } else if (item.type === 'direction') {
@@ -201,24 +204,34 @@ function numberBody(number, cast) {
   return `<div class="libretto" style="--lanes:${lanes}">\n${out.join('\n')}\n</div>`;
 }
 
+// pairs: [part, kind]. A number split between pieces has each transition on one side only.
 const transitions = (pairs) => {
-  const html = pairs.flatMap(([number, kind]) =>
-    number ? number.items.filter((i) => i.kind === kind).map((i) => comment(i, number.key)) : []);
+  const html = pairs.flatMap(([part, kind]) =>
+    part ? part.items.filter((i) => i.kind === kind).map((i) => comment(i, part.number.key)) : []);
   return html.length ? `<section class="transitions">${html.join('\n')}</section>` : '';
 };
 
+const pieceName = (piece) => `<span lang="it">${esc(piece.label)}</span>`;
+
 function navigation(prev, next) {
-  const link = (n, cls, label) =>
-    n
-      ? `<a class="${cls}" href="${n.key}.html" rel="${cls}"><small>${ui(label)}</small>${headerText(n.header, 'title')}</a>`
+  const link = (p, cls, label) =>
+    p
+      ? `<a class="${cls}" href="${p.key}.html" rel="${cls}"><small>${ui(label)}</small>${pieceName(p)}</a>`
       : `<a class="${cls}" href="../index.html"><small>${ui(label)}</small>${ui(UI.contents)}</a>`;
   return `<nav class="pager">${link(prev, 'prev', UI.previous)}${link(next, 'next', UI.next)}</nav>`;
 }
 
+// The moments of a page in the order they are shown; the player opens at the first
+// one the selected production has a time for.
+const momentsOf = (parts) => parts.flatMap((part) => [
+  ...(part.first ? ['start'] : []),
+  ...part.items.flatMap((i) => (i.type === 'line' || i.type === 'comment' ? [i.id] : [])),
+].map((ref) => `${part.number.key}/${ref}`));
+
 // Times for every moment shown on a page (its own, plus neighbours' transitions).
-function pageData(shown, current, productions) {
+function pageData(shown, own, productions) {
   return {
-    current: current.key,
+    order: momentsOf(own),
     productions: productions.map((p) => {
       const videos = {};
       const moments = {};
@@ -234,7 +247,7 @@ function pageData(shown, current, productions) {
   };
 }
 
-const videoBlock = (number, productions) =>
+const videoBlock = (productions) =>
   productions.length === 0
     ? ''
     : `<details id="video" class="video">
@@ -260,45 +273,67 @@ function summary(header) {
   return base ? `<p class="summary">${localised(tr, base, tr.en ? 'en' : 'el')}</p>` : '';
 }
 
-function numberPage(content, index) {
-  const { numbers, cast, productions, site } = content;
-  const number = numbers[index];
-  const prev = numbers[index - 1];
-  const next = numbers[index + 1];
+function partSection(part, piece, cast) {
+  const { number } = part;
   const { header } = number;
-  const body = `<header class="bar"><a href="../index.html" class="home"${ariaLabel(UI.contents)}>☰</a><span class="bar-title">${headerText(header, 'title')}</span>${langSwitch}</header>
+  // A part that begins inside a number has no title or start time of its own.
+  const heading = part.first
+    ? `<h2>${headerText(header, 'title')}</h2>${playButton(number.key, 'start')}\n${summary(header)}`
+    : '';
+  return `<section class="part">
+<div class="title">
+${part.leadIn ? `<p class="lead-in">${ui(UI.leadIn)} No.${piece.no}</p>` : ''}
+<p class="muted scene">${header.scene ? headerText(header, 'scene') : ui(ACTS[header.act])}</p>
+${heading}
+<div class="state-change">${stateBadge(part.chorus)}</div>
+</div>
+${partBody(part, cast)}
+</section>`;
+}
+
+function piecePage(content, index) {
+  const { pieces, cast, productions, site } = content;
+  const piece = pieces[index];
+  const prev = pieces[index - 1];
+  const next = pieces[index + 1];
+  const { parts } = piece;
+  const before = prev?.parts.at(-1);
+  const after = next?.parts[0];
+  const sections = parts.map((part, i) => [
+    i ? transitions([[parts[i - 1], 'after'], [part, 'before']]) : '',
+    partSection(part, piece, cast),
+  ].join('\n'));
+  const sources = [...new Set(parts.map((p) => p.number.header.source).filter(Boolean))];
+  const body = `<header class="bar"><a href="../index.html" class="home"${ariaLabel(UI.contents)}>☰</a><span class="bar-title">${pieceName(piece)}</span>${langSwitch}</header>
 <main class="number">
 ${navigation(prev, next)}
 ${directionsToggle}
-${videoBlock(number, productions)}
-${transitions([[prev, 'after'], [number, 'before']])}
-<div class="title">
-<p class="muted scene">${header.scene ? headerText(header, 'scene') : ui(ACTS[header.act])}</p>
-<h1>${headerText(header, 'title')}</h1>${playButton(number.key, 'start')}
-${summary(header)}
-<div class="state-change">${stateBadge(number.chorus)}</div>
-</div>
-${numberBody(number, cast)}
-${transitions([[number, 'after'], [next, 'before']])}
+${videoBlock(productions)}
+<h1>${pieceName(piece)}</h1>
+${transitions([[before, 'after'], [parts[0], 'before']])}
+${sections.join('\n')}
+${transitions([[parts.at(-1), 'after'], [after, 'before']])}
 ${navigation(prev, next)}
-${header.source ? `<footer class="muted">${ui(UI.source)} ${esc(header.source)}</footer>` : ''}
+${sources.map((source) => `<footer class="muted">${ui(UI.source)} ${esc(source)}</footer>`).join('\n')}
 </main>`;
-  const shown = [prev, number, next].filter(Boolean);
+  const shown = [before, ...parts, after].filter(Boolean).map((p) => p.number);
   return page({
-    title: plainHeader(header, 'title').map((t, i) => `${t} — ${plainHeader(site, 'title')[i]}`),
+    title: plainHeader(site, 'title').map((t) => `${piece.label} — ${t}`),
     root: '../',
     body,
-    data: productions.length ? pageData(shown, number, productions) : null,
+    data: productions.length ? pageData(shown, parts, productions) : null,
   });
 }
 
-function indexPage({ site, numbers }) {
+function indexPage({ site, pieces }) {
   const acts = Object.entries(ACTS).map(([act, name]) => {
-    const rows = numbers.filter((n) => n.header.act === act).map((n) => {
+    const rows = pieces.filter((p) => p.parts[0].number.header.act === act).map((p) => {
       // The chorus state at the start, followed by each later change.
-      const states = [n.chorus, ...n.items.filter((i) => i.type === 'chorus').map((i) => i.state)];
-      const badges = states.map((s) => stateBadge(s, { short: true })).join('<span class="arrow">→</span>');
-      return `<li><a href="n/${n.key}.html"><span class="num-title">${headerText(n.header, 'title')}</span><span class="badges">${badges}</span></a></li>`;
+      const states = p.parts
+        .flatMap((part) => [part.chorus, ...part.items.filter((i) => i.type === 'chorus').map((i) => i.state)])
+        .map((state) => stateBadge(state, { short: true }));
+      const badges = states.filter((s, i) => s !== states[i - 1]).join('<span class="arrow">→</span>');
+      return `<li><a href="n/${p.key}.html"><span class="num-title">${pieceName(p)}</span><span class="badges">${badges}</span></a></li>`;
     });
     return rows.length ? `<h2>${ui(name)}</h2>\n<ol class="numbers">\n${rows.join('\n')}\n</ol>` : '';
   });
@@ -314,7 +349,7 @@ ${acts.join('\n')}
 // root: project directory (for assets/). Returns Map of output path -> string.
 export function renderSite(content, root) {
   const files = new Map([['index.html', indexPage(content)]]);
-  content.numbers.forEach((n, i) => files.set(`n/${n.key}.html`, numberPage(content, i)));
+  content.pieces.forEach((p, i) => files.set(`n/${p.key}.html`, piecePage(content, i)));
   for (const asset of ['style.css', 'app.js']) {
     files.set(asset, fs.readFileSync(path.join(root, 'assets', asset), 'utf8'));
   }

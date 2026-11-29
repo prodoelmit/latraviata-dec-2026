@@ -1,0 +1,39 @@
+% The choir's pieces (Ricordi numbering): contents page, pages, previous / next.
+% "== <number> <title>", then the files of content/numbers/ that make up the piece,
+% in order. "..8a" = up to line 8a, "9.." = from line 9. "lead-in" = context sung
+% before the piece, with no folder of its own.
+% Boundaries follow the vocal score, Paris, L. Escudier (its numbers are one lower),
+% https://archive.org/details/31761034914499
+
+== 2 Dell'invito
+a1-10-dell-invito
+
+== 3 Brindisi
+a1-20-libiamo
+
+== 4 Un dì felice, eterea
+a1-30-le-danze
+a1-40-un-di-felice
+
+== 5 Si ridesta
+a1-50-si-ridesta
+
+== 12 Zingarelle
+a2-10-avrem-lieta     lead-in
+a2-20-zingarelle
+
+== 13 Mattadori
+a2-30-mattadori
+
+== 14 Alfredo! Voi!
+a2-40-il-gioco
+a2-50-invitato
+a2-60-questa-donna
+a2-70-finale          ..8a
+
+== 15 Di sprezzo degno
+a2-70-finale          9..
+
+== 17 Bacchanal Chorus
+a3-10-addio-del-passato  lead-in
+a3-20-bue-grasso

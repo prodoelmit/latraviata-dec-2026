@@ -27,21 +27,19 @@ const errorPage = (errors) => `<!doctype html><meta charset="utf-8">
 <pre style="white-space:pre-wrap">${escapeHtml(errors.map(formatProblem).join('\n'))}</pre>`;
 
 function stampData(content) {
+  // "number" is the file a row's time is saved under; line ids repeat between files.
+  const rows = ({ number: n, items, first }) => [
+    ...(first ? [{ ref: 'start', kind: 'start', text: `Start: ${n.header.title}`, en: '' }] : []),
+    ...items.flatMap((i) => {
+      if (i.type === 'line') {
+        const who = i.keys.map((k) => content.cast.get(k)?.name ?? k).join(' + ');
+        return [{ ref: i.id, kind: 'line', text: `${who}: ${i.text}`, en: i.tr.en ?? '' }];
+      }
+      return i.type === 'comment' ? [{ ref: i.id, kind: i.kind, text: i.text, en: i.tr.en ?? '' }] : [];
+    }),
+  ].map((row) => ({ number: n.key, ...row }));
   return {
-    numbers: content.numbers.map((n) => ({
-      key: n.key,
-      title: n.header.title,
-      rows: [
-        { ref: 'start', kind: 'start', text: 'Start of the number', en: '' },
-        ...n.items.flatMap((i) => {
-          if (i.type === 'line') {
-            const who = i.keys.map((k) => content.cast.get(k)?.name ?? k).join(' + ');
-            return [{ ref: i.id, kind: 'line', text: `${who}: ${i.text}`, en: i.tr.en ?? '' }];
-          }
-          return i.type === 'comment' ? [{ ref: i.id, kind: i.kind, text: i.text, en: i.tr.en ?? '' }] : [];
-        }),
-      ],
-    })),
+    pieces: content.pieces.map((p) => ({ key: p.key, label: p.label, rows: p.parts.flatMap(rows) })),
     productions: content.productions.map((p) => ({
       key: p.key,
       label: p.label,
@@ -69,10 +67,11 @@ function stampClient() {
 
   const message = (text) => { $('message').textContent = text; };
   const production = () => data.productions.find((p) => p.key === $('production').value);
-  const number = () => data.numbers.find((n) => n.key === $('number').value);
-  const section = () => production()?.sections[number().key];
-  const video = () => section()?.video ?? production()?.video;
-  const hasVideo = () => Boolean(video()) && video() !== 'TODO';
+  const piece = () => data.pieces.find((p) => p.key === $('piece').value);
+  const current = () => piece().rows[selected];
+  const section = (row = current()) => production()?.sections[row.number];
+  const video = (row) => section(row)?.video ?? production()?.video;
+  const hasVideo = (row) => Boolean(video(row)) && video(row) !== 'TODO';
 
   function fill(select, items, label) {
     const previous = select.value || localStorage.getItem(`stamp-${select.id}`);
@@ -89,7 +88,7 @@ function stampClient() {
     }
     data = body;
     fill($('production'), data.productions, (p) => p.label);
-    fill($('number'), data.numbers, (n) => `${n.key} — ${n.title}`);
+    fill($('piece'), data.pieces, (p) => p.label);
     if (!data.productions.length) {
       message('No production files in content/productions/.');
       return;
@@ -99,15 +98,14 @@ function stampClient() {
   }
 
   function render() {
-    const entries = section()?.entries ?? {};
-    selected = Math.min(selected, number().rows.length - 1);
-    $('rows').replaceChildren(...number().rows.map((row, index) => {
+    selected = Math.min(selected, piece().rows.length - 1);
+    $('rows').replaceChildren(...piece().rows.map((row, index) => {
       const li = document.createElement('li');
       li.className = index === selected ? 'selected' : '';
       li.addEventListener('click', () => select(index));
       const text = document.createElement('span');
       text.className = 'text';
-      const entry = entries[row.ref];
+      const entry = section(row)?.entries[row.ref];
       text.textContent = `${row.kind === 'line' ? row.ref : `${row.kind} ${row.ref}`}  ${row.text}`
         + (entry?.label ? `  [${entry.label}]` : '');
       const button = (label, action, disabled) => {
@@ -124,8 +122,14 @@ function stampClient() {
       };
       li.append(
         text,
-        button(entry ? entry.time : '—', () => { select(index); player.seekTo(entry.seconds, true); }, !entry || !hasVideo()),
-        button('set', () => { select(index); stamp(row); }, !hasVideo()),
+        button(entry ? entry.time : '—', () => { select(index); player.seekTo(entry.seconds, true); }, !entry || !hasVideo(row)),
+        button('set', () => {
+          const switching = ready && shownVideo !== video(row);
+          select(index);
+          // The time of the video that was showing must not be saved for another one.
+          if (switching) message('Switched to the video of this part — find the moment, then press set.');
+          else stamp(row);
+        }, !hasVideo(row)),
         button('clear', () => { select(index); write(row, null); }, !entry),
       );
       return li;
@@ -133,9 +137,10 @@ function stampClient() {
   }
 
   function select(index) {
-    selected = Math.max(0, Math.min(index, number().rows.length - 1));
+    selected = Math.max(0, Math.min(index, piece().rows.length - 1));
     [...$('rows').children].forEach((li, i) => li.classList.toggle('selected', i === selected));
     $('rows').children[selected].scrollIntoView({ block: 'nearest' });
+    showVideo(); // files of one piece may use different videos
   }
 
   function showVideo() {
@@ -149,7 +154,8 @@ function stampClient() {
     }
     if (ready && shownVideo !== video()) {
       shownVideo = video();
-      player.cueVideoById(shownVideo, section()?.entries.start?.seconds ?? 0);
+      const times = piece().rows.map((row) => section(row)?.entries[row.ref]).filter(Boolean);
+      player.cueVideoById(shownVideo, times[0]?.seconds ?? 0);
     }
   }
 
@@ -157,7 +163,7 @@ function stampClient() {
     const res = await fetch('/api/stamp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ production: production().key, number: number().key, ref: row.ref, time }),
+      body: JSON.stringify({ production: production().key, number: row.number, ref: row.ref, time }),
     });
     const body = await res.json();
     await refresh();
@@ -184,7 +190,7 @@ function stampClient() {
       ArrowDown: () => select(selected + 1),
       Enter: async () => {
         const index = selected;
-        if (await stamp(number().rows[index])) select(index + 1);
+        if (await stamp(piece().rows[index])) select(index + 1);
       },
     };
     if (!(event.key in actions)) return;
@@ -193,7 +199,7 @@ function stampClient() {
     await actions[event.key]();
   });
 
-  for (const id of ['production', 'number']) {
+  for (const id of ['production', 'piece']) {
     $(id).addEventListener('change', () => {
       localStorage.setItem(`stamp-${id}`, $(id).value);
       $(id).blur();
@@ -252,14 +258,14 @@ const STAMP_PAGE = `<!doctype html>
 <header>
   <a href="/">Preview</a>
   <label>Production <select id="production"></select></label>
-  <label>Number <select id="number"></select></label>
+  <label>Piece <select id="piece"></select></label>
   <span id="message" role="status"></span>
 </header>
 <main>
   <div class="video">
     <div class="box">
       <div id="frame"><div id="player"></div></div>
-      <div id="no-video" hidden>No video for this production / number. Put a YouTube id in the
+      <div id="no-video" hidden>No video for this production / piece. Put a YouTube id in the
       <code>youtube:</code> line of the file in <code>content/productions/</code>, then come back here.</div>
     </div>
     <p>Space play/pause · ← → 5 s · ↑ ↓ choose row · Enter stamp and go to next.<br>

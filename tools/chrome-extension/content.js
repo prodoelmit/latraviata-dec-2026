@@ -1,6 +1,6 @@
 // The stamping panel on youtube.com watch pages.
 (() => {
-  const { videoIdFromUrl, matches, knownVideos, resumeRow } = globalThis.TraviataStamp;
+  const { videoIdFromUrl, matches, entryOf, knownVideos, resumeRow } = globalThis.TraviataStamp;
   const OFFLINE = 'The editor isn’t running.\nIn the traviata folder run:  node tools/edit.mjs';
 
   const state = {
@@ -9,8 +9,8 @@
     problem: '', // why there is no data
     offline: false,
     selected: 0,
-    shown: '', // "production/number" that `selected` belongs to
-    selectedRef: null,
+    shown: '', // "video/production/piece" that `selected` belongs to
+    selectedRow: null,
     busy: false,
     forced: false, // opened from the toolbar icon on a video without a production
   };
@@ -65,7 +65,7 @@
     const host = element('div', { id: 'traviata-stamp' });
     const root = host.attachShadow({ mode: 'open' });
     const production = element('select', { title: 'Production' });
-    const number = element('select', { title: 'Number' });
+    const piece = element('select', { title: 'Piece' });
     const message = element('div', { className: 'message' });
     message.setAttribute('role', 'status');
     const rows = element('ol');
@@ -76,13 +76,13 @@
     const panel = element('div', { className: 'panel' },
       element('header', {}, element('strong', { textContent: 'Traviata stamp' }),
         button('–', () => collapse(true), { title: 'Collapse (turns the keys off)' })),
-      production, number, message, retry, rows, footer);
+      production, piece, message, retry, rows, footer);
     const tab = button('Traviata stamp ▸', () => collapse(false), { className: 'tab' });
     root.append(element('style', { textContent: CSS }), panel, tab);
 
     production.addEventListener('change', () => choose({ production: production.value }));
-    number.addEventListener('change', () => choose({ number: number.value }));
-    ui = { host, panel, tab, production, number, message, retry, rows, footer, stampButton };
+    piece.addEventListener('change', () => choose({ piece: piece.value }));
+    ui = { host, panel, tab, production, piece, message, retry, rows, footer, stampButton };
   }
 
   function collapse(value) {
@@ -95,22 +95,24 @@
     saved.choices[state.videoId] = { ...saved.choices[state.videoId], ...change };
     chrome.storage.local.set({ choices: saved.choices });
     ui.production.blur();
-    ui.number.blur();
+    ui.piece.blur();
     say('');
     render();
   }
 
-  // What the panel is showing: { production, numbers, number, entries }, or null.
+  const rowId = (row) => `${row.number}/${row.ref}`;
+
+  // What the panel is showing: { production, pieces, piece }, or null.
   function current() {
     if (!state.data || !state.videoId) return null;
     const found = matches(state.data, state.videoId);
     if (!found.length) return null;
     const choice = saved.choices[state.videoId] ?? {};
     const match = found.find((m) => m.production.key === choice.production) ?? found[0];
-    const number = match.numbers.find((n) => n.key === choice.number)
-      ?? match.numbers.findLast((n) => Object.keys(match.production.sections[n.key]?.entries ?? {}).length)
-      ?? match.numbers[0];
-    return { found, ...match, number, entries: match.production.sections[number.key]?.entries ?? {} };
+    const piece = match.pieces.find((p) => p.key === choice.piece)
+      ?? match.pieces.findLast((p) => p.rows.some((row) => entryOf(match.production, row)))
+      ?? match.pieces[0];
+    return { found, ...match, piece };
   }
 
   const say = (text) => { if (ui) ui.message.textContent = text; };
@@ -131,7 +133,7 @@
     ui.panel.hidden = saved.collapsed;
     ui.tab.hidden = !saved.collapsed;
     ui.panel.classList.toggle('small', !view);
-    for (const node of [ui.number, ui.rows, ui.footer]) node.hidden = !view;
+    for (const node of [ui.piece, ui.rows, ui.footer]) node.hidden = !view;
     ui.production.hidden = !view || view.found.length < 2;
     ui.retry.hidden = Boolean(view);
     if (!view) {
@@ -140,25 +142,25 @@
       return;
     }
 
-    const { production, number, entries } = view;
+    const { production, piece } = view;
     ui.production.replaceChildren(...view.found.map((m) => new Option(m.production.label, m.production.key)));
     ui.production.value = production.key;
-    ui.number.replaceChildren(...view.numbers.map((n) => new Option(`${n.key} — ${n.title}`, n.key)));
-    ui.number.value = number.key;
+    ui.piece.replaceChildren(...view.pieces.map((p) => new Option(p.label, p.key)));
+    ui.piece.value = piece.key;
 
-    const key = `${state.videoId}/${production.key}/${number.key}`;
+    const key = `${state.videoId}/${production.key}/${piece.key}`;
     if (state.shown !== key) {
       state.shown = key;
-      state.selected = resumeRow(number.rows, entries);
+      state.selected = resumeRow(piece.rows, production);
     } else {
       // Rows may have moved after an edit in a text editor.
-      const index = number.rows.findIndex((r) => r.ref === state.selectedRef);
+      const index = piece.rows.findIndex((r) => rowId(r) === state.selectedRow);
       if (index >= 0) state.selected = index;
     }
 
     const scroll = ui.rows.scrollTop;
-    ui.rows.replaceChildren(...number.rows.map((row, index) => {
-      const entry = entries[row.ref];
+    ui.rows.replaceChildren(...piece.rows.map((row, index) => {
+      const entry = entryOf(production, row);
       const text = element('span', { className: 'text' },
         element('span', { textContent: row.text }),
         element('span', { className: 'en', textContent: row.en }));
@@ -182,8 +184,8 @@
   function select(index) {
     const view = current();
     if (!view || !ui) return;
-    state.selected = Math.max(0, Math.min(index, view.number.rows.length - 1));
-    state.selectedRef = view.number.rows[state.selected].ref;
+    state.selected = Math.max(0, Math.min(index, view.piece.rows.length - 1));
+    state.selectedRow = rowId(view.piece.rows[state.selected]);
     [...ui.rows.children].forEach((li, i) => li.classList.toggle('selected', i === state.selected));
     // Keep a couple of following rows in sight.
     const li = ui.rows.children[state.selected];
@@ -212,7 +214,7 @@
     if (answer.body && ui?.host.isConnected && JSON.stringify(answer.body) === JSON.stringify(state.data)) return;
     const hadProblem = Boolean(state.problem);
     state.offline = Boolean(answer.offline);
-    if (answer.body && answer.body.numbers[0]?.rows[0]?.en === undefined) {
+    if (answer.body && !answer.body.pieces) {
       state.data = null;
       state.problem = 'The running editor is older than this extension. Stop it (Ctrl-C) and run node tools/edit.mjs again.';
     } else if (answer.body) {
@@ -255,16 +257,16 @@
     ui.stampButton.disabled = true;
     const shown = state.shown;
     const answer = await send({
-      type: 'stamp', production: view.production.key, number: view.number.key, ref: row.ref, time,
+      type: 'stamp', production: view.production.key, number: row.number, ref: row.ref, time,
     });
     if (answer.body) {
       await refresh();
       // Advance only if the user has not moved elsewhere in the meantime.
       const now = current();
-      if (time !== null && now && state.shown === shown && state.selectedRef === row.ref) {
+      if (time !== null && now && state.shown === shown && state.selectedRow === rowId(row)) {
         select(state.selected + 1);
       }
-      const last = time !== null && now?.number.rows.at(-1).ref === row.ref;
+      const last = time !== null && now && rowId(now.piece.rows.at(-1)) === rowId(row);
       say(`${row.ref}: ${time === null ? 'cleared' : `set to ${answer.body.time}`}${last ? ' (last row)' : ''}`);
     } else if (answer.offline) {
       await refresh();
@@ -286,7 +288,7 @@
     }
     const reason = notReady();
     if (reason) say(reason);
-    else write(view.number.rows[state.selected], Math.floor(video().currentTime));
+    else write(view.piece.rows[state.selected], Math.floor(video().currentTime));
   }
 
   const KEYS = {

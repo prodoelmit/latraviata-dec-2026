@@ -24,6 +24,7 @@ content/
   numbers/                   ONE file per number, shown in filename order
     a1-10-<slug>.txt
     a1-20-<slug>.txt
+  pieces.txt                 the choir's pieces: which files / lines make up each page
   productions/               ONE file per YouTube production (timecodes live here)
     <name>.txt
 tools/
@@ -191,6 +192,28 @@ libretto names. A tag that includes soloists and chorus (e.g. `TUTTI`) is `choru
 
 Header keys only: `title`, `subtitle`, each with optional `.en` / `.el` versions.
 
+### pieces.txt
+
+Pages, contents and navigation go by the choir's pieces; number files stay the unit
+of line ids, comment ids and timecodes.
+
+```
+== 12 Zingarelle
+a2-10-avrem-lieta   lead-in
+a2-20-zingarelle
+== 14 Alfredo! Voi!
+a2-70-finale        ..8a
+== 15 Di sprezzo degno
+a2-70-finale        9..
+```
+
+- `== <n> <title>` opens a piece, shown as `No.<n> <title>`; numbers ascend.
+- Entry: `<number key> [<from>..<to>] [lead-in]`; either end of the range may be
+  omitted. The speaker tag, directions and spans leading into line `<from>` go with it.
+- Every number must be covered exactly once, in file order (build error otherwise).
+  A span cannot cross a piece boundary.
+- A split number's `@before` shows with its first part, `@after` with its last.
+
 ## 5. Productions and timecodes
 
 `content/productions/<key>.txt` — one file per production, so one viewing session
@@ -244,8 +267,8 @@ are listed, not just the first.
 ### Output
 
 ```
-dist/index.html              acts -> numbers, each with its chorus state badge
-dist/n/<number key>.html     one page per number
+dist/index.html              acts -> pieces, each with its chorus state badges
+dist/n/no-<n>.html           one page per piece, one section per number file part
 dist/style.css  dist/app.js  dist/.nojekyll
 ```
 
@@ -254,16 +277,16 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
 
 ### Page behaviour (mobile first, designed at ~375 px)
 
-- Sticky top bar: back to index, number title, switch **Off / EN / ΕΛ**.
+- Sticky top bar: back to index, piece label, switch **Off / EN / ΕΛ**.
 - Only sung lines are bilingual: Italian always, the translation under it. From 900 px
-  wide the translation is a second column beside its line (number pages widen to
+  wide the translation is a second column beside its line (piece pages widen to
   64rem). **Off** hides that translation and keeps one column.
 - All other text (titles, directions, scene and act headings, singer names, badges,
   comments, UI labels) shows one version: the last chosen language (default EN),
   falling back to the base text. The HTML holds both variants and CSS shows one;
   `app.js` swaps the texts that cannot hold markup (`<title>`, `<option>`,
   `aria-label`). UI texts are `[English, Greek]` pairs in `render.mjs`.
-- **Hide stage directions** (checkbox on number pages) hides `~` lines and the scene
+- **Hide stage directions** (checkbox on piece pages) hides `~` lines and the scene
   heading. Comments and chorus badges stay.
 - All three choices are kept in `localStorage` (`lang`, `tr`, `directions`).
 - Chorus lines are visually distinct from soloists; a women/men filter is not needed.
@@ -271,10 +294,9 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
   from `onstage`.
 - Point notes: boxed, between lines. Spans: a box at the first line, a coloured side
   rail down to the last line, a small end marker; overlapping spans get parallel rails.
-- Transitions: shown at the top and bottom of the page. Page N shows N's own
-  `@before` plus the previous number's `@after` at the top, and its own `@after` plus
-  the next number's `@before` at the bottom.
-- Bottom (and top) previous / next number navigation.
+- Transitions: shown where two numbers meet, inside a page and at its top and bottom
+  (the neighbouring page's number included).
+- Bottom (and top) previous / next piece navigation.
 - Videos: one collapsed `<details>` block per page with a production selector. The
   `youtube-nocookie.com/embed/ID?start=S` iframe is created only when opened, with
   `referrerpolicy="strict-origin-when-cross-origin"`. A line or comment with a
@@ -300,7 +322,7 @@ Not hosted, no dependencies. Binds to `127.0.0.1` only.
 
 1. **Preview**: builds in memory and serves the site; a browser reload shows the
    latest edits; build errors are shown on the page.
-2. **Stamp** (`/stamp`): choose a production and a number; the video plays (YouTube
+2. **Stamp** (`/stamp`): choose a production and a piece; the video plays (YouTube
    IFrame API) beside the list of `start`, lines and comments. Tapping "set" writes
    the current time into the production file; "clear" removes it; existing times can
    be clicked to seek. Keyboard: Space play/pause, ←/→ 5 s, Enter stamps the

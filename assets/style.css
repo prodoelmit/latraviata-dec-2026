@@ -75,8 +75,14 @@ html[data-directions="hide"] .direction, html[data-directions="hide"] .scene { d
 .pager .next { text-align: right; }
 
 .title { position: relative; margin: 16px 0 4px; }
-.title h1 { padding-right: 48px; }
+.title h2 { margin: .2em 0; padding-right: 48px; }
 .title .play { position: absolute; right: 0; top: 1.4rem; }
+.lead-in {
+  display: inline-block; margin: 0 0 6px; padding: 1px 8px; border: 1px dashed var(--muted); border-radius: 6px;
+  font-size: .78rem; font-weight: 700; color: var(--muted);
+}
+.part + .part, .part + .transitions { margin-top: 28px; }
+.part + .part, .transitions + .part { border-top: 2px solid var(--border); padding-top: 4px; }
 .title .summary { margin: 6px 0 0; color: var(--muted); }
 
 .libretto { padding-top: 4px; }

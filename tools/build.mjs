@@ -25,7 +25,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-const summary = `${content.numbers.length} numbers, ${content.productions.length} productions, ${content.warnings.length} warning(s)`;
+const summary = `${content.pieces.length} pieces from ${content.numbers.length} number files, ${content.productions.length} productions, ${content.warnings.length} warning(s)`;
 if (check) {
   console.log(`OK: ${summary}`);
 } else {

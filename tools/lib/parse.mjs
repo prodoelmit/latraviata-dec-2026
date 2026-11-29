@@ -258,6 +258,102 @@ export function formatTime(seconds) {
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 }
 
+// The part of a number between the items at `from` and `to` (exclusive). A transition
+// into the number goes with its first part, one out of it with its last part.
+function slicePart(number, from, to, leadIn) {
+  const first = from === 0;
+  const last = to === number.items.length;
+  const stray = (kind) => number.items.filter((i, at) => i.kind === kind && (at < from || at >= to));
+  const items = [
+    ...(last ? stray('after') : []),
+    ...number.items.slice(from, to).filter((i) => !(i.kind === 'before' && !first) && !(i.kind === 'after' && !last)),
+    ...(first ? stray('before') : []),
+  ];
+  const lineIndex = new Map(items.flatMap((i, at) => (i.type === 'line' ? [[i.id, at]] : [])));
+  // The chorus state in force where the part begins.
+  const chorus = number.items.slice(0, from).findLast((i) => i.type === 'chorus')?.state ?? number.chorus;
+  return { number, items, lineIndex, chorus, first, last, leadIn };
+}
+
+// Where the item list is cut so that line `at` opens a part: the speaker tag, stage
+// directions and spans leading into the line stay with it.
+function cutBefore(number, at) {
+  const line = number.items[at];
+  const leadsIn = (i) => i.type === 'tag' || i.type === 'direction' || (i.kind === 'span' && i.from === line.id);
+  while (at > 0 && leadsIn(number.items[at - 1])) at--;
+  return at;
+}
+
+// The choir's pieces. Together they must hold every number, whole and in order.
+export function parsePieces(text, file, numbers, errors) {
+  const err = reporter(file, errors);
+  const lines = splitLines(text);
+  const list = [...numbers.values()];
+  const pieces = [];
+  let piece = null;
+  let next = 0; // index in `list` of the number the next entry must name
+  let at = 0; // where in that number it must begin
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim();
+    const no = i + 1;
+    if (!t || isRemark(t)) continue;
+    let m;
+    if (t.startsWith('==')) {
+      m = t.match(/^==\s*(\d+)\s+(.+)$/);
+      if (!m) {
+        err(no, `expected "== <number> <title>", got "${t}"`);
+        continue;
+      }
+      const n = Number(m[1]);
+      if (piece && n <= piece.no) err(no, `piece ${n} must come after piece ${piece.no}`);
+      piece = { key: `no-${n}`, no: n, label: `No.${n} ${m[2]}`, line: no, parts: [] };
+      pieces.push(piece);
+      continue;
+    }
+    m = t.match(/^(\S+?)(?:\s+(\d+[a-z]?)?\.\.(\d+[a-z]?)?)?(\s+lead-in)?$/);
+    if (!m || !piece) {
+      err(no, piece ? `expected "<number key> [<from>..<to>] [lead-in]", got "${t}"` : `"${t}" is above the first "== <number> <title>" line`);
+      continue;
+    }
+    const [, key, from, to, leadIn] = m;
+    const number = numbers.get(key);
+    if (!number) {
+      err(no, `unknown number "${key}"`);
+      continue;
+    }
+    const bad = [from, to].find((id) => id && !number.lineIndex.has(id));
+    if (bad) {
+      err(no, `no line "${bad}" in ${key}`);
+      continue;
+    }
+    const begin = from ? cutBefore(number, number.lineIndex.get(from)) : 0;
+    let end = number.items.length;
+    if (to) {
+      const following = [...number.lineIndex.values()].find((x) => x > number.lineIndex.get(to));
+      if (following !== undefined) end = cutBefore(number, following);
+    }
+    if (number !== list[next] || begin !== at) {
+      const expected = list[next] ? `${list[next].key}${at ? ' from where it was left off' : ''}` : 'nothing more';
+      err(no, `parts must cover every number once and in file order: expected ${expected}`);
+    }
+    if (end <= begin) err(no, `empty range in ${key}`);
+    piece.parts.push(slicePart(number, begin, end, Boolean(leadIn)));
+    const done = end === number.items.length;
+    next = list.indexOf(number) + (done ? 1 : 0);
+    at = done ? 0 : end;
+  }
+  for (const p of pieces) if (!p.parts.length) err(p.line, `piece ${p.no} lists no number`);
+  if (next < list.length) err(lines.length, `${list[next].key} is not (completely) listed in any piece`);
+  for (const part of pieces.flatMap((p) => p.parts)) {
+    for (const s of part.items.filter((i) => i.kind === 'span')) {
+      if (!part.lineIndex.has(s.from) || !part.lineIndex.has(s.to)) {
+        errors.push({ file: `content/numbers/${part.number.key}.txt`, line: s.line, message: `@span ${s.id} crosses a piece boundary; use one in each piece` });
+      }
+    }
+  }
+  return pieces;
+}
+
 // numbers: Map key -> parsed number, used to check section keys and refs.
 export function parseProduction(text, file, numbers, errors) {
   const err = reporter(file, errors);
@@ -362,6 +458,10 @@ export function loadContent(root) {
   }
   if (numbers.size === 0) errors.push({ file: 'content/numbers', line: 1, message: 'no number files found' });
 
+  const piecesText = read('pieces.txt');
+  // Checked only once the numbers parse, so one mistake is not reported twice.
+  const pieces = piecesText === null || errors.length ? [] : parsePieces(piecesText, 'content/pieces.txt', numbers, errors);
+
   const productions = [];
   for (const rel of list('productions')) {
     const text = read(rel);
@@ -369,7 +469,7 @@ export function loadContent(root) {
   }
   productions.sort((a, b) => (a.order === b.order ? a.key.localeCompare(b.key) : a.order < b.order ? -1 : 1));
 
-  return { site, cast: cast ?? new Map(), numbers: [...numbers.values()], productions, errors, warnings };
+  return { site, cast: cast ?? new Map(), numbers: [...numbers.values()], pieces, productions, errors, warnings };
 }
 
 export const formatProblem = (p) => `${p.file}:${p.line}: ${p.message}`;

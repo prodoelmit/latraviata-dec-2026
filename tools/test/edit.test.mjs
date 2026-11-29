@@ -48,7 +48,7 @@ test('editing helper previews, stamps and rejects foreign requests', async (t) =
       body: JSON.stringify({ production: 'test-fixture', number: 'a1-20-libiamo', ref: '1', time: 62, ...value }),
     });
 
-  for (const url of ['/', '/n/a1-20-libiamo.html', '/style.css', '/app.js', '/stamp', '/api/data']) {
+  for (const url of ['/', '/n/no-3.html', '/style.css', '/app.js', '/stamp', '/api/data']) {
     assert.equal((await request(url)).status, 200, url);
   }
   const script = await request('/stamp.js');
@@ -69,8 +69,10 @@ test('editing helper previews, stamps and rejects foreign requests', async (t) =
   assert.equal(noOrigin.status, 403);
   const data = await request('/api/data', { headers: { Origin: 'http://evil.example' } });
   assert.equal(data.headers['access-control-allow-origin'], undefined);
-  const rows = JSON.parse(data.text).numbers.find((n) => n.key === 'a1-20-libiamo').rows;
-  assert.equal(rows.find((r) => r.ref === '1').en, 'Let us drink from the joyful cups');
+  const rows = JSON.parse(data.text).pieces.find((p) => p.key === 'no-3').rows;
+  const first = rows.find((r) => r.ref === '1');
+  assert.equal(first.number, 'a1-20-libiamo');
+  assert.equal(first.en, 'Let us drink from the joyful cups');
   assert.equal((await stamp({}, { 'Content-Type': 'text/plain' })).status, 415);
   assert.equal((await stamp({ production: '../site' })).status, 400);
   assert.equal((await stamp({ ref: 'nope' })).status, 400);

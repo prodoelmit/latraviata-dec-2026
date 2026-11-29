@@ -77,8 +77,7 @@
   const momentLabel = document.getElementById('moment-label');
   const playButtons = [...document.querySelectorAll('button[data-moment]')];
   const momentLinks = [...document.querySelectorAll('a[data-moment]')];
-  const start = `${data.current}/start`;
-  let moment = start;
+  let moment = null; // none chosen: the page opens at its first stamped moment
 
   const saved = store.get('production');
   if (data.productions.some((p) => p.key === saved)) select.value = saved;
@@ -94,6 +93,10 @@
   };
 
   const watchUrl = (video, seconds) => `https://www.youtube.com/watch?v=${encodeURIComponent(video)}&t=${seconds}s`;
+
+  // The chosen moment, or else the first one of this page the production has a time for.
+  const targetOf = (p) =>
+    (moment in p.moments ? moment : data.order.find((m) => m in p.moments) ?? data.order[0]);
 
   const showButtons = () => {
     const p = production();
@@ -115,8 +118,7 @@
 
   const load = (autoplay) => {
     const p = production();
-    // A moment this production has no time for falls back to the number's start.
-    const target = moment in p.moments ? moment : start;
+    const target = targetOf(p);
     const video = videoOf(p, target);
     const [seconds = 0, label = ''] = p.moments[target] ?? [];
     setText(note, p.note);
@@ -147,7 +149,7 @@
   block.addEventListener('toggle', () => {
     if (!block.open) {
       player.replaceChildren();
-      moment = start;
+      moment = null;
     } else if (!player.firstChild) load(false);
   });
   select.addEventListener('change', () => {
