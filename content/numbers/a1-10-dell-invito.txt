@@ -8,10 +8,13 @@ scene.el: Πράξη πρώτη, σκηνές 1–2
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
+@before voices Coro 1 - Tenors, Coro 2 - Basses
+  el: Χορωδία 1 – Τενόροι, Χορωδία 2 – Μπάσοι
+@before ready all ready on stage, completely no movement until this part starts
+  el: Όλοι έτοιμοι στη σκηνή, απολύτως καμία κίνηση μέχρι να ξεκινήσει αυτό το μέρος
+@before curtain Curtain goes up, start to chat, laugh, ding-dong drinks etc
+  el: Η αυλαία ανοίγει, αρχίστε να κουβεντιάζετε, να γελάτε, να τσουγκρίζετε τα ποτήρια κ.λπ.
 % Coro I are already with Violetta; Coro II are the guests who arrive.
-~ (Altri vanno ad incontrare quelli che sopraggiungono, tra i quali sono il Barone e Flora al braccio del Marchese.)
-   en: (Others go to meet the new arrivals, among whom are the Baron and Flora on the Marquis's arm.)
-   el: (Άλλοι πηγαίνουν να υποδεχτούν όσους καταφθάνουν, ανάμεσά τους ο Βαρόνος και η Φλόρα στο μπράτσο του Μαρκησίου.)
 
 [CORO-1]
 1| Dell'invito trascorsa è già l'ora…
