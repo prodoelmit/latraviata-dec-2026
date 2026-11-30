@@ -5,7 +5,7 @@ act: 2
 scene: Atto secondo, scena 10
 scene.en: Act Two, Scene 10
 scene.el: Πράξη δεύτερη, σκηνή 10
-chorus: women=onstage men=waiting
+chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
 @before dancers 5 dancers get inside the circle, they do all the interaction
