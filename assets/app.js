@@ -17,12 +17,8 @@
 
   // Brings the controls, and the texts CSS cannot switch, in line with the settings.
   const show = () => {
-    const { lang, tr } = html.dataset;
-    for (const b of langButtons) {
-      const value = b.dataset.setLang;
-      b.setAttribute('aria-pressed', String(value === 'off' ? tr === 'off' : tr === 'on' && value === lang));
-      b.dataset.current = String(value === lang);
-    }
+    const { lang } = html.dataset;
+    for (const b of langButtons) b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
     if (directions) directions.checked = html.dataset.directions === 'hide';
     if (theme) theme.value = html.dataset.theme;
     for (const e of document.querySelectorAll('[data-text-en]')) e.textContent = e.getAttribute(`data-text-${lang}`);
@@ -47,11 +43,7 @@
     for (const [key, value] of Object.entries(settings)) store.set(key, value);
   };
   for (const button of langButtons) {
-    button.addEventListener('click', () => {
-      const value = button.dataset.setLang;
-      // "Off" hides the translation of sung lines only; everything else keeps its language.
-      choose(value === 'off' ? { tr: 'off' } : { lang: value, tr: 'on' });
-    });
+    button.addEventListener('click', () => choose({ lang: button.dataset.setLang }));
   }
   if (directions) {
     directions.parentElement.hidden = false;
@@ -64,7 +56,7 @@
   show();
   // A page restored by the back button must pick up a choice made elsewhere.
   window.addEventListener('pageshow', () => {
-    const allowed = { lang: LANGS, tr: ['on', 'off'], directions: ['show', 'hide'], theme: ['auto', 'light', 'dark'] };
+    const allowed = { lang: LANGS, directions: ['show', 'hide'], theme: ['auto', 'light', 'dark'] };
     for (const [key, values] of Object.entries(allowed)) {
       if (values.includes(store.get(key))) html.dataset[key] = store.get(key);
     }

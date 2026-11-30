@@ -41,7 +41,6 @@ button, select { font: inherit; color: inherit; }
 .langs { display: flex; flex: none; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .langs button { border: 0; background: transparent; padding: 7px 11px; min-width: 44px; cursor: pointer; }
 .langs button[aria-pressed="true"] { background: var(--accent); color: var(--card); font-weight: 700; }
-.langs button[data-current="true"][aria-pressed="false"] { text-decoration: underline; text-underline-offset: 4px; }
 .theme {
   position: relative; flex: none; display: flex; align-items: center; justify-content: center;
   width: 40px; height: 38px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.2rem;
@@ -55,11 +54,8 @@ html[data-theme="dark"] .theme::before { content: "☾\fe0e"; }
 .toggle { display: flex; align-items: center; gap: 8px; padding: 6px 2px; font-size: .88rem; cursor: pointer; }
 .toggle input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 
-/* text that is not sung: one version, in the chosen language */
-html[data-lang="en"] .l-el, html[data-lang="el"] .l-en { display: none; }
-/* translation of sung lines */
-.tr { display: none; }
-html[data-tr="on"][data-lang="en"] .tr.t-en, html[data-tr="on"][data-lang="el"] .tr.t-el { display: block; }
+/* one language at a time: translations of sung lines (.t-*) and text that is not sung (.l-*) */
+html[data-lang="en"] :is(.t-el, .l-el), html[data-lang="el"] :is(.t-en, .l-en) { display: none; }
 /* the libretto's own directions and headings */
 html[data-directions="hide"] .direction, html[data-directions="hide"] .scene { display: none; }
 
@@ -144,12 +140,10 @@ a.play { display: flex; align-items: center; justify-content: center; text-decor
 #player .placeholder { padding: 14px; border: 2px dashed var(--border); border-radius: 8px; text-align: center; }
 footer { margin-top: 24px; }
 
-/* Wide screens: each translation sits to the right of its own sung line. "Off" keeps one column. */
+/* Wide screens: each translation sits to the right of its own sung line. */
 @media (min-width: 900px) {
-  html[data-tr="on"] main.number { max-width: 64rem; }
-  html[data-tr="on"] .line .text {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: baseline;
-  }
+  main.number { max-width: 64rem; }
+  .line .text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
   /* Lines without a visible ▶ keep its space (button + gap), so the columns line up. */
-  html[data-tr="on"] .line:not(:has(.play:not([hidden]))) .text { margin-right: 48px; }
+  .line:not(:has(.play:not([hidden]))) .text { margin-right: 48px; }
 }

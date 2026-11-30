@@ -39,7 +39,6 @@ const UI = {
     'Αυτό το βίντεο δεν μπορεί να αναπαραχθεί εδώ. Ανοίξτε το στο YouTube.',
   ],
   translation: ['Translation', 'Μετάφραση'],
-  off: ['Off', 'Χωρίς'],
   theme: ['Theme', 'Θέμα'],
   themeAuto: ['Auto (system)', 'Αυτόματο (σύστημα)'],
   themeLight: ['Light', 'Φωτεινό'],
@@ -80,14 +79,14 @@ const plainHeader = (header, name) => pick(headerTr(header, name), header[name])
 function page({ title, root, body, data = null }) {
   const json = data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : '';
   return `<!doctype html>
-<html lang="it" data-lang="en" data-tr="on" data-directions="show" data-theme="auto">
+<html lang="it" data-lang="en" data-directions="show" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title${textData(title)}>${esc(title[0])}</title>
 <link rel="stylesheet" href="${root}style.css">
-<script>try{var d=document.documentElement.dataset,s=localStorage,l=s.getItem('lang');if(l==='en'||l==='el')d.lang=l;if(s.getItem('tr')==='off')d.tr='off';if(s.getItem('directions')==='hide')d.directions='hide';var t=s.getItem('theme');if(t==='light'||t==='dark')d.theme=t}catch(e){}</script>
+<script>try{var d=document.documentElement.dataset,s=localStorage,l=s.getItem('lang');if(l==='en'||l==='el')d.lang=l;if(s.getItem('directions')==='hide')d.directions='hide';var t=s.getItem('theme');if(t==='light'||t==='dark')d.theme=t}catch(e){}</script>
 <script defer src="${root}app.js"></script>
 </head>
 <body>
@@ -98,10 +97,9 @@ ${json}</body>
 }
 
 const langSwitch = `<div class="langs" role="group"${ariaLabel(UI.translation)}>${[
-  ['off', ui(UI.off)],
   ['en', '🇬🇧', 'English'],
   ['el', '🇬🇷', 'Ελληνικά'],
-].map(([v, label, name]) => `<button type="button" data-set-lang="${v}"${name ? ` aria-label="${name}" title="${name}"` : ''} aria-pressed="false">${label}</button>`).join('')}</div>`;
+].map(([v, label, name]) => `<button type="button" data-set-lang="${v}" aria-label="${name}" title="${name}" aria-pressed="false">${label}</button>`).join('')}</div>`;
 
 // A native menu behind an icon (see style.css), so the header stays narrow on phones.
 const themeSwitch = `<label class="theme" hidden><select id="theme"${ariaLabel(UI.theme)}>${[

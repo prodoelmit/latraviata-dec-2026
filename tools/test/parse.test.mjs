@@ -209,6 +209,19 @@ test('only sung lines carry both languages; other text has one version per langu
   assert.ok(html.includes('id="hide-directions"'));
 });
 
+test('the language switch offers only the languages; a saved "off" gives the last chosen one', () => {
+  const { n } = number(sample);
+  const html = renderSite({ site: { title: 'T' }, cast, pieces: onePiece(n), productions: [] }, root).get('n/no-1.html');
+  assert.deepEqual([...html.matchAll(/data-set-lang="(\w+)"/g)].map((m) => m[1]), ['en', 'el']);
+  const script = html.match(/<script>(.*?)<\/script>/)[1];
+  for (const [lang, applied] of [['el', 'el'], ['en', 'en'], [null, 'en']]) {
+    const dataset = { lang: 'en' };
+    const saved = { lang, tr: 'off' };
+    new Function('document', 'localStorage', script)({ documentElement: { dataset } }, { getItem: (key) => saved[key] ?? null });
+    assert.deepEqual(dataset, { lang: applied });
+  }
+});
+
 test('chorus states are accepted but never shown', () => {
   const { n, errors } = number(sample);
   assert.deepEqual(errors, []);

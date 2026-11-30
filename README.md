@@ -74,11 +74,11 @@ comment.
 ## What readers see
 
 - **Sung lines** show the Italian with the translation under it, or to its right on
-  wide screens. **Off** hides that translation only.
+  wide screens. The translation is always shown.
+- The 🇬🇧 / 🇬🇷 switch chooses its language (English at first; Windows shows the
+  flags as the letters GB / GR).
 - **Everything else** (titles, stage directions, scene headings, singer names,
-  comments, buttons) shows in one language: the last one chosen with
-  🇬🇧 / 🇬🇷 (English at first; Windows shows
-  the flags as the letters GB / GR). Where that language is missing, the original
+  comments, buttons) shows in that language too. Where it is missing, the original
   text shows.
 - **Hide stage directions** (on every piece page) hides the libretto's own `~` lines
   and the scene heading above the title. Your comments stay.

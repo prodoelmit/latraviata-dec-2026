@@ -279,13 +279,13 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
 
 ### Page behaviour (mobile first, designed at ~375 px)
 
-- Sticky top bar: back to index, piece label, switch **Off / 🇬🇧 / 🇬🇷** (named "English" / "Ελληνικά"), theme menu
+- Sticky top bar: back to index, piece label, switch **🇬🇧 / 🇬🇷** (named "English" / "Ελληνικά"), theme menu
   (the index has the title and both controls).
-- Only sung lines are bilingual: Italian always, the translation under it. From 900 px
-  wide the translation is a second column beside its line (piece pages widen to
-  64rem). **Off** hides that translation and keeps one column.
+- Only sung lines are bilingual: Italian and the translation under it, both always
+  shown. From 900 px wide the translation is a second column beside its line (piece
+  pages widen to 64rem).
 - All other text (titles, directions, scene and act headings, singer names,
-  comments, UI labels) shows one version: the last chosen language (default EN),
+  comments, UI labels) shows one version: the chosen language (default EN),
   falling back to the base text. The HTML holds both variants and CSS shows one;
   `app.js` swaps the texts that cannot hold markup (`<title>`, `<option>`,
   `aria-label`). UI texts are `[English, Greek]` pairs in `render.mjs`.
@@ -295,7 +295,7 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
   invisibly over an icon (◐ ☀ ☾) to fit narrow screens. `data-theme` on `<html>`
   picks the colour tokens in `style.css`; Auto follows `prefers-color-scheme`, also
   without JS (the menu is then hidden).
-- All choices are kept in `localStorage` (`lang`, `tr`, `directions`, `theme`) and
+- All choices are kept in `localStorage` (`lang`, `directions`, `theme`) and
   applied by an inline script in `<head>`, so nothing flashes on load.
 - Chorus lines are visually distinct from soloists; a women/men filter is not needed.
 - Point notes: boxed, between lines. Spans: a box at the first line, a coloured side
