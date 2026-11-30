@@ -77,7 +77,8 @@ comment.
   wide screens. **Off** hides that translation only.
 - **Everything else** (titles, stage directions, scene headings, singer names,
   comments, buttons) shows in one language: the last one chosen with
-  **EN** / **ΕΛ** (English at first). Where that language is missing, the original
+  🇬🇧 / 🇬🇷 (English at first; Windows shows
+  the flags as the letters GB / GR). Where that language is missing, the original
   text shows.
 - **Hide stage directions** (on every piece page) hides the libretto's own `~` lines
   and the scene heading above the title. Your comments stay.

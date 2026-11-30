@@ -279,7 +279,7 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
 
 ### Page behaviour (mobile first, designed at ~375 px)
 
-- Sticky top bar: back to index, piece label, switch **Off / EN / ΕΛ**, theme menu
+- Sticky top bar: back to index, piece label, switch **Off / 🇬🇧 / 🇬🇷** (named "English" / "Ελληνικά"), theme menu
   (the index has the title and both controls).
 - Only sung lines are bilingual: Italian always, the translation under it. From 900 px
   wide the translation is a second column beside its line (piece pages widen to

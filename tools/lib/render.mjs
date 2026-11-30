@@ -99,9 +99,9 @@ ${json}</body>
 
 const langSwitch = `<div class="langs" role="group"${ariaLabel(UI.translation)}>${[
   ['off', ui(UI.off)],
-  ['en', 'EN'],
-  ['el', 'ΕΛ'],
-].map(([v, label]) => `<button type="button" data-set-lang="${v}" aria-pressed="false">${label}</button>`).join('')}</div>`;
+  ['en', '🇬🇧', 'English'],
+  ['el', '🇬🇷', 'Ελληνικά'],
+].map(([v, label, name]) => `<button type="button" data-set-lang="${v}"${name ? ` aria-label="${name}" title="${name}"` : ''} aria-pressed="false">${label}</button>`).join('')}</div>`;
 
 // A native menu behind an icon (see style.css), so the header stays narrow on phones.
 const themeSwitch = `<label class="theme" hidden><select id="theme"${ariaLabel(UI.theme)}>${[
