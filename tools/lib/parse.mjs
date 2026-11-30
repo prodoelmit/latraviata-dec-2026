@@ -361,11 +361,14 @@ export function parseProduction(text, file, numbers, errors) {
   if (!PRODUCTION_KEY.test(key)) err(1, `bad production file name "${key}"`);
   const lines = splitLines(text);
   const header = {};
-  const start = readHeader(lines, ['label', 'label.en', 'label.el', 'youtube', 'embed', 'note', 'note.en', 'note.el', 'order'], header, err, (t) => t.startsWith('=='));
+  const start = readHeader(lines, ['label', 'label.en', 'label.el', 'youtube', 'hidden', 'embed', 'note', 'note.en', 'note.el', 'order'], header, err, (t) => t.startsWith('=='));
   for (const k of ['label', 'youtube']) if (!header[k]) err(1, `missing header key "${k}"`);
   const video = header.youtube ? parseVideo(header.youtube) : null;
   if (header.youtube && !video) err(1, `"youtube: ${header.youtube}" is not a video id, YouTube URL or TODO`);
-  if (header.embed !== undefined && !['yes', 'no'].includes(header.embed)) err(1, `"embed: ${header.embed}" must be yes or no`);
+  // "embed" no longer changes anything; it stays accepted so that old files keep building.
+  for (const k of ['hidden', 'embed']) {
+    if (header[k] !== undefined && !['yes', 'no'].includes(header[k])) err(1, `"${k}: ${header[k]}" must be yes or no`);
+  }
   if (header.order !== undefined && !/^-?\d+$/.test(header.order)) err(1, `"order: ${header.order}" is not a number`);
 
   const sections = new Map();
@@ -411,7 +414,7 @@ export function parseProduction(text, file, numbers, errors) {
     noteTr: { en: header['note.en'], el: header['note.el'] },
     order: header.order === undefined ? Infinity : Number(header.order),
     video,
-    embed: header.embed !== 'no',
+    hidden: header.hidden === 'yes',
     sections,
   };
 }

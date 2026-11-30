@@ -1,5 +1,6 @@
 label: La Trav — Cassandra Barboza
 youtube: pefIN5jMOsg
+hidden: yes
 note: “La Trav” · YouTube channel: Cassandra Barboza
 note.el: «La Trav» · Κανάλι YouTube: Cassandra Barboza
 order: 10

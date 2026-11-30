@@ -98,14 +98,17 @@ test('parses productions and rejects bad entries', () => {
   assert.deepEqual(errors.map((e) => e.line), [4, 6, 7, 9]);
 });
 
-test('a production can be link-only', () => {
+test('hidden is yes or no; embed is still accepted', () => {
   const parse = (header, errors = []) => parseProduction(`label: P\nyoutube: abcdefghijk\n${header}`, 'p.txt', new Map(), errors);
-  assert.equal(parse('').embed, true);
-  assert.equal(parse('embed: yes\n').embed, true);
-  assert.equal(parse('embed: no\n').embed, false);
+  assert.equal(parse('').hidden, false);
+  assert.equal(parse('hidden: no\n').hidden, false);
+  assert.equal(parse('hidden: yes\n').hidden, true);
   const errors = [];
-  parse('embed: maybe\n', errors);
-  assert.equal(errors.length, 1);
+  parse('embed: yes\n', errors);
+  parse('embed: no\n', errors);
+  assert.deepEqual(errors, []);
+  parse('hidden: maybe\nembed: maybe\n', errors);
+  assert.equal(errors.length, 2);
 });
 
 test('stamping changes only the entry line', () => {
@@ -170,26 +173,33 @@ test('a transition shows only where it is written, once', () => {
   assert.deepEqual(shown('n/no-1.html'), ['a1-10-a--in-a', 'a1-10-a--out-a']);
   assert.deepEqual(shown('n/no-2.html'),
     ['a1-20-b--in-b', 'a1-20-b--out-b', 'a1-30-c--in-c', 'a1-30-c--out-c']);
-  // The player data covers the page's own numbers only.
+  // A page shows nothing of its neighbours.
   assert.ok(!files.get('n/no-2.html').includes('a1-10-a'));
 });
 
-test('a page offers only the productions with a time on it', () => {
-  const text = 'title: T\nact: 1\nchorus: onstage\n\n[A]\n1| x\n2| y\n';
+test('moments link to YouTube for the visible productions that have a time', () => {
+  const text = 'title: T\nact: 1\nchorus: onstage\n\n@before c-in In.\n[A]\n1| x\n2| y\n';
   const { n } = number(text);
   const numbers = new Map([[n.key, n]]);
   const errors = [];
-  const pieces = parsePieces('== 1 One\na1-10-prova ..1\n== 2 Two\na1-10-prova 2..\n', 'pieces.txt', numbers, errors);
-  const production = (key, entries) => parseProduction(
-    `label: ${key}\nyoutube: abcdefghijk\n\n== a1-10-prova\n${entries}`, `${key}.txt`, numbers, errors);
-  const productions = [production('first', 'start 0:01\n'), production('second', '2 0:02\n'), production('never', '')];
+  const production = (key, header, body) => parseProduction(
+    `label: ${key} "q"\nyoutube: abcdefghijk\n${header}\n== a1-10-prova\n${body}`, `${key}.txt`, numbers, errors);
+  const productions = [
+    production('first', 'embed: no\n', 'start 0:01\nc-in 0:02\n1 0:03 toast\n'),
+    production('second', '', 'youtube: ABCDEFGHIJK\n1 0:04\n'),
+    production('secret', 'hidden: yes\n', '1 0:05\n2 0:06\n'),
+    production('todo', '', 'youtube: TODO\n2 0:07\n'),
+  ];
   assert.deepEqual(errors, []);
-  const files = renderSite({ site: { title: 'T' }, cast, pieces, productions }, root);
-  const offered = (page) => [...(files.get(page).match(/<select id="production">.*?<\/select>/s)?.[0] ?? '')
-    .matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(offered('n/no-1.html'), ['first']);
-  assert.deepEqual(offered('n/no-2.html'), ['second']);
-  assert.ok([...files.values()].every((html) => !html.includes('never')));
+  const files = renderSite({ site: { title: 'T' }, cast, pieces: onePiece(n), productions }, root);
+  const html = files.get('n/no-1.html');
+  const links = [...html.matchAll(/<a class="play" href="([^"]+)"/g)].map((m) => m[1].replaceAll('&amp;', '&'));
+  const url = (id, t) => `https://www.youtube.com/watch?v=${id}&t=${t}s`;
+  // Page order: transition, number start, lines. Line 2 has no visible link.
+  assert.deepEqual(links, [url('abcdefghijk', 2), url('abcdefghijk', 1), url('abcdefghijk', 3), url('ABCDEFGHIJK', 4)]);
+  assert.ok(html.includes('title="first &quot;q&quot; — toast"'));
+  assert.ok([...files.values()].every((file) => !file.includes('secret')));
+  assert.doesNotMatch(html, /<iframe|<details|<select id="production"|id="data"|▶/);
 });
 
 test('only sung lines carry both languages; other text has one version per language', () => {

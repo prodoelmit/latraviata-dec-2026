@@ -74,9 +74,9 @@ html[data-directions="hide"] .direction, html[data-directions="hide"] .scene { d
 .pager small { display: block; color: var(--muted); }
 .pager .next { text-align: right; }
 
-.title { position: relative; margin: 16px 0 4px; }
-.title h2 { margin: .2em 0; padding-right: 48px; }
-.title .play { position: absolute; right: 0; top: 1.4rem; }
+.title { margin: 16px 0 4px; }
+.title h2 { flex: 1; min-width: 0; margin: .2em 0; }
+.heading { display: flex; align-items: center; gap: 8px; }
 .lead-in {
   display: inline-block; margin: 0 0 6px; padding: 1px 8px; border: 1px dashed var(--muted); border-radius: 6px;
   font-size: .78rem; font-weight: 700; color: var(--muted);
@@ -108,9 +108,10 @@ html[data-directions="hide"] .direction, html[data-directions="hide"] .scene { d
 .direction { padding: 6px 8px 6px 40px; font-style: italic; font-size: .9rem; color: var(--muted); }
 :target { outline: 3px solid var(--note-border); }
 
+.plays { display: flex; flex: none; gap: 4px; }
 .play {
-  flex: none; width: 40px; height: 36px; border: 1px solid var(--border); border-radius: 8px;
-  background: var(--card); color: var(--accent); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 36px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--card); text-decoration: none;
 }
 
 .comment {
@@ -127,23 +128,12 @@ html[data-directions="hide"] .direction, html[data-directions="hide"] .scene { d
 .transitions { display: grid; gap: 8px; margin: 12px 0; }
 .span-end { padding: 2px 8px 8px 40px; font-size: .72rem; font-weight: 700; color: var(--rail); }
 
-.video { margin: 12px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
-.video summary { padding: 11px 12px; cursor: pointer; font-weight: 600; }
-.video[open] { position: sticky; top: var(--bar); z-index: 10; box-shadow: 0 4px 14px rgb(0 0 0 / .25); }
-.video[open] summary { padding: 6px 12px; }
-.video-body { padding: 0 10px 8px; }
-.video-body label { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
-.video-body select { flex: 1; min-width: 0; padding: 4px; background: var(--bg); }
-.video-body p { margin: 4px 0; }
-a.play { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-#player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 42vh; border: 0; }
-#player .placeholder { padding: 14px; border: 2px dashed var(--border); border-radius: 8px; text-align: center; }
 footer { margin-top: 24px; }
 
 /* Wide screens: each translation sits to the right of its own sung line. */
 @media (min-width: 900px) {
   main.number { max-width: 64rem; }
   .line .text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
-  /* Lines without a visible ▶ keep its space (button + gap), so the columns line up. */
-  .line:not(:has(.play:not([hidden]))) .text { margin-right: 48px; }
+  /* Lines without a ↗ link keep its space (link + gap), so the columns line up. */
+  .line:not(:has(.plays)) .text { margin-right: 48px; }
 }

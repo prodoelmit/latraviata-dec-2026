@@ -238,11 +238,12 @@ start    0:00
 ```
 
 - `label` and `youtube` are required. `youtube` is the 11-character video id;
-  a full YouTube URL is also accepted. `TODO` = placeholder: listed, marked as such,
-  no player and no links.
-- `embed: no` (default `yes`) marks a video that YouTube will not play on other sites:
-  no player and no ▶ for that production, only links to YouTube.
-- `label.en`, `label.el`, `note.en`, `note.el` are optional translations.
+  a full YouTube URL is also accepted. `TODO` = placeholder: no links.
+- `hidden: yes` (default `no`) leaves the production off the public site. Its
+  timecodes are still validated, and `/stamp` and the Chrome extension list it.
+- `embed: yes|no` is accepted and validated for older files, but has no effect.
+- `label.en`, `label.el`, `note.en`, `note.el` are optional translations. Notes are
+  not shown on the site.
 - `== <number key>` opens a section. A `youtube:` line directly below it overrides
   the video for that section.
 - Entry: `<ref> <time> [label]`. `ref` is `start`, a line id, or a comment id of that
@@ -275,7 +276,7 @@ dist/style.css  dist/app.js  dist/.nojekyll
 ```
 
 All URLs are relative (Pages serves a project under `/<repo>/`). All content is in
-the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
+the HTML; JS only adds toggles. All content text is HTML-escaped.
 
 ### Page behaviour (mobile first, designed at ~375 px)
 
@@ -304,16 +305,11 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
   below it. Where two files meet inside a page, the first one's `@after` and the
   second one's `@before` share one block. A page shows nothing from its neighbours.
 - Bottom (and top) previous / next piece navigation.
-- Videos: one collapsed `<details>` block per page with a production selector. The
-  `youtube-nocookie.com/embed/ID?start=S` iframe is created only when opened, with
-  `referrerpolicy="strict-origin-when-cross-origin"`. A line or comment with a
-  timecode gets a small ▶ button: it opens the block, loads the selected production
-  at that second and keeps the player visible while scrolling (sticky). Next to the
-  player: "Open on YouTube" → `https://www.youtube.com/watch?v=ID&t=Ss`.
-  ▶ buttons follow the selected production; hidden when it has no time there.
-  With `embed: no` each ▶ is replaced by a ↗ link to
-  `https://www.youtube.com/watch?v=ID&t=Ss`, and the block holds a short message and
-  "Open on YouTube" instead of the iframe.
+- Video: no player or panel. A line, comment or number start has one ↗ link for each
+  visible production with a time for it (sorted as in §5), opening
+  `https://www.youtube.com/watch?v=ID&t=Ss` in a new tab. The production name (and the
+  entry's label) is the link's tooltip; the name is also in its `aria-label`. The links
+  are plain HTML and work without JS.
 
 ### Deploy
 

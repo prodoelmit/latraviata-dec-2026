@@ -123,19 +123,29 @@ order: 40
 ```
 
 `youtube:` takes a link or the 11-character video id. `TODO` means "not chosen yet".
-Optional `label.el:` and `note.el:` give Greek versions. Three productions are already
+Optional `label.el:` and `note.el:` give Greek versions. Four productions are already
 there.
 
-Some uploads refuse to play inside other sites ("This video is unavailable"). Add
-`embed: no` to such a production: instead of the player and the ▶ buttons, readers get
-↗ links that open YouTube at the stamped time. The default is `embed: yes`. The
-stamping page cannot play these videos either, so use the Chrome extension (below) or
-type the times by hand.
+### What readers see
+
+A line, comment or number start with a timecode gets a ↗ link that opens YouTube at
+that moment. The site has no video player of its own. With several visible productions
+a moment gets one ↗ per production that has a time for it, in `order`.
+
+`hidden: yes` keeps a production and its timecodes off the public site; the stamping
+page and the Chrome extension still list it. Delete the line (or write `hidden: no`)
+to publish it. At present only `la-traviata-a-paris` is visible.
+
+`note:` is not shown on the site. `embed: yes|no` is still accepted but changes
+nothing.
+
+Some uploads refuse to play inside other pages ("This video is unavailable"), so the
+stamping page cannot play them: use the Chrome extension (below) or type the times by
+hand.
 
 ## Add timecodes
 
-The site shows a production on a piece page only once that page has at least one of its
-timecodes; the stamping page and the Chrome extension always list every production.
+The stamping page and the Chrome extension list every production, hidden ones too.
 
 **With the helper:** open the stamping page, pick production and piece, play the
 video, and press "set" next to a row. Keys: Space play/pause, ← → 5 seconds,

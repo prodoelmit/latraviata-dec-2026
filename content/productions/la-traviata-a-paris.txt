@@ -1,8 +1,13 @@
 label: La Traviata a Paris — Yuriy Dynnikov
 youtube: GB1or0M9IXU
+embed: no
 note: “La Traviata a Paris with English subtitles” · YouTube channel: Yuriy Dynnikov
 note.el: «La Traviata a Paris with English subtitles» · Κανάλι YouTube: Yuriy Dynnikov
 order: 40
 
 % No timecodes yet. Stamp them with `node tools/edit.mjs`, or type them below
 % a "== <number file name without .txt>" line, one "<ref> <time> [label]" per line.
+
+== a1-10-dell-invito
+start    3:58
+1        4:41

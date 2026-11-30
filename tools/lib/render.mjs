@@ -23,21 +23,7 @@ const UI = {
   spanEnd: ['▲ end of “Meanwhile”, lines', '▲ τέλος του «Στο μεταξύ», στίχοι'],
   chorus: ['chorus', 'χορωδία'],
   leadIn: ['Lead-in to', 'Εισαγωγή στο'],
-  videos: ['Videos — compare productions', 'Βίντεο — σύγκριση παραστάσεων'],
-  production: ['Production', 'Παράσταση'],
-  placeholderMark: [' (placeholder)', ' (προσωρινή)'],
-  placeholderVideo: [
-    'Placeholder production — no video has been added yet.',
-    'Προσωρινή παράσταση — δεν έχει προστεθεί ακόμη βίντεο.',
-  ],
-  openYouTube: ['Open on YouTube ↗', 'Άνοιγμα στο YouTube ↗'],
-  needsJs: ['Videos need JavaScript.', 'Τα βίντεο χρειάζονται JavaScript.'],
-  play: ['Play this moment in the video', 'Αναπαραγωγή αυτής της στιγμής στο βίντεο'],
   openMoment: ['Open this moment on YouTube', 'Άνοιγμα αυτής της στιγμής στο YouTube'],
-  linkOnly: [
-    'This video cannot be played here. Open it on YouTube.',
-    'Αυτό το βίντεο δεν μπορεί να αναπαραχθεί εδώ. Ανοίξτε το στο YouTube.',
-  ],
   translation: ['Translation', 'Μετάφραση'],
   theme: ['Theme', 'Θέμα'],
   themeAuto: ['Auto (system)', 'Αυτόματο (σύστημα)'],
@@ -76,14 +62,12 @@ const headerTr = (header, name) => ({ en: header[`${name}.en`], el: header[`${na
 const headerText = (header, name) => localised(headerTr(header, name), header[name], 'it');
 const plainHeader = (header, name) => pick(headerTr(header, name), header[name]);
 
-function page({ title, root, body, data = null }) {
-  const json = data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : '';
+function page({ title, root, body }) {
   return `<!doctype html>
 <html lang="it" data-lang="en" data-directions="show" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <title${textData(title)}>${esc(title[0])}</title>
 <link rel="stylesheet" href="${root}style.css">
 <script>try{var d=document.documentElement.dataset,s=localStorage,l=s.getItem('lang');if(l==='en'||l==='el')d.lang=l;if(s.getItem('directions')==='hide')d.directions='hide';var t=s.getItem('theme');if(t==='light'||t==='dark')d.theme=t}catch(e){}</script>
@@ -91,7 +75,7 @@ function page({ title, root, body, data = null }) {
 </head>
 <body>
 ${body}
-${json}</body>
+</body>
 </html>
 `;
 }
@@ -110,18 +94,26 @@ const themeSwitch = `<label class="theme" hidden><select id="theme"${ariaLabel(U
 
 const directionsToggle = `<label class="toggle" hidden><input type="checkbox" id="hide-directions"> ${ui(UI.hideDirections)}</label>`;
 
-// Both stay hidden until app.js knows what the selected production offers for this moment:
-// a button for the embedded player, or a link for a video that can only be watched on YouTube.
-const playButton = (numberKey, ref) => {
-  const moment = `data-moment="${esc(`${numberKey}/${ref}`)}"`;
-  return `<button type="button" class="play" ${moment}${ariaLabel(UI.play)} hidden>▶</button>`
-    + `<a class="play" ${moment}${ariaLabel(UI.openMoment)} target="_blank" rel="noopener" hidden>↗</a>`;
-};
+// Links that open YouTube at this moment, one for each production that has a time for it.
+function momentLinks(productions, numberKey, ref) {
+  const links = productions.flatMap((p) => {
+    const section = p.sections.get(numberKey);
+    const entry = section?.entries.get(ref);
+    const video = section?.video ?? p.video;
+    if (!entry || video === 'TODO') return [];
+    const [en, el] = pick(p.labelTr, p.label);
+    const label = UI.openMoment.map((text, i) => `${text}: ${[en, el][i]}`);
+    const url = `https://www.youtube.com/watch?v=${encodeURIComponent(video)}&t=${entry.seconds}s`;
+    const title = [p.label, entry.label].filter(Boolean).join(' — ');
+    return [`<a class="play" href="${esc(url)}" title="${esc(title)}"${ariaLabel(label)} target="_blank" rel="noopener">↗</a>`];
+  });
+  return links.length ? `<span class="plays">${links.join('')}</span>` : '';
+}
 
-function comment(item, numberKey, extraClass = '') {
+function comment(item, numberKey, productions, extraClass = '') {
   const range = item.kind === 'span' ? ` · ${ui(UI.lines)} ${esc(item.from)}–${esc(item.to)}` : '';
   return `<aside class="comment k-${item.kind}${extraClass}" id="${esc(`${numberKey}--${item.id}`)}">
-<div class="c-head"><span>${ui(KIND_LABEL[item.kind])}${range}</span>${playButton(numberKey, item.id)}</div>
+<div class="c-head"><span>${ui(KIND_LABEL[item.kind])}${range}</span>${momentLinks(productions, numberKey, item.id)}</div>
 <div class="c-main">${localised(item.tr, item.text)}</div>
 </aside>`;
 }
@@ -144,7 +136,7 @@ function layoutSpans(number) {
 
 const lineAnchor = (numberKey, id) => `${numberKey}--l.${id}`; // no comment id has a dot
 
-function partBody(part, cast) {
+function partBody(part, cast, productions) {
   const { items, number } = part;
   const { spans, lanes } = layoutSpans(part);
   // A span box goes above the speaker tag and directions that lead into its first line.
@@ -161,7 +153,7 @@ function partBody(part, cast) {
   items.forEach((item, index) => {
     for (const span of spans.filter((s) => s.boxAt === index)) {
       const active = spans.filter((s) => (s.boxAt < index && s.end >= index) || (s.boxAt === index && s.lane <= span.lane));
-      out.push(row(comment(span.item, number.key, ` c${span.lane % RAIL_COLOURS}`), active));
+      out.push(row(comment(span.item, number.key, productions, ` c${span.lane % RAIL_COLOURS}`), active));
     }
     const active = spans.filter((s) => s.boxAt <= index && s.end >= index);
     if (item.type === 'tag') {
@@ -172,12 +164,12 @@ function partBody(part, cast) {
     } else if (item.type === 'line') {
       const chorus = item.keys.some((k) => cast.get(k)?.type === 'chorus');
       out.push(row(`<div class="line${chorus ? ' chorus' : ''}" id="${esc(lineAnchor(number.key, item.id))}">
-<span class="n">${esc(item.id)}</span><div class="text"><div class="it">${esc(item.text)}</div>${translations(item.tr)}</div>${playButton(number.key, item.id)}
+<span class="n">${esc(item.id)}</span><div class="text"><div class="it">${esc(item.text)}</div>${translations(item.tr)}</div>${momentLinks(productions, number.key, item.id)}
 </div>`, active));
     } else if (item.type === 'direction') {
       out.push(row(`<div class="direction">${localised(item.tr, item.text, 'it')}</div>`, active));
     } else if (item.kind === 'note') {
-      out.push(row(comment(item, number.key), active));
+      out.push(row(comment(item, number.key, productions), active));
     }
     for (const span of spans.filter((s) => s.end === index)) {
       out.push(row(
@@ -190,9 +182,9 @@ function partBody(part, cast) {
 }
 
 // pairs: [part, kind]. A number split between pieces has each transition on one side only.
-const transitions = (pairs) => {
+const transitions = (pairs, productions) => {
   const html = pairs.flatMap(([part, kind]) =>
-    part.items.filter((i) => i.kind === kind).map((i) => comment(i, part.number.key)));
+    part.items.filter((i) => i.kind === kind).map((i) => comment(i, part.number.key, productions)));
   return html.length ? `<section class="transitions">${html.join('\n')}</section>` : '';
 };
 
@@ -206,57 +198,6 @@ function navigation(prev, next) {
   return `<nav class="pager">${link(prev, 'prev', UI.previous)}${link(next, 'next', UI.next)}</nav>`;
 }
 
-// The moments of a page in the order they are shown; the player opens at the first
-// one the selected production has a time for.
-const momentsOf = (parts) => parts.flatMap((part) => [
-  ...(part.first ? ['start'] : []),
-  ...part.items.flatMap((i) => (i.type === 'line' || i.type === 'comment' ? [i.id] : [])),
-].map((ref) => `${part.number.key}/${ref}`));
-
-// A page offers only the productions with a time for at least one of its moments.
-const stampedOn = (parts, productions) => {
-  const moments = momentsOf(parts).map((m) => m.split('/'));
-  return productions.filter((p) => moments.some(([number, ref]) => p.sections.get(number)?.entries.has(ref)));
-};
-
-// Times for every moment shown on a page.
-function pageData(parts, productions) {
-  return {
-    order: momentsOf(parts),
-    productions: productions.map((p) => {
-      const videos = {};
-      const moments = {};
-      for (const { number: n } of parts) {
-        const section = p.sections.get(n.key);
-        videos[n.key] = section?.video ?? p.video;
-        for (const [ref, e] of section?.entries ?? []) moments[`${n.key}/${ref}`] = [e.seconds, e.label];
-      }
-      return { key: p.key, label: pick(p.labelTr, p.label), note: pick(p.noteTr, p.note), embed: p.embed, videos, moments };
-    }),
-    placeholder: UI.placeholderVideo,
-    linkOnly: UI.linkOnly,
-  };
-}
-
-const videoBlock = (productions) =>
-  productions.length === 0
-    ? ''
-    : `<details id="video" class="video">
-<summary>${ui(UI.videos)}</summary>
-<div class="video-body">
-<label>${ui(UI.production)} <select id="production">${productions
-        .map((p) => {
-          const label = pick(p.labelTr, p.label).map((l, i) => (p.video === 'TODO' ? l + UI.placeholderMark[i] : l));
-          return `<option value="${esc(p.key)}"${textData(label)}>${esc(label[0])}</option>`;
-        })
-        .join('')}</select></label>
-<p id="video-note" class="muted"></p>
-<div id="player"></div>
-<p class="video-links"><a id="open-youtube" target="_blank" rel="noopener" hidden>${ui(UI.openYouTube)}</a> <span id="moment-label" class="muted"></span></p>
-</div>
-</details>
-<noscript><p class="muted">${ui(UI.needsJs)}</p></noscript>`;
-
 // There is no Italian summary, so each language falls back to the other.
 function summary(header) {
   const tr = headerTr(header, 'summary');
@@ -264,12 +205,12 @@ function summary(header) {
   return base ? `<p class="summary">${localised(tr, base, tr.en ? 'en' : 'el')}</p>` : '';
 }
 
-function partSection(part, piece, cast) {
+function partSection(part, piece, cast, productions) {
   const { number } = part;
   const { header } = number;
   // A part that begins inside a number has no title or start time of its own.
   const heading = part.first
-    ? `<h2>${headerText(header, 'title')}</h2>${playButton(number.key, 'start')}\n${summary(header)}`
+    ? `<div class="heading"><h2>${headerText(header, 'title')}</h2>${momentLinks(productions, number.key, 'start')}</div>\n${summary(header)}`
     : '';
   return `<section class="part">
 <div class="title">
@@ -277,7 +218,7 @@ ${part.leadIn ? `<p class="lead-in">${ui(UI.leadIn)} No.${piece.no}</p>` : ''}
 <p class="muted scene">${header.scene ? headerText(header, 'scene') : ui(ACTS[header.act])}</p>
 ${heading}
 </div>
-${partBody(part, cast)}
+${partBody(part, cast, productions)}
 </section>`;
 }
 
@@ -287,21 +228,20 @@ function piecePage(content, index) {
   const prev = pieces[index - 1];
   const next = pieces[index + 1];
   const { parts } = piece;
-  const productions = stampedOn(parts, content.productions);
+  const productions = content.productions.filter((p) => !p.hidden);
   const sections = parts.map((part, i) => [
-    i ? transitions([[parts[i - 1], 'after'], [part, 'before']]) : '',
-    partSection(part, piece, cast),
+    i ? transitions([[parts[i - 1], 'after'], [part, 'before']], productions) : '',
+    partSection(part, piece, cast, productions),
   ].join('\n'));
   const sources = [...new Set(parts.map((p) => p.number.header.source).filter(Boolean))];
   const body = `<header class="bar"><a href="../index.html" class="home"${ariaLabel(UI.contents)}>☰</a><span class="bar-title">${pieceName(piece)}</span>${langSwitch}${themeSwitch}</header>
 <main class="number">
 ${navigation(prev, next)}
 ${directionsToggle}
-${videoBlock(productions)}
 <h1>${pieceName(piece)}</h1>
-${transitions([[parts[0], 'before']])}
+${transitions([[parts[0], 'before']], productions)}
 ${sections.join('\n')}
-${transitions([[parts.at(-1), 'after']])}
+${transitions([[parts.at(-1), 'after']], productions)}
 ${navigation(prev, next)}
 ${sources.map((source) => `<footer class="muted">${ui(UI.source)} ${esc(source)}</footer>`).join('\n')}
 </main>`;
@@ -309,7 +249,6 @@ ${sources.map((source) => `<footer class="muted">${ui(UI.source)} ${esc(source)}
     title: plainHeader(site, 'title').map((t) => `${piece.label} — ${t}`),
     root: '../',
     body,
-    data: productions.length ? pageData(parts, productions) : null,
   });
 }
 
