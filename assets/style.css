@@ -4,12 +4,19 @@
   --bar: 52px;
   color-scheme: light dark;
 }
+/* The dark tokens appear twice: system setting ("Auto") and chosen theme. Keep them equal. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #171412; --fg: #ece5dc; --muted: #a79d93; --card: #221d1a; --border: #3b332d;
     --accent: #f08a96; --chorus-bg: #33271c; --note-bg: #3a3217; --note-border: #a58a2a;
   }
 }
+:root[data-theme="dark"] {
+  --bg: #171412; --fg: #ece5dc; --muted: #a79d93; --card: #221d1a; --border: #3b332d;
+  --accent: #f08a96; --chorus-bg: #33271c; --note-bg: #3a3217; --note-border: #a58a2a;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--bar) + 8px); -webkit-text-size-adjust: 100%; }
 body {
@@ -35,6 +42,16 @@ button, select { font: inherit; color: inherit; }
 .langs button { border: 0; background: transparent; padding: 7px 11px; min-width: 44px; cursor: pointer; }
 .langs button[aria-pressed="true"] { background: var(--accent); color: var(--card); font-weight: 700; }
 .langs button[data-current="true"][aria-pressed="false"] { text-decoration: underline; text-underline-offset: 4px; }
+.theme {
+  position: relative; flex: none; display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 38px; border: 1px solid var(--border); border-radius: 8px; font-size: 1.2rem;
+}
+.theme::before { content: "◐"; }
+html[data-theme="light"] .theme::before { content: "☀\fe0e"; }
+html[data-theme="dark"] .theme::before { content: "☾\fe0e"; }
+.theme select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
+.theme:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.theme select option { background: var(--card); color: var(--fg); }
 .toggle { display: flex; align-items: center; gap: 8px; padding: 6px 2px; font-size: .88rem; cursor: pointer; }
 .toggle input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 
@@ -52,19 +69,6 @@ html[data-directions="hide"] .direction, html[data-directions="hide"] .scene { d
   border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
 }
 .num-title { display: block; font-weight: 600; }
-.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; }
-.arrow { color: var(--muted); }
-
-.state {
-  display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700;
-  border: 2px solid transparent;
-}
-.s-onstage { background: #1f6f43; color: #fff; }
-.s-waiting { background: #ffb000; color: #231800; border-color: #231800; border-style: dashed; }
-.s-offstage { background: #2d5a9e; color: #fff; }
-.s-absent { background: transparent; color: var(--muted); border-color: var(--border); }
-.state-change { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 10px 0; }
-.state-change .state { display: block; text-align: center; border-radius: 8px; padding: 7px 10px; font-size: .9rem; }
 
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
 .pager a {

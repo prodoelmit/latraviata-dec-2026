@@ -141,7 +141,8 @@ and other people's actions.
 ### Chorus state (on stage / waiting)
 
 `chorus:` in the header, then `@chorus <state>` wherever it changes (it applies to
-what follows).
+what follows). Parsed and validated, but **not shown** anywhere on the site, the
+stamping page or the extension: badges confused singers.
 
 | state | meaning |
 |---|---|
@@ -268,7 +269,7 @@ are listed, not just the first.
 ### Output
 
 ```
-dist/index.html              acts -> pieces, each with its chorus state badges
+dist/index.html              acts -> pieces
 dist/n/no-<n>.html           one page per piece, one section per number file part
 dist/style.css  dist/app.js  dist/.nojekyll
 ```
@@ -278,21 +279,25 @@ the HTML; JS only adds toggles and the player. All content text is HTML-escaped.
 
 ### Page behaviour (mobile first, designed at ~375 px)
 
-- Sticky top bar: back to index, piece label, switch **Off / EN / ΕΛ**.
+- Sticky top bar: back to index, piece label, switch **Off / EN / ΕΛ**, theme menu
+  (the index has the title and both controls).
 - Only sung lines are bilingual: Italian always, the translation under it. From 900 px
   wide the translation is a second column beside its line (piece pages widen to
   64rem). **Off** hides that translation and keeps one column.
-- All other text (titles, directions, scene and act headings, singer names, badges,
+- All other text (titles, directions, scene and act headings, singer names,
   comments, UI labels) shows one version: the last chosen language (default EN),
   falling back to the base text. The HTML holds both variants and CSS shows one;
   `app.js` swaps the texts that cannot hold markup (`<title>`, `<option>`,
   `aria-label`). UI texts are `[English, Greek]` pairs in `render.mjs`.
 - **Hide stage directions** (checkbox on piece pages) hides `~` lines and the scene
-  heading. Comments and chorus badges stay.
-- All three choices are kept in `localStorage` (`lang`, `tr`, `directions`).
+  heading. Comments stay.
+- Theme: **Auto (system)** (default) / **Light** / **Dark**, a native `<select>` laid
+  invisibly over an icon (◐ ☀ ☾) to fit narrow screens. `data-theme` on `<html>`
+  picks the colour tokens in `style.css`; Auto follows `prefers-color-scheme`, also
+  without JS (the menu is then hidden).
+- All choices are kept in `localStorage` (`lang`, `tr`, `directions`, `theme`) and
+  applied by an inline script in `<head>`, so nothing flashes on load.
 - Chorus lines are visually distinct from soloists; a women/men filter is not needed.
-- Chorus state changes show as full-width badges; `waiting` is clearly different
-  from `onstage`.
 - Point notes: boxed, between lines. Spans: a box at the first line, a coloured side
   rail down to the last line, a small end marker; overlapping spans get parallel rails.
 - Transitions: each shows once, with its own number: `@before` above it, `@after`

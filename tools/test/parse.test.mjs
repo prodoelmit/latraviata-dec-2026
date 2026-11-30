@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCast, parseNumber, parsePieces, parseProduction, parseTime, parseVideo, formatTime, loadContent, formatProblem } from '../lib/parse.mjs';
@@ -184,7 +185,8 @@ test('a page offers only the productions with a time on it', () => {
   const productions = [production('first', 'start 0:01\n'), production('second', '2 0:02\n'), production('never', '')];
   assert.deepEqual(errors, []);
   const files = renderSite({ site: { title: 'T' }, cast, pieces, productions }, root);
-  const offered = (page) => [...files.get(page).matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  const offered = (page) => [...(files.get(page).match(/<select id="production">.*?<\/select>/s)?.[0] ?? '')
+    .matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(offered('n/no-1.html'), ['first']);
   assert.deepEqual(offered('n/no-2.html'), ['second']);
   assert.ok([...files.values()].every((html) => !html.includes('never')));
@@ -205,6 +207,41 @@ test('only sung lines carry both languages; other text has one version per langu
   assert.ok(html.includes('<div class="c-main"><span lang="">Sway.</span></div>'));
   assert.ok(html.includes('<span class="l-en" lang="it">Anna</span><span class="l-el" lang="el">Άννα</span>'));
   assert.ok(html.includes('id="hide-directions"'));
+});
+
+test('chorus states are accepted but never shown', () => {
+  const { n, errors } = number(sample);
+  assert.deepEqual(errors, []);
+  const files = renderSite({ site: { title: 'T' }, cast, pieces: onePiece(n), productions: [] }, root);
+  for (const [name, text] of files) {
+    assert.doesNotMatch(text, /state-change|class="state |class="badges"|s-onstage|On stage|Not involved/, name);
+  }
+});
+
+test('every page has the theme menu and applies the saved theme before painting', () => {
+  const { n } = number(sample);
+  const files = renderSite({ site: { title: 'T' }, cast, pieces: onePiece(n), productions: [] }, root);
+  for (const name of ['index.html', 'n/no-1.html']) {
+    const html = files.get(name);
+    assert.ok(html.includes('data-theme="auto"'), name);
+    assert.deepEqual([...html.matchAll(/<option value="(auto|light|dark)"/g)].map((m) => m[1]), ['auto', 'light', 'dark']);
+    const script = html.match(/<script>(.*?)<\/script>/)[1];
+    assert.ok(html.indexOf(script) < html.indexOf('<body>'));
+    for (const [saved, applied] of [['dark', 'dark'], ['light', 'light'], ['auto', 'auto'], ['junk', 'auto'], [null, 'auto']]) {
+      const dataset = { theme: 'auto' };
+      new Function('document', 'localStorage', script)(
+        { documentElement: { dataset } }, { getItem: (key) => (key === 'theme' ? saved : null) });
+      assert.equal(dataset.theme, applied, String(saved));
+    }
+  }
+});
+
+test('the chosen dark theme uses the same colours as the system one', () => {
+  const css = fs.readFileSync(path.join(root, 'assets/style.css'), 'utf8');
+  const tokens = (selector) => css.split(`${selector} {`)[1].split('}')[0].match(/--[\w-]+: [^;]+/g);
+  const system = tokens(':root:not([data-theme="light"])');
+  assert.ok(system.length > 0);
+  assert.deepEqual(tokens(':root[data-theme="dark"]'), system);
 });
 
 test('cast translations must follow an entry', () => {

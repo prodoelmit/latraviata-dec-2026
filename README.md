@@ -65,22 +65,26 @@ lines directly below; readers see only the version in their language:
    el: Οι άντρες αρπάζουν τον Αλφρέντο.
 ```
 
-When the chorus enters or leaves, mark it on its own line:
+When the chorus enters or leaves, you can note it on its own line:
 `@chorus onstage`, `@chorus waiting`, `@chorus offstage`, `@chorus absent`, or
-`@chorus women=onstage men=waiting`.
+`@chorus women=onstage men=waiting`. These notes (and the `chorus:` header line) are
+for editors only: the site does not show them. To tell singers something, write a
+comment.
 
 ## What readers see
 
 - **Sung lines** show the Italian with the translation under it, or to its right on
   wide screens. **Off** hides that translation only.
-- **Everything else** (titles, stage directions, scene headings, singer names, chorus
-  badges, comments, buttons) shows in one language: the last one chosen with
+- **Everything else** (titles, stage directions, scene headings, singer names,
+  comments, buttons) shows in one language: the last one chosen with
   **EN** / **ΕΛ** (English at first). Where that language is missing, the original
   text shows.
 - **Hide stage directions** (on every piece page) hides the libretto's own `~` lines
-  and the scene heading above the title. Your comments and chorus badges stay.
+  and the scene heading above the title. Your comments stay.
+- The theme button at the top right (◐ ☀ ☾) chooses **Auto** (follow the device),
+  **Light** or **Dark**.
 
-All three choices are remembered on the reader's device.
+All these choices are remembered on the reader's device.
 
 The other versions come from `en:` / `el:` lines (comments, `~` lines, sung lines, and
 singers in `content/cast.txt`) and from `title.el`-style header lines (`title`, `scene`,

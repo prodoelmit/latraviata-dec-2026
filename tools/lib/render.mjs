@@ -8,18 +8,6 @@ const ACTS = {
   2: ['Act Two', 'Πράξη δεύτερη'],
   3: ['Act Three', 'Πράξη τρίτη'],
 };
-const STATE_LABEL = {
-  onstage: ['On stage', 'Στη σκηνή'],
-  waiting: ['Waiting offstage — follow the action', 'Αναμονή εκτός σκηνής — παρακολουθήστε τη δράση'],
-  offstage: ['Singing offstage', 'Τραγούδι εκτός σκηνής'],
-  absent: ['Chorus not involved', 'Η χορωδία δεν συμμετέχει'],
-};
-const STATE_SHORT = {
-  onstage: ['On stage', 'Στη σκηνή'],
-  waiting: ['Waiting', 'Αναμονή'],
-  offstage: ['Offstage', 'Εκτός σκηνής'],
-  absent: ['Not involved', 'Δεν συμμετέχει'],
-};
 const TRANSITION = ['Transition', 'Μετάβαση'];
 const KIND_LABEL = {
   note: ['Note', 'Σημείωση'],
@@ -31,8 +19,6 @@ const UI = {
   contents: ['Contents', 'Περιεχόμενα'],
   previous: ['← Previous', '← Προηγούμενο'],
   next: ['Next →', 'Επόμενο →'],
-  women: ['Women', 'Γυναίκες'],
-  men: ['Men', 'Άνδρες'],
   lines: ['lines', 'στίχοι'],
   spanEnd: ['▲ end of “Meanwhile”, lines', '▲ τέλος του «Στο μεταξύ», στίχοι'],
   chorus: ['chorus', 'χορωδία'],
@@ -54,6 +40,10 @@ const UI = {
   ],
   translation: ['Translation', 'Μετάφραση'],
   off: ['Off', 'Χωρίς'],
+  theme: ['Theme', 'Θέμα'],
+  themeAuto: ['Auto (system)', 'Αυτόματο (σύστημα)'],
+  themeLight: ['Light', 'Φωτεινό'],
+  themeDark: ['Dark', 'Σκούρο'],
   hideDirections: ['Hide stage directions', 'Απόκρυψη σκηνικών οδηγιών'],
   source: ['Italian text:', 'Ιταλικό κείμενο:'],
 };
@@ -90,14 +80,14 @@ const plainHeader = (header, name) => pick(headerTr(header, name), header[name])
 function page({ title, root, body, data = null }) {
   const json = data ? `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : '';
   return `<!doctype html>
-<html lang="it" data-lang="en" data-tr="on" data-directions="show">
+<html lang="it" data-lang="en" data-tr="on" data-directions="show" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title${textData(title)}>${esc(title[0])}</title>
 <link rel="stylesheet" href="${root}style.css">
-<script>try{var d=document.documentElement.dataset,s=localStorage,l=s.getItem('lang');if(l==='en'||l==='el')d.lang=l;if(s.getItem('tr')==='off')d.tr='off';if(s.getItem('directions')==='hide')d.directions='hide'}catch(e){}</script>
+<script>try{var d=document.documentElement.dataset,s=localStorage,l=s.getItem('lang');if(l==='en'||l==='el')d.lang=l;if(s.getItem('tr')==='off')d.tr='off';if(s.getItem('directions')==='hide')d.directions='hide';var t=s.getItem('theme');if(t==='light'||t==='dark')d.theme=t}catch(e){}</script>
 <script defer src="${root}app.js"></script>
 </head>
 <body>
@@ -113,15 +103,14 @@ const langSwitch = `<div class="langs" role="group"${ariaLabel(UI.translation)}>
   ['el', 'ΕΛ'],
 ].map(([v, label]) => `<button type="button" data-set-lang="${v}" aria-pressed="false">${label}</button>`).join('')}</div>`;
 
-const directionsToggle = `<label class="toggle" hidden><input type="checkbox" id="hide-directions"> ${ui(UI.hideDirections)}</label>`;
+// A native menu behind an icon (see style.css), so the header stays narrow on phones.
+const themeSwitch = `<label class="theme" hidden><select id="theme"${ariaLabel(UI.theme)}>${[
+  ['auto', UI.themeAuto],
+  ['light', UI.themeLight],
+  ['dark', UI.themeDark],
+].map(([v, label]) => `<option value="${v}"${textData(label)}>${esc(label[0])}</option>`).join('')}</select></label>`;
 
-function stateBadge(state, { short = false } = {}) {
-  const labels = short ? STATE_SHORT : STATE_LABEL;
-  if (state.all) return `<span class="state s-${state.all}">${ui(labels[state.all])}</span>`;
-  return ['women', 'men']
-    .map((g) => `<span class="state s-${state[g]}">${ui(UI[g])}: ${ui(labels[state[g]])}</span>`)
-    .join('');
-}
+const directionsToggle = `<label class="toggle" hidden><input type="checkbox" id="hide-directions"> ${ui(UI.hideDirections)}</label>`;
 
 // Both stay hidden until app.js knows what the selected production offers for this moment:
 // a button for the embedded player, or a link for a video that can only be watched on YouTube.
@@ -189,8 +178,6 @@ function partBody(part, cast) {
 </div>`, active));
     } else if (item.type === 'direction') {
       out.push(row(`<div class="direction">${localised(item.tr, item.text, 'it')}</div>`, active));
-    } else if (item.type === 'chorus') {
-      out.push(row(`<div class="state-change">${stateBadge(item.state)}</div>`, active));
     } else if (item.kind === 'note') {
       out.push(row(comment(item, number.key), active));
     }
@@ -291,7 +278,6 @@ function partSection(part, piece, cast) {
 ${part.leadIn ? `<p class="lead-in">${ui(UI.leadIn)} No.${piece.no}</p>` : ''}
 <p class="muted scene">${header.scene ? headerText(header, 'scene') : ui(ACTS[header.act])}</p>
 ${heading}
-<div class="state-change">${stateBadge(part.chorus)}</div>
 </div>
 ${partBody(part, cast)}
 </section>`;
@@ -309,7 +295,7 @@ function piecePage(content, index) {
     partSection(part, piece, cast),
   ].join('\n'));
   const sources = [...new Set(parts.map((p) => p.number.header.source).filter(Boolean))];
-  const body = `<header class="bar"><a href="../index.html" class="home"${ariaLabel(UI.contents)}>☰</a><span class="bar-title">${pieceName(piece)}</span>${langSwitch}</header>
+  const body = `<header class="bar"><a href="../index.html" class="home"${ariaLabel(UI.contents)}>☰</a><span class="bar-title">${pieceName(piece)}</span>${langSwitch}${themeSwitch}</header>
 <main class="number">
 ${navigation(prev, next)}
 ${directionsToggle}
@@ -331,17 +317,11 @@ ${sources.map((source) => `<footer class="muted">${ui(UI.source)} ${esc(source)}
 
 function indexPage({ site, pieces }) {
   const acts = Object.entries(ACTS).map(([act, name]) => {
-    const rows = pieces.filter((p) => p.parts[0].number.header.act === act).map((p) => {
-      // The chorus state at the start, followed by each later change.
-      const states = p.parts
-        .flatMap((part) => [part.chorus, ...part.items.filter((i) => i.type === 'chorus').map((i) => i.state)])
-        .map((state) => stateBadge(state, { short: true }));
-      const badges = states.filter((s, i) => s !== states[i - 1]).join('<span class="arrow">→</span>');
-      return `<li><a href="n/${p.key}.html"><span class="num-title">${pieceName(p)}</span><span class="badges">${badges}</span></a></li>`;
-    });
+    const rows = pieces.filter((p) => p.parts[0].number.header.act === act).map((p) =>
+      `<li><a href="n/${p.key}.html"><span class="num-title">${pieceName(p)}</span></a></li>`);
     return rows.length ? `<h2>${ui(name)}</h2>\n<ol class="numbers">\n${rows.join('\n')}\n</ol>` : '';
   });
-  const body = `<header class="bar"><span class="bar-title">${headerText(site, 'title')}</span>${langSwitch}</header>
+  const body = `<header class="bar"><span class="bar-title">${headerText(site, 'title')}</span>${langSwitch}${themeSwitch}</header>
 <main>
 <h1>${headerText(site, 'title')}</h1>
 ${site.subtitle ? `<p class="muted">${headerText(site, 'subtitle')}</p>` : ''}
