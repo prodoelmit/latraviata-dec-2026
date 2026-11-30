@@ -5,7 +5,7 @@ act: 2
 scene: Atto secondo, scena 9
 scene.en: Act Two, Scene 9
 scene.el: Πράξη δεύτερη, σκηνή 9
-chorus: waiting
+chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
 @before omitted-act2-country Not included (no chorus): Violetta and Alfredo are living in a country house near Paris. Alfredo learns that she is selling her belongings and leaves for Paris. His father, Germont, persuades Violetta to give Alfredo up for the sake of his family. She writes Alfredo a farewell letter and goes; he reads it, finds Flora's invitation, and rushes to the party seeking revenge, ignoring his father's pleas.
