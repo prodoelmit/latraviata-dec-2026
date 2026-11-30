@@ -8,8 +8,7 @@ scene.el: Πράξη δεύτερη, σκηνή 15 (φινάλε)
 chorus: onstage
 source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.polito.it/static_resources/liberliber/biblioteca/p/piave/la_traviata/pdf/la_tra_p.pdf
 
-@before see-last See last one
-   el: Δείτε το προηγούμενο
+
 [TUTTI]
 1| Oh, infamia orribile
    en: Oh, what horrible infamy
