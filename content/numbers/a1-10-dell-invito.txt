@@ -226,11 +226,13 @@ source: F. M. Piave, La traviata — Liber Liber e-text, https://linux.studenti.
 47| immortal come quella.
    en: to be immortal like her.
    el: να είστε αθάνατη όπως εκείνη.
-[TUTTI]
+[VIOLETTA]
 48| Beviamo.
    en: Let us drink.
    el: Ας πιούμε.
 % 48a is not in the Liber Liber e-text; it is in Verdi's score: vocal score, Paris, L. Escudier, p. 17, chorus (soloists sing "Beviamo, beviam"), https://archive.org/details/31761034914499
+
+[TUTTI]
 48a| Beviamo, beviamo, beviam.
    en: Let us drink, let us drink, let us drink.
    el: Ας πιούμε, ας πιούμε, ας πιούμε.
